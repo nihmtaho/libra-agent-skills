@@ -1,7 +1,7 @@
 r1	This request is ambiguous, it could mean two different things.	libra-interview-me
 r2	Two people could read this request differently.	libra-interview-me
-r3	I have a hunch about onboarding but no shape yet.	libra-idea-refine
-r4	We should do something about onboarding drop-off.	libra-idea-refine
+r3	I have a hunch about onboarding but no shape yet.	libra-interview-me
+r4	We should do something about onboarding drop-off.	libra-interview-me
 r5	The direction is chosen; write it down before anyone opens an editor.	libra-spec-driven-development
 r6	Turn this into a spec with structure, code style and a test plan.	libra-spec-driven-development
 r7	CI is red and someone lowered a threshold to get there.	libra-constraint-driven-development
@@ -17,3 +17,5 @@ r16	Which library version does this call need, and cite the docs.	libra-source-d
 r17	The agent has too much to read and the rules file is out of date.	libra-context-engineering
 r18	There is no failing test yet, so write the test first.	libra-test-driven-development
 r19	Should we squash this branch or keep the commits when we merge?	libra-git-workflow-and-versioning
+r20	The interview is done; onboarding still has three directions alive. Widen them.	libra-idea-refine
+r21	I want to improve my app's checkout. I do not have a specific change in mind.	libra-interview-me

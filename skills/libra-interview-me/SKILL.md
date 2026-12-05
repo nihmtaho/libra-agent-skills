@@ -1,6 +1,6 @@
 ---
 name: libra-interview-me
-description: Ask one question per turn until a request has one reading, and write nothing. Use when a request is ambiguous, when two readings are possible, or when the human says you know what I mean.
+description: Ask one question per turn until a request has one reading, and write nothing. Use when a feature request or app improvement starts, when a request is ambiguous, when a vague idea or hunch has no shape yet, or when the human says you know what I mean.
 ---
 
 # libra-interview-me
@@ -10,18 +10,20 @@ next question, not when you run out of questions.
 
 ## When to use
 
-Use when the request could mean two different things, when a decision is
-expensive to reverse, or when someone says "you know what I mean".
-Not for a hunch that needs options (`libra-idea-refine`), a chosen direction
-(`libra-spec-driven-development`), or a request whose acceptance line is already
-written (`libra-build`).
+Use when a feature request or app improvement starts, when the request could mean
+two different things, when a decision is expensive to reverse, or when someone
+says "you know what I mean". A clear request still gets question zero.
+Not for a hunch that already has more than one direction (`libra-idea-refine`), a
+chosen direction (`libra-spec-driven-development`), or a request whose acceptance
+line is already written (`libra-build`).
 
 ## Read first
 
 1. `docs/PROJECT.md` — what already exists, so you do not ask what the file
    already answers.
 2. The sentence the human used, word for word. Quote it back before question one.
-3. `docs/CONSTRAINTS.md` if it exists: the quality bar is not up for interview.
+3. `docs/CONSTRAINTS.md` if it exists: the bar is not up for interview; if it is
+   missing, the bar step follows this skill.
 
 ## Steps
 
@@ -40,12 +42,16 @@ written (`libra-build`).
 6. Cap it at eight questions. Past that, the missing answer is usually a decision
    the human has not made, not a fact you can extract. Say which of the five
    answers is missing and stop.
+7. Hand off: `libra-idea-refine` when more than one direction is alive, otherwise
+   `libra-constraint-driven-development` for the bar;
+   `libra-spec-driven-development` comes after the bar. Write nothing.
 
 ## Write
 
-none — the four-line summary goes in the reply. If the answers need a document,
-the next skill is `libra-idea-refine` for a hunch, `libra-spec-driven-development` for
-something clear enough to spec, or `libra-decide` for a choice between options.
+none — the four-line summary goes in the reply. The next skill is
+`libra-idea-refine` when more than one direction is alive, otherwise
+`libra-constraint-driven-development` for the bar; `libra-spec-driven-development`
+comes after the bar. `libra-decide` takes a choice between options.
 
 ## Stop
 

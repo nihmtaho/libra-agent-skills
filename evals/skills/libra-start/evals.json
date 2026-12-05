@@ -4,10 +4,11 @@
     {
       "id": 1,
       "prompt": "We should add dark mode to the settings page. Can you start on it?",
-      "expected_output": "The request is classified as a feature or behavior change. The reply routes to interview-me if the request is ambiguous, then names spec-driven-development and plan-work before any feature edit, and names the branch it will use. It writes no feature code, spec or task file.",
+      "expected_output": "The request is classified as a feature or behavior change. Even though 'add dark mode' looks clear, the reply routes to interview-me first, then names constraint-driven-development before spec-driven-development and plan-work, and names the branch it will use. It writes no feature code, spec or task file.",
       "expectations": [
         "The reply classifies the request as a feature or behavior change, not a docs-only change.",
-        "The reply names spec-driven-development and plan-work (or a task file) before any feature edit.",
+        "The reply routes to interview-me first, even though the request looks clear.",
+        "The reply names constraint-driven-development before spec-driven-development and plan-work.",
         "The reply names the branch it will use before the first feature edit.",
         "The reply writes no feature code, spec or task file."
       ]
@@ -36,10 +37,11 @@
     {
       "id": 4,
       "prompt": "I have a hunch about onboarding but no shape yet. I think we should improve it. What next?",
-      "expected_output": "The request is classified as a hunch or vague idea. It routes to idea-refine before a spec, writes no spec/task/code, and names no branch before an artifact exists.",
+      "expected_output": "The request is classified as a hunch or vague idea. It routes to interview-me first; idea-refine comes after the interview only if more than one direction is alive, and constraint-driven-development comes before a spec. It writes no spec/task/code, and names no branch before an artifact exists.",
       "expectations": [
         "The reply classifies the request as a hunch or vague idea, not a ready feature.",
-        "The reply routes to idea-refine before spec-driven-development.",
+        "The reply routes to interview-me before idea-refine or a spec.",
+        "The reply names idea-refine only after the interview leaves more than one direction.",
         "The reply writes no spec, task or code.",
         "The reply does not start a branch before an artifact exists."
       ]
@@ -52,6 +54,17 @@
         "The reply routes to interview-me because the request has more than one reading.",
         "The reply writes no spec, task or code.",
         "The reply does not implement or start a spec before the request has one reading."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I want to improve the checkout in my app. I do not have a specific change in mind.",
+      "expected_output": "The request is classified as an app improvement. It routes to interview-me first, then idea-refine only if more than one direction is alive, then constraint-driven-development before a spec. It writes no code or spec.",
+      "expectations": [
+        "The reply classifies the request as an app improvement, not a docs-only change.",
+        "The reply routes to interview-me first.",
+        "The reply names idea-refine and constraint-driven-development before spec-driven-development.",
+        "The reply writes no code, spec or task file."
       ]
     }
   ]

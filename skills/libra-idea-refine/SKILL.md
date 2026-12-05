@@ -1,6 +1,6 @@
 ---
 name: libra-idea-refine
-description: Widen a vague idea into a set of options, then keep one and record why the rest died. Use when the human has a hunch, a feature name or a complaint and no shape yet.
+description: Widen a chosen problem into a set of options, then keep one and record why the rest died. Use when, after the interview, more than one direction is still alive.
 ---
 
 # libra-idea-refine
@@ -11,18 +11,19 @@ could kill it.
 
 ## When to use
 
-Use when the idea is a feeling ("we should do something about onboarding"), when
-a solution arrived before the problem, or when the first proposal is suspiciously
+Use after `libra-interview-me` when more than one direction is still alive, when a
+solution arrived before the problem, or when the first proposal is suspiciously
 easy.
-Not for a request you cannot restate yet (`libra-interview-me`) or a direction already
-chosen (`libra-spec-driven-development` writes it down).
+Not for a raw hunch or a request you cannot restate yet (`libra-interview-me`
+restates it first) or a direction already chosen (`libra-spec-driven-development`).
 
 ## Read first
 
 1. `docs/PROJECT.md` — what exists, so the idea is not already built.
 2. `docs/ideas/` for an earlier pass at this idea. Extend that file; do not open
    a second one for the same idea.
-3. The four-line summary from `libra-interview-me`, if this session has one.
+3. The four-line summary from `libra-interview-me` — required; without it, go
+   back to the interview first.
 
 ## Steps
 
@@ -43,8 +44,9 @@ Narrow:
    wins.
 6. Name the riskiest assumption — the one that, if false, kills the direction —
    and the cheapest test that would show it false before any code.
-7. Hand off: `libra-spec-driven-development` for the spec, `libra-decide` if two directions
-   are still alive, `libra-interview-me` if the problem itself is still fuzzy.
+7. Hand off: `libra-constraint-driven-development` for the bar, then
+   `libra-spec-driven-development`; `libra-decide` if two directions are still
+   alive; `libra-interview-me` if the problem itself is still fuzzy.
 
 ## Write
 

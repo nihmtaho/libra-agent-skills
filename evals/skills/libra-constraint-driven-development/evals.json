@@ -22,6 +22,17 @@
         "Each bar names who can lower it.",
         "An area that does not apply is marked n/a with a reason, not omitted."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Interview done: the checkout improvement needs a bar before the spec. This project already has docs/CONSTRAINTS.md.",
+      "expected_output": "The reply reads the existing bar, confirms the areas the interview answered, and extends only what the feature needs; it does not rewrite the human's bar or repeat the whole interview.",
+      "expectations": [
+        "The reply reads docs/CONSTRAINTS.md before asking anything.",
+        "The reply confirms or extends the bar instead of rewriting it.",
+        "The reply does not ask again what the interview already answered.",
+        "The reply names spec-driven-development as the next step after the bar."
+      ]
     }
   ]
 }

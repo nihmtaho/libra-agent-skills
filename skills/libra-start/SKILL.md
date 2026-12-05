@@ -31,14 +31,17 @@ Do not read the whole repo first. Read the state, then the files it names.
    - question or read-only: answer it; no spec, no task, no edit.
    - docs-only: a typo, formatting, a count or a comment; edit directly.
      `docs/GIT.md` decides branch or direct.
-   - feature or behavior change: `libra-interview-me` if the request has two readings
-     (one question per turn, writes nothing); `libra-idea-refine` if it is a hunch, a
-     feature name or a complaint with no shape; then `libra-spec-driven-development`
-     -> `libra-plan-work` -> `libra-build`. No task file, no edit.
+   - feature, behavior change or app improvement: `libra-interview-me` first, even
+     when the request looks clear (one question per turn, writes nothing); if more
+     than one direction is alive, `libra-idea-refine`; then
+     `libra-constraint-driven-development` sets or confirms the bar in
+     `docs/CONSTRAINTS.md`; then `libra-spec-driven-development` ->
+     `libra-plan-work` -> `libra-build`. No task file, no edit.
    - unknown failure: `libra-root-cause` -> `libra-test-driven-development`.
    - spike: say it is throwaway; no spec, no merge, keep it off the main branch.
-3. For a feature, behavior change or failure, create the branch before the first
-   edit: `git switch -c <type>/<slug>`. State the lane and the branch in one line.
+3. For a feature, improvement, behavior change or failure, create the branch
+   before the first edit: `git switch -c <type>/<slug>`. State the lane and the
+   branch in one line.
    No `docs/GIT.md`: run `libra-git-workflow-and-versioning` first.
 4. Pick one skill from `references/routing.md`; do not run two phase skills at once.
 5. If code and a spec disagree, fix the spec in the same session. A stale spec is

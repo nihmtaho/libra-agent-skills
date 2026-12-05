@@ -16,13 +16,16 @@ an existing spec must absorb a change.
 A request to skip the spec is not a decision: write it, or stop and ask for the
 missing acceptance and limits.
 Not for a request with two readings (`libra-interview-me`), an idea still being shaped
-(`libra-idea-refine`), or for slicing work into tasks (`libra-plan-work`).
+(`libra-idea-refine`), a bar that is not set (`libra-constraint-driven-development`),
+or for slicing work into tasks (`libra-plan-work`).
 
 ## Read first
 
 1. `docs/PROJECT.md` — module map, commands, features that already exist.
 2. `docs/ideas/<slug>.md` — the options already killed. Do not re-litigate them.
-3. `docs/CONSTRAINTS.md` — the quality bar this spec must not lower.
+3. `docs/CONSTRAINTS.md` — the quality bar this spec must not lower. If it is
+   missing, stop: the bar step was skipped; run
+   `libra-constraint-driven-development` first.
 4. `docs/specs/` — an earlier spec this one extends. Extend it with a
    `-delta.md` instead of rewriting it.
 5. `docs/imports/*.md` when the request came with documents. Only the extracted

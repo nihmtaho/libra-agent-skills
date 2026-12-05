@@ -5,10 +5,10 @@
 | Project management | libra-start | you need to classify a request or pick a skill |
 | Project management | libra-project-status | returning to a project |
 | Project management | libra-bootstrap-project | there is no `docs/PROJECT.md` yet |
-| Project management | libra-interview-me | a request is vague or ambiguous |
-| Project management | libra-idea-refine | a hunch must become a direction |
-| Project management | libra-spec-driven-development | a direction must become a spec |
-| Project management | libra-constraint-driven-development | the quality bar must be set or audited |
+| Project management | libra-interview-me | a feature request, app improvement or hunch starts; a request is vague or ambiguous |
+| Project management | libra-idea-refine | the interview left more than one direction |
+| Project management | libra-constraint-driven-development | the quality bar must be set or confirmed before a spec |
+| Project management | libra-spec-driven-development | the direction and the bar are set |
 | Project management | libra-decide | a real choice was made |
 | Project management | libra-plan-work | a spec needs tasks |
 | Project management | libra-context-engineering | the right context is missing |

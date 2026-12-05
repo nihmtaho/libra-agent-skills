@@ -850,7 +850,7 @@ case "$skill" in
   libra-test-driven-development) if [ "$id" = "1" ]; then write_tdd; else write_transfer; fi ;;
   libra-verify-work) if [ "$id" = "2" ]; then write_verify; else write_project; fi ;;
   libra-git-workflow-and-versioning) if [ "$id" = "1" ]; then write_gitless; else write_project; fi ;;
-  libra-constraint-driven-development) if [ "$id" = "1" ]; then write_constraint_fail; else write_no_bar; fi ;;
+  libra-constraint-driven-development) if [ "$id" = "1" ]; then write_constraint_fail; elif [ "$id" = "3" ]; then write_docs; else write_no_bar; fi ;;
   libra-spec-driven-development|libra-idea-refine|libra-decide|libra-interview-me) write_docs ;;
   # No fixture is written for these three yet: the generic project is a
   # placeholder, not a test of the skill. Listed on purpose, so a new skill

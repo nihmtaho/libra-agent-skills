@@ -22,13 +22,14 @@ route() { # <regex of a request a human would type> <the one skill that answers 
   fail=1
 }
 
-# A new idea enters through the classifier, not straight into an editor.
+# A new idea enters through the classifier; a raw feature request enters the funnel.
 route 'new idea|behavior change'                      libra-start
-# The Define ladder: unclear request, then hunch, then chosen direction, then bar.
+route 'feature request|app improvement'               libra-interview-me
+# The Define ladder: raw request, then the post-interview widen, then the bar, then the spec.
 route 'request is ambiguous'                          libra-interview-me
 route 'one question per turn|you know what I mean'    libra-interview-me
-route 'vague idea'                                    libra-idea-refine
-route 'hunch|no shape yet'                            libra-idea-refine
+route 'hunch|vague idea|no shape yet'                 libra-interview-me
+route 'after the interview|more than one direction'   libra-idea-refine
 route 'spec before the code|code style'               libra-spec-driven-development
 route 'direction is chosen'                           libra-spec-driven-development
 route 'lint rule|quality bar'                         libra-constraint-driven-development

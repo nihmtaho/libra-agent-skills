@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-11-27
+updated: 2026-12-05
 ---
 # 27 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -65,6 +65,7 @@ updated: 2026-11-27
 | the two-week field test on three projects | running | first lines in: 2 of 3 `libra-project-status` runs were wrong | [plan](plans/2026-11-21-field-test.md) |
 | `libra-` prefixed skill names | done | | [spec](specs/libra-prefixed-skill-names.md) · [task](tasks/libra-prefixed-skill-names.md) · [adr](adr/0004-prefix-every-skill-name.md) |
 | plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · [task](tasks/plugin-distribution.md) · [plan](plans/2026-11-25-plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
+| the Define funnel: interview -> widen -> bar -> spec | in progress | T1 not started | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -76,6 +77,6 @@ updated: 2026-11-27
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 
 ## Next
-1. Keep the [two-week field test](plans/2026-11-21-field-test.md) until 2026-12-05; its prune findings move to `0.4.0`.
-2. `0.3.0` shipped on npm; collect upgrade reports on the Claude marketplace 6→1, the npm install and CommandCode.
-3. `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite) and needs its own spec.
+1. Land the [Define funnel](tasks/define-funnel.md) as `0.3.1`: interview every feature, widen only when needed, write the bar before the spec.
+2. Keep the [two-week field test](plans/2026-11-21-field-test.md) until 2026-12-05; its prune findings move to `0.4.0`.
+3. `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite) and needs its own spec; merge `0.3.1` first.

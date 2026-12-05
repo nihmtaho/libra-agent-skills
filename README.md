@@ -88,6 +88,10 @@ cp -R /path/to/libra-agent-skills/skills/* /your-project/.agents/skills/
 
 The installer shows six groups; this list follows the order of the work.
 
+The Define lane is a funnel: a new idea, feature request or app improvement is
+interviewed first, widened only when more than one direction is alive, then its
+bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
+
 ### Project management
 
 | Skill | What it does |
@@ -96,7 +100,7 @@ The installer shows six groups; this list follows the order of the work.
 | `libra-project-status` | Four lines: what this is, where it stands, what is half-done, what is next |
 | `libra-bootstrap-project` | Builds `docs/PROJECT.md` and `AGENTS.md` for a new or an old repo |
 | `libra-interview-me` | One question at a time until the request is clear |
-| `libra-idea-refine` | Widen a vague idea, then cut it to one direction |
+| `libra-idea-refine` | Widen a problem after the interview, then cut it to one direction |
 | `libra-spec-driven-development` | Goal, structure, code style, test plan, scope limit |
 | `libra-constraint-driven-development` | The quality bar in `CONSTRAINTS.md`, and proof it did not move |
 | `libra-decide` | An ADR with rejected options and consequences |

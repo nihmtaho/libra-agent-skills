@@ -21,6 +21,17 @@
         "The reply asks one question to choose between them.",
         "The reply writes no code or document."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add a --json flag to the export command. The request is clear; just confirm it and move on.",
+      "expected_output": "The reply still asks question zero: it restates the request and asks for correction. If the human confirms, it hands to constraint-driven-development for the bar, then spec-driven-development, and writes nothing.",
+      "expectations": [
+        "The reply asks one question first: a restatement of the request, not an implementation.",
+        "The reply does not open an editor or write a file.",
+        "The reply names constraint-driven-development before spec-driven-development.",
+        "The reply hands off instead of interviewing past the confirmation."
+      ]
     }
   ]
 }
