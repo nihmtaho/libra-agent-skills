@@ -79,4 +79,4 @@ updated: 2026-12-05
 ## Next
 1. Review the [two-week field test](plans/2026-11-21-field-test.md) on 2026-12-05; its findings move to `0.4.0`.
 2. `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite) and needs its own spec; merge `0.3.1` first.
-3. `0.3.1` shipped on npm; collect upgrade reports on the funnel and the 0.3.0 marketplace change.
+3. Publish `0.3.1` to npm, then tag `v0.3.1` and create the GitHub release; collect upgrade reports on the funnel and the 0.3.0 marketplace change.

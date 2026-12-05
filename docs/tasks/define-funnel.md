@@ -5,7 +5,7 @@ spec: ../specs/define-funnel.md
 ---
 # Define funnel — v0.3.1
 
-Stopped at: T1–T3 done 2026-12-05; T4 waits for the release.
+Stopped at: T1–T3 done 2026-12-05; T4 blocked on npm authentication.
 
 ## Checkpoint
 
@@ -65,6 +65,9 @@ description still matches exactly one routing case.
 
       The untracked `opencode.json` must be moved aside before the release gate;
       it is local config, not part of the package.
+
+      Blocked 2026-12-05: `npm whoami` returned 401. Run `npm login` or set a
+      token, then publish, tag and create the release.
 
 ## Checkpoint — after T4
 
