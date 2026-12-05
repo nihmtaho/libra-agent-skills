@@ -5,7 +5,7 @@ spec: ../specs/define-funnel.md
 ---
 # Define funnel — v0.3.1
 
-Stopped at: T1–T3 done 2026-12-05; T4 blocked on npm authentication.
+Stopped at: done 2026-12-05, released as `v0.3.1`.
 
 ## Checkpoint
 
@@ -55,7 +55,7 @@ description still matches exactly one routing case.
       `bash evals/skills/run.sh --inventory` printed `inventory passed`, and
       `bash evals/routing/run.sh --self-test` printed `self-test passed`.
 
-- [ ] **T4 — v0.3.1**
+- [x] **T4 — v0.3.1**
       Done means: `bash scripts/test.sh` is green, `CHANGELOG.md` has
       `## [0.3.1]`, `package.json` says `0.3.1`, the tag `v0.3.1` is on `main`,
       the GitHub release exists, and `npm view libra-agent-skills version`
@@ -66,8 +66,8 @@ description still matches exactly one routing case.
       The untracked `opencode.json` must be moved aside before the release gate;
       it is local config, not part of the package.
 
-      Blocked 2026-12-05: `npm whoami` returned 401. Run `npm login` or set a
-      token, then publish, tag and create the release.
+      Done 2026-12-05: `npm view libra-agent-skills version` prints `0.3.1`, the
+      tag `v0.3.1` is pushed, and `gh release view v0.3.1` shows the release.
 
 ## Checkpoint — after T4
 
