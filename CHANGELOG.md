@@ -2,6 +2,23 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
+## [0.3.1] - 2026-12-05
+
+Every new idea, feature request or app improvement is interviewed before it is
+shaped, and the quality bar is written before the spec.
+
+### Fixed
+- `libra-start` sends every feature, behavior change and app improvement to
+  `libra-interview-me` first, then to `libra-idea-refine` only when more than one
+  direction is alive, then to `libra-constraint-driven-development` before the
+  spec.
+- `libra-interview-me` accepts a clear request or a raw hunch and hands its
+  four-line summary to the next skill without writing.
+- `libra-idea-refine` requires the interview summary and claims only the
+  post-interview widen; `libra-spec-driven-development` stops when
+  `CONSTRAINTS.md` is missing.
+- the routing fixtures and per-skill evals test the new order.
+
 ## [0.3.0] - 2026-11-27
 
 One npm package installs as a plugin on Claude Code, OpenCode and Pi, and as the
