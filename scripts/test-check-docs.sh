@@ -913,7 +913,7 @@ shopt -s nullglob
 for f in "$root"/skills/*/templates/*.md; do
   bash "$check" "$f" || { echo "FAIL clean document reported: $f"; fail=1; }
 done
-for f in "$root"/docs/PROJECT.md "$root"/docs/CONSTRAINTS.md "$root"/docs/specs/*.md "$root"/docs/adr/*.md "$root"/docs/tasks/*.md "$root"/docs/ideas/*.md; do
+for f in "$root"/docs/PROJECT.md "$root"/docs/CONSTRAINTS.md "$root"/docs/RELEASE.md "$root"/docs/specs/*.md "$root"/docs/adr/*.md "$root"/docs/tasks/*.md "$root"/docs/ideas/*.md; do
   bash "$check" "$f" || { echo "FAIL clean document reported: $f"; fail=1; }
 done
 

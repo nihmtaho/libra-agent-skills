@@ -37,7 +37,8 @@ updated: 2026-12-07
 - `docs/CONSTRAINTS.md` — this repo's own quality bar; `libra-constraint-driven-development` is dogfooded here first.
 - `docs/api/` — the document type this set writes into a project, one file per interface; owner `libra-api-and-interface-design`. Not used in this repo.
 - `docs/design-system.md` — the document type for tokens, components and where state lives; owner `libra-frontend-ui-engineering`. Not used in this repo.
-- `docs/GIT.md` — this repository's branching model, merge policy, version scheme and commit format; owner `libra-git-workflow-and-versioning`.
+- `docs/GIT.md` — this repository's branching model, merge policy and commit format; owner `libra-git-workflow-and-versioning`. The version scheme lives in `RELEASE.md`.
+- `docs/RELEASE.md` — this repository's release rules: the version scheme and every published place; owner `libra-release`. Read by the release gate.
 - `evals/` — contract evals for the Define and Build skills, plus the live rubric a human runs by hand.
 - `evals/skills/<name>/evals.json` — Anthropic-style prompts and expectations, two or more per skill; `evals/run.sh` checks every skill has one.
 - `evals/skills/fixtures.sh` — builds a runnable sandbox for each case.
@@ -67,6 +68,7 @@ updated: 2026-12-07
 | plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · [task](tasks/plugin-distribution.md) · [plan](plans/2026-11-25-plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
+| libra-release reads the target project's release rules | in progress | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) · [task](tasks/release-rules.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -74,6 +76,7 @@ updated: 2026-12-07
 - [ADR-0003](adr/0003-direct-commits-need-a-recorded-exception.md) — a direct commit to the default branch needs a recorded exception in `docs/GIT.md`; a single commit is judged, and the merge policy follows the commits.
 - [ADR-0004](adr/0004-prefix-every-skill-name.md) — every skill name carries the `libra-` prefix, and a check enforces it; a per-tool reserved-name list is rejected because it goes stale.
 - [ADR-0005](adr/0005-plugin-distribution-before-the-prune.md) — 0.3.0 ships one plugin package and two deterministic guardrails; the prune and the two judgement guardrails move to 0.4.0.
+- [ADR-0006](adr/0006-release-rules-doc.md) — every project records its release rules in `docs/RELEASE.md`; `libra-release` reads them, asks when the file is missing, and never assumes this repository's places.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 

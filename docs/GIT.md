@@ -37,21 +37,8 @@ so clean history **before** asking for review and never after.
 
 ## Version scheme
 
-`semver`. The version is the git tag `vX.Y.Z` and the heading in `CHANGELOG.md`;
-`release` is the only skill that writes either. Before 1.0, a new skill is a minor
-and a fix is a patch.
-
-A release is one version in every published place: `package.json`, the Claude
-plugin manifest (`.claude-plugin/plugin.json` and the marketplace metadata),
-npm, the git tag and the GitHub release. Check
-`node -p "require('./package.json').version"`,
-`node -p "require('./.claude-plugin/plugin.json').version"`,
-`node -p "require('./.claude-plugin/marketplace.json').metadata.version"`,
-`npm view libra-agent-skills version`,
-`git ls-remote --tags origin refs/tags/v<version>` and
-`gh release view v<version> --json tagName --jq .tagName` before calling the
-version done; a missing place is a half-release. The same gate lives in
-`skills/libra-release/references/release-gate.md`.
+Recorded in [RELEASE.md](RELEASE.md), with the published places the release
+gate checks; this page keeps the git policy only.
 
 ## Commit format
 
