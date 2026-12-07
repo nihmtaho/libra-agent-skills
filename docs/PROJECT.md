@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 # 27 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -66,6 +66,7 @@ updated: 2026-12-05
 | `libra-` prefixed skill names | done | | [spec](specs/libra-prefixed-skill-names.md) · [task](tasks/libra-prefixed-skill-names.md) · [adr](adr/0004-prefix-every-skill-name.md) |
 | plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · [task](tasks/plugin-distribution.md) · [plan](plans/2026-11-25-plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
+| release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.

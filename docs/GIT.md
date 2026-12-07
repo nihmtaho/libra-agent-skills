@@ -41,6 +41,11 @@ so clean history **before** asking for review and never after.
 `release` is the only skill that writes either. Before 1.0, a new skill is a minor
 and a fix is a patch.
 
+A release is one version in four places: `package.json`, the npm package, the git
+tag and the GitHub release. The gate in
+`skills/libra-release/references/release-gate.md` must pass before the version is
+called done; a tag without npm, or npm without a release, is a half-release.
+
 ## Commit format
 
 Conventional Commits: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,

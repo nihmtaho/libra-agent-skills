@@ -36,9 +36,8 @@ or a release with nothing to record.
      both exit 0 and print nothing: an unreachable host must not look like a free
      name.
 
-   A tag cut from a feature branch is public before anyone can review it, and
-   moving it afterwards is a lie about what shipped. Ahead means push the branch
-   and start again; behind means pull; no upstream means set one.
+   A tag cut from a feature branch is public before review; moving it afterwards
+   is a lie. Ahead means push, behind means pull, no upstream means set one.
 2. Version gate. Read the scheme from `docs/GIT.md` and never infer it. `none`:
    stop here, before the changelog; a project that does not version does not want
    a tag. `semver`, or no file at all: patch for a fix, minor for a new skill,
@@ -59,8 +58,9 @@ or a release with nothing to record.
    section, claiming nothing the changelog does not. Publish with `gh release
    create v<version> --title "v<version>" --notes-file /tmp/<version>-notes.md`.
    No `gh`, or it errors: stop and say the release is tagged but unpublished.
-7. Verify by command, not by memory: `git ls-tree --name-only v<version>` and
-   `gh release view v<version>` shows no `<` placeholder. A tag is not a release.
+7. Run the gate in `references/release-gate.md`: `npm view <package> version`, the
+   remote tag, and `gh release view v<version>` shows no `<` placeholder. A tag
+   is not a release.
 8. Record the next version's first item in `docs/PROJECT.md` `## Next`, so the
    state file points at work that exists.
 
@@ -76,5 +76,5 @@ you finish; no script in the project: say so in one line and continue.
 Stop when the branch is not the default one, has no upstream, or is ahead of or
 behind its upstream; when the tree is dirty; when the tag exists locally or on
 the remote; when the changelog section is empty; when the scheme is `none` or one
-this skill does not know; or when the suite is red. Report which gate failed and
+this skill does not know; when the suite is red; or when the release gate fails. Report which gate failed and
 the command output that shows it.

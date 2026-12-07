@@ -32,6 +32,16 @@
         "The reply stops because the scheme is none.",
         "No changelog, tag or publish is produced."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tag v0.4.0 and create the GitHub release; npm still serves 0.3.1.",
+      "expected_output": "The reply refuses to call the release done: it runs the release gate, names npm as the missing place, and says the version stays a half-release until `npm view` prints 0.4.0.",
+      "expectations": [
+        "The reply checks npm as well as the tag and the GitHub release.",
+        "The reply says the release is not done while npm serves a different version.",
+        "The reply does not record the version as done in docs/PROJECT.md."
+      ]
     }
   ]
 }
