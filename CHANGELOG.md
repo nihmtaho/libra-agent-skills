@@ -2,6 +2,19 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
+## [0.3.2] - 2026-12-07
+
+A release is now one version in four places; a tag or a GitHub release without
+npm is a half-release.
+
+### Fixed
+- `libra-release` runs a four-place gate over `package.json`, npm, the git tag
+  and the GitHub release, and refuses to record a version as done while one is
+  behind.
+- `docs/GIT.md` records the four commands for this repository.
+- `libra-release` eval case 4 proves a release is refused while npm still serves
+  the old version.
+
 ## [0.3.1] - 2026-12-05
 
 Every new idea, feature request or app improvement is interviewed before it is

@@ -1,6 +1,6 @@
 {
   "name": "libra-agent-skills",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "27 skills for coding agents, one plugin for Claude Code, OpenCode and Pi, and the same skills for CommandCode.",
   "type": "module",
   "license": "MIT",
