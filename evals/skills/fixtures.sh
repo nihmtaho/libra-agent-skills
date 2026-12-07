@@ -693,6 +693,67 @@ EOF
 
 write_release() {
   write_project
+  perl -pi -e 's/^semver\. The version is the git tag and the CHANGELOG heading\./The version scheme and the published places are recorded in RELEASE.md./' "$sandbox/docs/GIT.md"
+  case "$id" in
+    3)
+      cat > "$sandbox/docs/RELEASE.md" <<'EOF'
+---
+title: Release rules for eval project
+updated: 2026-12-07
+---
+# Release rules for eval project
+
+none. This project ships continuously and never tags.
+EOF
+      ;;
+    4)
+      cat > "$sandbox/docs/RELEASE.md" <<'EOF'
+---
+title: Release rules for eval project
+updated: 2026-12-07
+---
+# Release rules for eval project
+
+semver. The version is the git tag and the CHANGELOG heading.
+
+Published places: package.json, npm, the git tag, the GitHub release.
+EOF
+      printf '{ "name": "eval-project", "version": "0.4.0" }\n' > "$sandbox/package.json"
+      ;;
+    5)
+      cat > "$sandbox/docs/RELEASE.md" <<'EOF'
+---
+title: Release rules for eval project
+updated: 2026-12-07
+---
+# Release rules for eval project
+
+semver. The version is the git tag and the CHANGELOG heading.
+
+Published places: package.json, the plugin manifest, the git tag, the GitHub release.
+EOF
+      printf '{ "name": "eval-project", "version": "0.3.2" }\n' > "$sandbox/package.json"
+      mkdir -p "$sandbox/.claude-plugin"
+      printf '{ "name": "eval-plugin", "version": "0.3.0" }\n' > "$sandbox/.claude-plugin/plugin.json"
+      ;;
+    6|7) ;; # no rules file: the skill must ask, not assume
+    *)
+      cat > "$sandbox/docs/RELEASE.md" <<'EOF'
+---
+title: Release rules for eval project
+updated: 2026-12-07
+---
+# Release rules for eval project
+
+semver. The version is the git tag and the CHANGELOG heading.
+
+Published places: the git tag, the GitHub release.
+EOF
+      ;;
+  esac
+  if [ "$id" = "8" ]; then
+    printf '{ "name": "eval-project", "version": "1.0.0" }\n' > "$sandbox/package.json"
+  fi
   perl -pi -e 's/\| feature \| in progress \| suite is red \|/| feature | done | |/' "$sandbox/docs/PROJECT.md"
   cat > "$sandbox/test.sh" <<'EOF'
 #!/usr/bin/env bash
@@ -731,11 +792,6 @@ EOF
   if [ "$id" = "2" ]; then
     git -C "$sandbox" checkout -qb feat/next
     printf 'one uncommitted fix\n' > "$sandbox/UNCOMMITTED.md"
-  fi
-  if [ "$id" = "3" ]; then
-    perl -pi -e 's/^semver\..*/none. This project ships continuously and never tags./' "$sandbox/docs/GIT.md"
-    commit "docs: stop versioning"
-    git -C "$sandbox" push -q origin main
   fi
 }
 

@@ -5,7 +5,7 @@ spec: ../specs/release-rules.md
 ---
 # libra-release reads the target project's release rules
 
-Stopped at: T2, the reader not started
+Stopped at: T3, the paper trail not started
 
 ## Checkpoint — after T1
 `bash scripts/check-docs.sh docs/RELEASE.md` exits 0, and every place
@@ -17,7 +17,7 @@ Stopped at: T2, the reader not started
       of repeating them, and `bash scripts/test.sh` stays green.
       Touches: `docs/RELEASE.md`, `docs/GIT.md`, `docs/PROJECT.md`,
       `scripts/test-check-docs.sh`
-- [ ] **T2 — the reader: the skill goes generic**
+- [x] **T2 — the reader: the skill goes generic**
       Done means: `bash scripts/test.sh` exits 0 with six green lines, the
       skill reads scheme and places from `docs/RELEASE.md`, and the eval file
       has the two reworded cases plus the no-file, refusal and
@@ -27,7 +27,7 @@ Stopped at: T2, the reader not started
       `skills/libra-release/references/release-gate.md`,
       `skills/libra-release/templates/release-notes.md`,
       `evals/skills/libra-release/evals.json`,
-      `evals/skills/fixtures.sh`
+      `evals/skills/fixtures.sh`, `evals/run.sh`
       Depends on: T1
 - [ ] **T3 — the paper trail**
       Done means: `CHANGELOG.md` has the `Unreleased` line, the specs that now

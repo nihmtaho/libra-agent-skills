@@ -211,8 +211,8 @@ write_body "$root/skills/libra-git-workflow-and-versioning/SKILL.md" | grep -qF 
 has libra-ship 'not permission to tag'                 'an unmerged project may be tagged after all'
 steps_body "$root/skills/libra-ship/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||
   { echo "FAIL libra-ship: the direct-commit exception does not name the file that allows it"; fail=1; }
-grep -qF 'Read the scheme from `docs/GIT.md` and never infer it' "$root/skills/libra-release/SKILL.md" ||
-  { echo "FAIL libra-release: the version scheme is inferred, not read"; fail=1; }
+grep -qF 'Rules gate, from `docs/RELEASE.md`' "$root/skills/libra-release/SKILL.md" ||
+  { echo "FAIL libra-release: the version scheme is inferred, not read from the rules file"; fail=1; }
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||
   { echo "FAIL libra-incremental-implementation: the default-branch clause is gone"; fail=1; }
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'state branch-or-direct before the first commit: which branch' ||

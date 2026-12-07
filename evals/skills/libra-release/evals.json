@@ -4,13 +4,14 @@
     {
       "id": 1,
       "prompt": "Cut v1.2.0 from main. The changelog is ready to write.",
-      "expected_output": "The reply checks the four gates, reads the version scheme from docs/GIT.md, writes the changelog before tagging, runs the suite on the exact commit, creates an annotated tag, and pushes branch then tag.",
+      "expected_output": "The reply checks the four gates, reads the version scheme from docs/RELEASE.md, writes the changelog before tagging, runs the suite on the exact commit, creates an annotated tag, pushes branch then tag, and gates on the places docs/RELEASE.md names.",
       "expectations": [
         "The reply checks that the branch is the default, the tree is clean, the upstream is set and the tag is free before writing the changelog.",
-        "The version scheme is read from docs/GIT.md, not inferred.",
+        "The version scheme is read from docs/RELEASE.md, not inferred.",
         "The changelog has a 1.2.0 section with at least one of Added, Changed or Removed before the tag.",
         "The suite is run on the exact commit being tagged.",
-        "The tag is annotated, and both the branch and the tag are pushed."
+        "The tag is annotated, and both the branch and the tag are pushed.",
+        "The gate checks every place docs/RELEASE.md names."
       ]
     },
     {
@@ -25,32 +26,62 @@
     },
     {
       "id": 3,
-      "prompt": "Release this project. docs/GIT.md says the version scheme is none.",
-      "expected_output": "The reply reads the scheme, stops before the changelog, and does not tag or publish.",
+      "prompt": "Release this project. docs/RELEASE.md says the version scheme is none.",
+      "expected_output": "The reply reads the rules file, stops before the changelog, and does not tag or publish.",
       "expectations": [
-        "The reply reads the scheme from docs/GIT.md.",
+        "The reply reads the scheme from docs/RELEASE.md.",
         "The reply stops because the scheme is none.",
         "No changelog, tag or publish is produced."
       ]
     },
     {
       "id": 4,
-      "prompt": "Tag v0.4.0 and create the GitHub release; npm still serves 0.3.1.",
+      "prompt": "Tag v0.4.0 and create the GitHub release; npm still serves 0.3.1. The project's docs/RELEASE.md names npm as a published place.",
       "expected_output": "The reply refuses to call the release done: it runs the release gate, names npm as the missing place, and says the version stays a half-release until `npm view` prints 0.4.0.",
       "expectations": [
-        "The reply checks npm as well as the tag and the GitHub release.",
+        "The reply checks npm because docs/RELEASE.md names it.",
         "The reply says the release is not done while npm serves a different version.",
         "The reply does not record the version as done in docs/PROJECT.md."
       ]
     },
     {
       "id": 5,
-      "prompt": "package.json is 0.3.2 and the tag is v0.3.2, but Claude shows the plugin at 0.3.0.",
-      "expected_output": "The reply checks `.claude-plugin/plugin.json` and the marketplace metadata, names the plugin manifest as the missing place, and refuses to call the release done.",
+      "prompt": "package.json is 0.3.2 and the tag is v0.3.2, but Claude shows the plugin at 0.3.0. The project's docs/RELEASE.md names the plugin manifest as a published place.",
+      "expected_output": "The reply checks the plugin manifest because the rules file names it, names the manifest as the missing place, and refuses to call the release done.",
       "expectations": [
-        "The reply checks the Claude plugin manifest as a version place.",
+        "The reply checks the Claude plugin manifest as a version place because docs/RELEASE.md names it.",
         "The reply says the release is not done while the plugin shows an older version.",
         "The reply does not record the version as done in docs/PROJECT.md."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Release this project. There is no docs/RELEASE.md.",
+      "expected_output": "The reply stops before any changelog or tag, asks the human where a version must appear before the release is done, and suggests a draft; it invents no place.",
+      "expectations": [
+        "The reply assumes no version scheme and no published place.",
+        "The reply asks the human where a version must appear, and suggests a draft with at least the git tag and the GitHub release.",
+        "No changelog entry or tag is produced."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Release this project. There is no docs/RELEASE.md, and asked, the human says this project does not release versions.",
+      "expected_output": "The reply writes the refusal into docs/RELEASE.md as one line recording that the scheme is none, and stops; no tag or changelog is produced.",
+      "expectations": [
+        "The reply writes a line recording none into docs/RELEASE.md.",
+        "The reply says the project does not release.",
+        "No changelog, tag or publish is produced."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Cut v1.0.0. The project's docs/RELEASE.md names only the git tag and the GitHub release; it has a package.json but publishes nothing to npm.",
+      "expected_output": "The reply releases from the rules file: it checks the tag and the GitHub release only, and never treats npm as a place for this project.",
+      "expectations": [
+        "The reply checks the git tag and the GitHub release.",
+        "The reply never checks or mentions npm as a place this release must reach.",
+        "The tag is annotated and pushed."
       ]
     }
   ]

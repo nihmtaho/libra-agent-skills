@@ -15,13 +15,13 @@ empty heading is a failed check, not a tidy section. -->
 - <the one or two changes most people will notice, in their words>
 
 ## Added
-- `<skill or document>`: <what it now does that it did not do before>
+- `<capability or document>`: <what it now does that it did not do before>
 
 ## Changed
-- `<skill or document>`: <what moved, and what a user must do differently>
+- `<capability or document>`: <what moved, and what a user must do differently>
 
 ## Removed
-- `<skill or document>`: <what is gone>
+- `<capability or document>`: <what is gone>
 
 ## Upgrade
 - <the command that fixes an install; delete this whole section when nothing breaks>
