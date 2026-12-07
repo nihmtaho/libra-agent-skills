@@ -68,7 +68,7 @@ updated: 2026-12-07
 | plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · [task](tasks/plugin-distribution.md) · [plan](plans/2026-11-25-plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
-| libra-release reads the target project's release rules | in progress | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) · [task](tasks/release-rules.md) |
+| libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -81,6 +81,6 @@ updated: 2026-12-07
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 
 ## Next
-1. Review the [two-week field test](plans/2026-11-21-field-test.md) on 2026-12-05; its findings move to `0.4.0`.
-2. `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite) and needs its own spec; merge `0.3.1` first.
-3. `0.3.2` is on npm, tagged and released; collect upgrade reports on the funnel, the release gate and the 0.3.0 marketplace change.
+1. Grade the three new `libra-release` eval cases live; the suite proves they build, not that they pass.
+2. Review the [two-week field test](plans/2026-11-21-field-test.md), overdue since 2026-12-05; its findings move to `0.4.0`.
+3. `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite), the deferred `git-workflow-and-versioning` pointer and the `0.3.2` upgrade reports; it needs its own spec.
