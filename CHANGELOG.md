@@ -2,7 +2,7 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
-## Unreleased
+## [0.3.3] - 2026-12-07
 
 The release skill becomes a shared one: it reads each project's release rules
 instead of assuming this repository's.
