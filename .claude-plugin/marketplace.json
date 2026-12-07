@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Small skills for coding agents, grouped by the work they do.",
-    "version": "0.3.0"
+    "version": "0.3.2"
   },
   "plugins": [
     {

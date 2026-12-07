@@ -58,9 +58,9 @@ or a release with nothing to record.
    section, claiming nothing the changelog does not. Publish with `gh release
    create v<version> --title "v<version>" --notes-file /tmp/<version>-notes.md`.
    No `gh`, or it errors: stop and say the release is tagged but unpublished.
-7. Run the gate in `references/release-gate.md`: `npm view <package> version`, the
-   remote tag, and `gh release view v<version>` shows no `<` placeholder. A tag
-   is not a release.
+7. Run the gate in `references/release-gate.md`: the version files (npm and the
+   plugin manifests), the remote tag, and `gh release view v<version>` shows no `<` placeholder.
+   A tag is not a release.
 8. Record the next version's first item in `docs/PROJECT.md` `## Next`, so the
    state file points at work that exists.
 

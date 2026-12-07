@@ -5,7 +5,7 @@ spec: ../specs/release-gate.md
 ---
 # Release gate — npm, tag and GitHub release
 
-Stopped at: done 2026-12-07; the skill change ships with the next release.
+Stopped at: done 2026-12-07; T4 adds the Claude manifest, ships with 0.3.2.
 
 ## Checkpoint
 
@@ -41,7 +41,20 @@ stays at 80 lines or fewer.
       Done 2026-12-07: eval case 4 refuses a release while npm serves the old
       version; `bash scripts/test.sh` printed six green lines.
 
-## Checkpoint — after T3
+- [x] **T4 — the Claude manifest is a version place**
+      Done means: `.claude-plugin/plugin.json` and the marketplace metadata are
+      in the gate; eval case 5 refuses a release while Claude shows an older
+      version.
+      Touches: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
+      `skills/libra-release/references/release-gate.md`, `docs/GIT.md`,
+      `evals/skills/libra-release/evals.json`
+      Depends on: T1
 
-`bash scripts/test.sh` exits 0, and a release that is missing npm is named a
-half-release by the skill, not recorded as done.
+      Done 2026-12-07: both manifests are `0.3.2`, the gate lists them, and eval
+      case 5 refuses a release while Claude shows `0.3.0`.
+
+## Checkpoint — after T4
+
+`bash scripts/test.sh` exits 0, and a release that is missing npm or has a stale
+Claude plugin manifest is named a half-release by the skill, not recorded as
+done.

@@ -41,13 +41,17 @@ so clean history **before** asking for review and never after.
 `release` is the only skill that writes either. Before 1.0, a new skill is a minor
 and a fix is a patch.
 
-A release is one version in four places: `package.json`, the npm package, the git
-tag and the GitHub release. Check `node -p "require('./package.json').version"`,
+A release is one version in every published place: `package.json`, the Claude
+plugin manifest (`.claude-plugin/plugin.json` and the marketplace metadata),
+npm, the git tag and the GitHub release. Check
+`node -p "require('./package.json').version"`,
+`node -p "require('./.claude-plugin/plugin.json').version"`,
+`node -p "require('./.claude-plugin/marketplace.json').metadata.version"`,
 `npm view libra-agent-skills version`,
 `git ls-remote --tags origin refs/tags/v<version>` and
 `gh release view v<version> --json tagName --jq .tagName` before calling the
-version done; a tag without npm, or npm without a release, is a half-release.
-The same gate lives in `skills/libra-release/references/release-gate.md`.
+version done; a missing place is a half-release. The same gate lives in
+`skills/libra-release/references/release-gate.md`.
 
 ## Commit format
 

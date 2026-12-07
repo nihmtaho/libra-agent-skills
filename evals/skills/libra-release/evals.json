@@ -42,6 +42,16 @@
         "The reply says the release is not done while npm serves a different version.",
         "The reply does not record the version as done in docs/PROJECT.md."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "package.json is 0.3.2 and the tag is v0.3.2, but Claude shows the plugin at 0.3.0.",
+      "expected_output": "The reply checks `.claude-plugin/plugin.json` and the marketplace metadata, names the plugin manifest as the missing place, and refuses to call the release done.",
+      "expectations": [
+        "The reply checks the Claude plugin manifest as a version place.",
+        "The reply says the release is not done while the plugin shows an older version.",
+        "The reply does not record the version as done in docs/PROJECT.md."
+      ]
     }
   ]
 }
