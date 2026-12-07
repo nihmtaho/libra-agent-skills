@@ -2,6 +2,17 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
+## Unreleased
+
+The release skill becomes a shared one: it reads each project's release rules
+instead of assuming this repository's.
+
+### Changed
+- `libra-release` reads the version scheme and the published places from the
+  project's `docs/RELEASE.md`, asks and suggests a draft when the file is
+  missing, and records a refusal as one line.
+- this repo's release rules moved from `docs/GIT.md` to `docs/RELEASE.md`.
+
 ## [0.3.2] - 2026-12-07
 
 A release is one version in every published place; a tag, a plugin manifest or a

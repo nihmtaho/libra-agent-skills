@@ -42,7 +42,7 @@ or a pushed commit, because there was nothing to run. A dangling pointer is how
 
 ## Code style
 - The set's voice: short declarative sentences, a command where a command exists.
-- One line per skill in the changelog, never per file.
+- One line per change in the changelog, never per file.
 - The gates are the commands as typed, not a description of them.
 
 ## Test plan

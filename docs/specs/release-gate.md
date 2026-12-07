@@ -30,12 +30,13 @@ makes the next session trust a false state.
    `.claude-plugin/plugin.json`, the marketplace metadata, the npm package, the
    git tag `v<version>`, and the GitHub release `v<version>`.
 2. The gate runs after the tag, the GitHub release and the npm publish. The
-   commands live in `skills/libra-release/references/release-gate.md`.
+   commands live in each project's `docs/RELEASE.md`; the gate reference says
+   how to run them.
 3. A tag without npm, npm without a GitHub release, or a plugin manifest that
    lags is a half-release: report the missing place and do not record the
    version as done.
-4. `docs/GIT.md` records the rule for this repository; the skill carries it for
-   every project.
+4. `docs/RELEASE.md` records the rules per project; the skill reads them and
+   assumes no place of its own.
 5. No automatic publish or marketplace refresh: the human may publish, and the
    skill verifies.
 

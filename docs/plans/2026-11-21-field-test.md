@@ -70,6 +70,7 @@ incorrect. For `wrong`, quote the exact words that were said.
 | 2026-11-25 | `libra-pomodoro` | `project-status` | `wrong` | Said “`docs/PROJECT.md` has no content”; the file has 77 lines. It inferred the project from file names and reported `Next: Unknown`. |
 | 2026-11-25 | `goxviet` | `project-status` | `wrong` | Said “`docs/PROJECT.md` is malformed … its line 5 is a tool-call string”; line 5 is `## Run & verify`. Standing and next came back unverified/unknown. |
 | 2026-11-25 | `libra-agent-skills` | `project-status` | `helped` | Four lines correct. The first Read was truncated; it used `sed`, then reported the right next step and the stale build task. |
+| 2026-12-07 | `libra-agent-skills` | `release` | `wrong` | Found by reading, not a run: the skill assumed this repo's places and wording for every project. Fixed per spec `release-rules.md` and ADR-0006. Deferred: `git-workflow-and-versioning` still writes `GIT.md` without a `RELEASE.md` pointer. |
 
 The first `Read` in these sessions can be truncated by the tool. The
 `libra-agent-skills` run used `sed` and was right; the other two trusted the

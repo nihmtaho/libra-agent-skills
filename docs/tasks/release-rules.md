@@ -5,7 +5,7 @@ spec: ../specs/release-rules.md
 ---
 # libra-release reads the target project's release rules
 
-Stopped at: T3, the paper trail not started
+Stopped at: T3 done; the branch awaits review and merge
 
 ## Checkpoint — after T1
 `bash scripts/check-docs.sh docs/RELEASE.md` exits 0, and every place
@@ -29,7 +29,7 @@ Stopped at: T3, the paper trail not started
       `evals/skills/libra-release/evals.json`,
       `evals/skills/fixtures.sh`, `evals/run.sh`
       Depends on: T1
-- [ ] **T3 — the paper trail**
+- [x] **T3 — the paper trail**
       Done means: `CHANGELOG.md` has the `Unreleased` line, the specs that now
       disagree point at the rules file, and the git-workflow contract gap is
       recorded as one finding line.
