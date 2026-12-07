@@ -4,16 +4,18 @@ All notable changes to this skill set. Earlier releases are in the git tags.
 
 ## [0.3.2] - 2026-12-07
 
-A release is now one version in four places; a tag or a GitHub release without
-npm is a half-release.
+A release is one version in every published place; a tag, a plugin manifest or a
+GitHub release that lags is a half-release.
 
 ### Fixed
-- `libra-release` runs a four-place gate over `package.json`, npm, the git tag
-  and the GitHub release, and refuses to record a version as done while one is
-  behind.
-- `docs/GIT.md` records the four commands for this repository.
-- `libra-release` eval case 4 proves a release is refused while npm still serves
-  the old version.
+- `libra-release` runs a gate over `package.json`, the Claude plugin manifest,
+  npm, the git tag and the GitHub release, and refuses to record a version as
+  done while one is behind.
+- `docs/GIT.md` records the same gate for this repository.
+- `.claude-plugin/plugin.json` and the marketplace metadata now carry the release
+  version, so Claude Code sees the new plugin.
+- `libra-release` eval cases 4 and 5 prove a release is refused while npm or the
+  plugin manifest still serves the old version.
 
 ## [0.3.1] - 2026-12-05
 
