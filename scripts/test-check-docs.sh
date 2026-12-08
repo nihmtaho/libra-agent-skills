@@ -733,6 +733,162 @@ EOF
 expect_fail "plan repeats a bulleted Touches" "plan repeats a task field: Touches" \
   "$tmp/docs/plans/2026-01-02_bullet.md"
 
+doc docs/plans/2026-01-02_quote.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+> **Touches:** `src/x`
+EOF
+expect_fail "plan repeats a quoted bold Touches" "plan repeats a task field: Touches" \
+  "$tmp/docs/plans/2026-01-02_quote.md"
+
+doc docs/plans/2026-01-02_star-box.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+* [ ] x
+EOF
+expect_fail "plan carries an asterisk checkbox" "plan carries a task checkbox" \
+  "$tmp/docs/plans/2026-01-02_star-box.md"
+
+doc docs/plans/2026-01-02_wide-checkpoint.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+##  Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_fail "plan carries a wide-spaced checkpoint" "plan carries a task checkpoint" \
+  "$tmp/docs/plans/2026-01-02_wide-checkpoint.md"
+
+doc docs/plans/2026-01-02_checkpointing.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+## Checkpointing strategy
+
+Run the suite once per task.
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_clean "a plan section merely named Checkpointing" \
+  "$tmp/docs/plans/2026-01-02_checkpointing.md"
+
 doc docs/plans/2026-01-02_box.md <<'EOF'
 ---
 title: x
@@ -996,6 +1152,51 @@ Stopped at: not started
 EOF
 expect_fail "task carries an unnumbered step" "task carries a plan step" \
   "$tmp/docs/tasks/step-bare.md"
+
+doc docs/tasks/step-numbered.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      1. **Step 1** write the test
+EOF
+expect_fail "task carries a numbered step" "task carries a plan step" \
+  "$tmp/docs/tasks/step-numbered.md"
+
+doc docs/tasks/prose.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Steps to reproduce a failure: run the checkpoint twice.
+      - Step back and re-read the spec before finishing.
+      **Detail:** [T1](./../plans/2026-01-02_valid.md#task-1 "why")
+EOF
+expect_clean "a task whose prose starts with Step" "$tmp/docs/tasks/prose.md"
 
 # Anchor rules: a task heading needs an anchor with the same number, in order.
 doc docs/plans/2026-01-02_noanchor.md <<'EOF'
@@ -1267,6 +1468,29 @@ EOF
 expect_fail "plan target not found" "plan target not found: ../plans/2026-01-02_missing.md" \
   "$tmp/docs/tasks/missing-plan.md"
 
+doc docs/tasks/empty-plan.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan:
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+EOF
+expect_fail "empty plan: value" "plan: has no value" \
+  "$tmp/docs/tasks/empty-plan.md"
+
 doc docs/tasks/detail-outside.md <<'EOF'
 ---
 title: x
@@ -1365,6 +1589,87 @@ Stopped at: not started
 EOF
 expect_fail "Detail label names another task" "Detail: label is T2, expected T1" \
   "$tmp/docs/tasks/detail-label.md"
+
+doc docs/tasks/detail-unbold.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+
+- [ ] T2 — y
+      Done means: y
+      Touches: `src/y`
+      Depends on: T1
+EOF
+expect_fail "unbolded task entry without a Detail" "task T2 has no Detail: link" \
+  "$tmp/docs/tasks/detail-unbold.md"
+
+doc docs/tasks/detail-mid.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+
+- [ ] **T2 — y**
+      Done means: y
+      Touches: `src/y`
+      Depends on: T1
+      Detail: [T2](../plans/2026-01-02_valid.md#task-2)
+EOF
+expect_fail "a task missing a Detail before one that has it" "task T1 has no Detail: link" \
+  "$tmp/docs/tasks/detail-mid.md"
+
+doc docs/tasks/asterisk-entry.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+* [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+EOF
+expect_fail "asterisk task entry without a Detail" "task T1 has no Detail: link" \
+  "$tmp/docs/tasks/asterisk-entry.md"
 
 doc docs/imports/plain.md <<'EOF'
 ---
@@ -1747,6 +2052,35 @@ else
   esac
 fi
 rm -rf "$tree/skills/libra-list-plan"
+
+mkdir -p "$tree/skills/libra-find-plan"
+sed 's/^name: libra-ship$/name: libra-find-plan/; s/^# libra-ship$/# libra-find-plan/' \
+  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-find-plan/SKILL.md"
+printf '\nRun find docs/plans -name "*.md" to find the plan.\n' >> "$tree/skills/libra-find-plan/SKILL.md"
+if out=$(bash "$tree/scripts/check.sh" 2>&1); then
+  echo "FAIL check.sh stayed green on a docs/plans/ find"
+  fail=1
+else
+  case "$out" in
+    *"docs/plans/ glob or directory listing"*) ;;
+    *) echo "FAIL check.sh lost the no-glob rule for a find: $out"; fail=1 ;;
+  esac
+fi
+rm -rf "$tree/skills/libra-find-plan"
+
+# A bare mention is allowed, and a word that merely starts with a verb is not a
+# listing: "a finding in docs/plans" must not fail the skill contract.
+mkdir -p "$tree/skills/libra-prose-plan"
+sed 's/^name: libra-ship$/name: libra-prose-plan/; s/^# libra-ship$/# libra-prose-plan/' \
+  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-prose-plan/SKILL.md"
+sed -i.bak 's/^\(for s in .*\); do$/\1 libra-prose-plan; do/' "$tree/README.md"
+rm -f "$tree/README.md.bak"
+printf '\nA finding in docs/plans is not a source; Globally, docs/plans holds many plans.\n' >> "$tree/skills/libra-prose-plan/SKILL.md"
+if ! out=$(bash "$tree/scripts/check.sh" 2>&1); then
+  echo "FAIL check.sh rejected a bare docs/plans mention: $out"
+  fail=1
+fi
+rm -rf "$tree/skills/libra-prose-plan"
 
 # The untrusted-text rule must name the skill that carries the rules: a stray
 # "untrusted" elsewhere is not a policy, and every common spelling is a trigger.

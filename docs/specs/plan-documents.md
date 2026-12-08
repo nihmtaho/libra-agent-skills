@@ -33,8 +33,10 @@ found instead of the one the state links. Discovery is decided in
   `libra-plan-work`. Header: Goal, Architecture, Tech Stack, `Spec:` link,
   Global Constraints, Review Focus; then File Structure; then one
   `### Task N: <name>` per task, preceded by `<a id="task-N"></a>`, carrying
-  `Interfaces:` (Consumes/Produces) and numbered steps. It carries no
-  `Done means:`, `Touches:`, `Depends on:`, `- [ ]`, or `Files:` block.
+  `Interfaces:` (Consumes/Produces) and numbered steps. It carries no task
+  field — `Done means:`, `Touches:`, `Depends on:`, `Stopped at:`, `Files:`,
+  `Checkpoint:` — no `## Checkpoint`, and no `- [ ]`, whatever wrapper carries
+  it.
 - `docs/tasks/<feature>.md` — stays the entry point and status file. Frontmatter
   gains `plan:`; each task entry gains
   `Detail: [T<n>](../plans/<date>_<slug>.md#task-<n>)`.
@@ -79,7 +81,7 @@ found instead of the one the state links. Discovery is decided in
   ADR line.
 
 ## Code style
-- `scripts/check-docs.sh`: bash and awk, one `bad(n, rule)` per rule,
+- `scripts/check-docs.sh`: bash and awk, one `report(n, rule)` per rule,
   `FAIL <path>:<line>: <rule>`, dispatch by path; imitate the existing
   `docs/tasks/*.md` branch.
 - Skill prose: short declarative sentences, a command where one exists; imitate

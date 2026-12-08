@@ -13,7 +13,7 @@ updated: 2026-12-08
 ## Features
 | Feature | Status | Stopped at | Docs |
 |---|---|---|---|
-| decoy feature | in progress | | [task](tasks/decoy.md) · [plan](plans/2026-01-02_real-feature.md) |
+| decoy feature | in progress | | [task](tasks/decoy.md) |
 
 ## Decisions
 - none.
