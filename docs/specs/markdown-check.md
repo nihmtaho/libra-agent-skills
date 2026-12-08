@@ -37,7 +37,8 @@ Generic, every file under `docs/`:
    reads a line with that indent stripped. Text after an opening run is an info
    string; text after a closing run means it is content.
 7. Every `](path)` that is not `http(s)`, `mailto` or `#anchor` resolves to a file
-   that exists, relative to the document.
+   that exists, relative to the document. A target containing `<` is a template
+   placeholder, not a path, and is skipped.
 8. When two consecutive rows start with `|`, the second must be a separator row
    whose cells are all `:?-+:?`; without one the pipes render as one paragraph of
    text. A line indented four or more spaces is a code block, so its rows are not
@@ -50,7 +51,7 @@ Per type, by path, in this order of match:
 | `docs/PROJECT.md` | `## Run & verify`, `## Module map`, `## Features`, `## Decisions`, `## Next` |
 | `docs/specs/*.md` | `## Problem`, `## Use cases`, `## Acceptance criteria`, `## Out of scope` |
 | `docs/adr/*.md` | `## Context`, `## Decision`, `## Rejected options`, `## Consequences` |
-| `docs/tasks/*.md` | `Stopped at:`, `## Checkpoint`, `spec:` in frontmatter, at least one `- [ ]` or `- [x]`; a closed schema: no fence, `Step` label, numbered step or `Interfaces:`, whatever wrapper carries it; with `plan:`: one `Detail: [T<n>]` per task, the label names the task, the target resolves and carries `spec:` and the anchor |
+| `docs/tasks/*.md` | `Stopped at:`, `## Checkpoint`, `spec:` in frontmatter, at least one `- [ ]`, `* [ ]` or `+ [ ]`; a closed schema: no fence, `Step` label, numbered step or `Interfaces:`, whatever wrapper carries it; with `plan:`: one `Detail: [T<n>]` per task, the label names the task, the target resolves and carries `spec:` and the anchor |
 | `docs/plans/*.md` | filename `YYYY-MM-DD_desc.md`; with `spec:`: `## Goal`, `## Architecture`, `## Tech Stack`, `## Spec`, `## Global Constraints`, `## Review Focus`, `## File Structure`, at least one `### Task N:` with `<a id="task-N">` immediately before, in order, no duplicate anchor; no task field (`Done means:`, `Touches:`, `Depends on:`, `Stopped at:`, `Files:`, `Checkpoint:`), `## Checkpoint` or checkbox, whatever list, quote or emphasis wrapper carries it. Without `spec:`: history, grandfathered |
 | `docs/imports/*.md` | `trust: external` in frontmatter; the one-H1 rules do not apply, because the first line names the source file |
 | `docs/ideas/*.md` | `## Problem`, `## Options considered`, `## Chosen direction`, `## Riskiest assumption`, `## Cheapest test` |

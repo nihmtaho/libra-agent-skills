@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: all tasks done 2026-12-08; review passed at 0e6d08a; wrapper bypasses fixed, re-review next
+Stopped at: all tasks done 2026-12-08; checker hardened after review; re-review next
 
 ## Checkpoint
 

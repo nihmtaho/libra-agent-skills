@@ -111,6 +111,8 @@ for f in "$@"; do
     [ -n "${target:-}" ] || continue
     target=${target%%\"*}; target=${target%" "}; target=${target%%#*}
     case "$target" in ''|http://*|https://*|mailto:*|\#*) continue ;; esac
+    # a template link names a path with <placeholders>; there is nothing to resolve
+    case "$target" in *'<'*) continue ;; esac
     # shortcut: percent-encoded paths are not decoded, upgrade if a link uses %20
     [ -e "$(dirname "$f")/$target" ] ||
       { echo "FAIL $f:$line: link target not found: $target"; fail=1; }
@@ -201,23 +203,32 @@ for f in "$@"; do
       prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
         function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
         # A label counts whatever wraps it: list, quote, number, emphasis, heading.
-        function clean(s,  t) {
+        # Strip to a fixed point, so an outer wrapper cannot hide an inner one.
+        function clean(s,  t, prev) {
           t = s; sub(/^[ \t]*/, "", t)
           while (1) {
-            if (t ~ /^>[ \t]*/) { sub(/^>[ \t]*/, "", t); continue }
-            if (t ~ /^[-*+][ \t]+/) { sub(/^[-*+][ \t]+/, "", t); continue }
-            if (t ~ /^[0-9]+[.)][ \t]+/) { sub(/^[0-9]+[.)][ \t]+/, "", t); continue }
-            break
+            prev = t
+            sub(/^>[ \t]*/, "", t)
+            sub(/^[-*+][ \t]+/, "", t)
+            sub(/^[0-9]+[.)][ \t]+/, "", t)
+            sub(/^#+[ \t]*/, "", t)
+            sub(/^(\*\*|__|\*|_)/, "", t)
+            sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
+            if (t == prev) break
           }
-          sub(/^#+[ \t]*/, "", t)
-          sub(/^(\*\*|__|\*|_)/, "", t); sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
           return t }
-        # a numbered step keeps its number when the outer wrapper is removed
-        function unwrap(s,  u) {
+        # the same strip without the number and heading markers: a numbered step
+        # keeps its number, and a checkpoint must still look like a heading.
+        function unwrap(s,  u, prev) {
           u = s; sub(/^[ \t]*/, "", u)
-          while (u ~ /^>[ \t]*/) sub(/^>[ \t]*/, "", u)
-          while (u ~ /^[-*+][ \t]+/) sub(/^[-*+][ \t]+/, "", u)
-          sub(/^(\*\*|__|\*|_)/, "", u)
+          while (1) {
+            prev = u
+            sub(/^>[ \t]*/, "", u)
+            sub(/^[-*+][ \t]+/, "", u)
+            sub(/^(\*\*|__|\*|_)/, "", u)
+            sub(/(\*\*|__|\*|_)[ \t]*$/, "", u)
+            if (u == prev) break
+          }
           return u }
         { n = $1; line = substr($0, index($0, "\t") + 1)
           t = tolower(clean(line))
@@ -232,7 +243,11 @@ for f in "$@"; do
             report(n, "task repeats a plan field: Interfaces") }
         END { exit problem ? 1 : 0 }' || fail=1
       planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:[ ]*/{sub(/^plan:[ ]*/,""); print; exit}' "$f")
-      if [ -n "$planpath" ]; then
+      # a shipped template names a plan with <placeholders>: nothing to resolve,
+      # and the real file is written from it with concrete values.
+      placeholder=0
+      case "$planpath" in *'<'*) placeholder=1 ;; esac
+      if [ -n "$planpath" ] && [ "$placeholder" = 0 ]; then
         planrel=$planpath
         while [ "${planrel#./}" != "$planrel" ]; do planrel=${planrel#./}; done
         case "$planpath" in
@@ -248,16 +263,18 @@ for f in "$@"; do
           { echo "FAIL $f:1: task has plan: but no Detail: link"; fail=1; }
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" -v planrel="$planrel" '
           function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
-          function clean(s,  t) {
+          function clean(s,  t, prev) {
             t = s; sub(/^[ \t]*/, "", t)
             while (1) {
-              if (t ~ /^>[ \t]*/) { sub(/^>[ \t]*/, "", t); continue }
-              if (t ~ /^[-*+][ \t]+/) { sub(/^[-*+][ \t]+/, "", t); continue }
-              if (t ~ /^[0-9]+[.)][ \t]+/) { sub(/^[0-9]+[.)][ \t]+/, "", t); continue }
-              break
+              prev = t
+              sub(/^>[ \t]*/, "", t)
+              sub(/^[-*+][ \t]+/, "", t)
+              sub(/^[0-9]+[.)][ \t]+/, "", t)
+              sub(/^#+[ \t]*/, "", t)
+              sub(/^(\*\*|__|\*|_)/, "", t)
+              sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
+              if (t == prev) break
             }
-            sub(/^#+[ \t]*/, "", t)
-            sub(/^(\*\*|__|\*|_)/, "", t); sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
             return t }
           { n = $1; line = substr($0, index($0, "\t") + 1)
             if (line ~ /^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/) {
@@ -301,6 +318,8 @@ for f in "$@"; do
               { echo "FAIL $f:1: plan has no anchor task-$n"; fail=1; }
           done
         fi
+      elif [ "$placeholder" = 1 ]; then
+        :
       elif awk -v e="$fmend" 'NR<=e && /^plan:/{ok=1} END{exit !ok}' "$f"; then
         echo "FAIL $f:1: plan: has no value"; fail=1
       elif grep -qiE '^[ \t]*([-*+][ \t]+)?(\*\*|__)?detail[ \t]*:' "$f"; then
@@ -342,17 +361,32 @@ for f in "$@"; do
           }' || fail=1
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
           function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
-          function clean(s,  t) {
+          function clean(s,  t, prev) {
             t = s; sub(/^[ \t]*/, "", t)
             while (1) {
-              if (t ~ /^>[ \t]*/) { sub(/^>[ \t]*/, "", t); continue }
-              if (t ~ /^[-*+][ \t]+/) { sub(/^[-*+][ \t]+/, "", t); continue }
-              if (t ~ /^[0-9]+[.)][ \t]+/) { sub(/^[0-9]+[.)][ \t]+/, "", t); continue }
-              break
+              prev = t
+              sub(/^>[ \t]*/, "", t)
+              sub(/^[-*+][ \t]+/, "", t)
+              sub(/^[0-9]+[.)][ \t]+/, "", t)
+              sub(/^#+[ \t]*/, "", t)
+              sub(/^(\*\*|__|\*|_)/, "", t)
+              sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
+              if (t == prev) break
             }
-            sub(/^#+[ \t]*/, "", t)
-            sub(/^(\*\*|__|\*|_)/, "", t); sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
             return t }
+          # wrappers without the heading marker: a checkpoint is a heading, and
+          # bare prose that opens with the word is not one
+          function unwrap(s,  u, prev) {
+            u = s; sub(/^[ \t]*/, "", u)
+            while (1) {
+              prev = u
+              sub(/^>[ \t]*/, "", u)
+              sub(/^[-*+][ \t]+/, "", u)
+              sub(/^(\*\*|__|\*|_)/, "", u)
+              sub(/(\*\*|__|\*|_)[ \t]*$/, "", u)
+              if (u == prev) break
+            }
+            return u }
           { n = $1; line = substr($0, index($0, "\t") + 1)
             t = clean(line)
             if (t ~ /^\[[ xX]\]/)
@@ -360,7 +394,7 @@ for f in "$@"; do
             else if (tolower(t) ~ /^(done means|touches|depends on|stopped at|files|checkpoint)[ \t]*:/) {
               fld = t; sub(/[ \t]*:.*/, "", fld)
               report(n, "plan repeats a task field: " fld) }
-            else if (tolower(t) ~ /^checkpoint([ \t:]|$)/)
+            else if (tolower(unwrap(line)) ~ /^#+[ \t]+checkpoint([ \t:]|$)/)
               report(n, "plan carries a task checkpoint") }
           END { exit problem ? 1 : 0 }' || fail=1
       fi

@@ -78,7 +78,7 @@ done
 # A plan is reached through its task link, never by listing the directory: a
 # listing can pick another feature's plan or another tool's plan.
 while IFS= read -r sf; do
-  if grep -qiE 'docs/plans/\*|(^|[^[:alnum:]_])(ls|list|find|glob|cd)([ \t]+-{1,2}[^ \t]+)*[ \t]+["'"'"']?(\./)?docs/plans([^[:alnum:]_]|$)' "$sf"; then
+  if grep -qiE 'docs/plans/\*|(^|[^[:alnum:]_])(ls|list|find|glob|cd)([ \t]+-{1,2}[^ \t]+)*[ \t]+["'"'"']?(\.\./|\./)?docs/plans([/ \t"'"'"']|$)' "$sf"; then
     echo "FAIL ${sf#$root/}: names a docs/plans/ glob or directory listing; follow the task's plan: link"
     fail=1
   fi
