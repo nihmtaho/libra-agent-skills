@@ -1045,6 +1045,45 @@ EOF
 expect_fail "plan carries a bold-wrapped checkpoint heading" "plan carries a task checkpoint" \
   "$tmp/docs/plans/2026-01-02_bold-checkpoint.md"
 
+doc docs/plans/2026-01-02_gap-anchor.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+x
+
+<a id="task-1"></a>
+
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_fail "an anchor separated from its heading by a blank line" \
+  "anchor task-1 has no task heading" \
+  "$tmp/docs/plans/2026-01-02_gap-anchor.md"
+
 doc docs/plans/2026-01-02_bold-field.md <<'EOF'
 ---
 title: x
@@ -2200,6 +2239,84 @@ Stopped at: not started
 EOF
 expect_fail "a task missing a Detail before one that has it" "task T1 has no Detail: link" \
   "$tmp/docs/tasks/detail-mid.md"
+
+doc docs/tasks/detail-underscored.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+
+- [ ] __T2 — y__
+      Done means: y
+      Touches: `src/y`
+      Depends on: T1
+EOF
+expect_fail "an underscored task entry without a Detail" "task T2 has no Detail: link" \
+  "$tmp/docs/tasks/detail-underscored.md"
+
+doc docs/tasks/entry-mixed-emphasis.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **_T1 — x_**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_clean "a task entry wrapped in bold and italic" \
+  "$tmp/docs/tasks/entry-mixed-emphasis.md"
+
+doc docs/tasks/placeholder-plan.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/<date>_<slug>.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T9](../plans/<date>.md#task-99)
+EOF
+expect_fail "a real task whose plan path holds a placeholder" \
+  "plan target not found: ../plans/<date>_<slug>.md" \
+  "$tmp/docs/tasks/placeholder-plan.md"
 
 doc docs/tasks/asterisk-entry.md <<'EOF'
 ---

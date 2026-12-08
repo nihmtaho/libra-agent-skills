@@ -208,6 +208,7 @@ for f in "$@"; do
           t = s; sub(/^[ \t]*/, "", t)
           while (1) {
             prev = t
+            sub(/^[ \t]*/, "", t)
             sub(/^>[ \t]*/, "", t)
             sub(/^[-*+][ \t]+/, "", t)
             sub(/^[0-9]+[.)][ \t]+/, "", t)
@@ -224,6 +225,7 @@ for f in "$@"; do
           u = s; sub(/^[ \t]*/, "", u)
           while (1) {
             prev = u
+            sub(/^[ \t]*/, "", u)
             sub(/^>[ \t]*/, "", u)
             sub(/^[-*+][ \t]+/, "", u)
             sub(/^(\*\*|__|\*|_)/, "", u)
@@ -263,7 +265,7 @@ for f in "$@"; do
           sed -n '1,10p' "$plantarget" | grep -qE '^spec:[ \t]+[^ \t]' ||
             { echo "FAIL $f:1: plan target has no spec: in frontmatter"; fail=1; }
         fi
-        grep -qiE '^[ \t]*([-*+][ \t]+)?(\*\*|__)?detail[ \t]*:' "$f" ||
+        grep -qiE '^[ \t]*([-*+][ \t]+)?(\*\*|__|\*|_)?detail[*_]*[ \t]*:' "$f" ||
           { echo "FAIL $f:1: task has plan: but no Detail: link"; fail=1; }
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" -v planrel="$planrel" '
           function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
@@ -271,6 +273,7 @@ for f in "$@"; do
             t = s; sub(/^[ \t]*/, "", t)
             while (1) {
               prev = t
+              sub(/^[ \t]*/, "", t)
               sub(/^>[ \t]*/, "", t)
               sub(/^[-*+][ \t]+/, "", t)
               sub(/^[0-9]+[.)][ \t]+/, "", t)
@@ -279,21 +282,32 @@ for f in "$@"; do
               sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
               if (t == prev) break
             }
+            gsub(/\*\*|__/, "", t)
             return t }
           { n = $1; line = substr($0, index($0, "\t") + 1)
             if (line ~ /^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/) {
-              e = line; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/, "", e); sub(/^\*\*/, "", e)
+              e = line; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/, "", e)
+              while (e ~ /^(\*\*|__|\*|_)/) sub(/^(\*\*|__|\*|_)/, "", e)
               if (e ~ /^T[0-9]+/) {
                 if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
                 cur = e; sub(/^T/, "", cur); sub(/[^0-9].*/, "", cur)
                 seen[cur] = 0; curline = n; next
               }
             }
-            if (tolower(clean(line)) ~ /^detail[ \t]*:/) {
+            if (tolower(clean(line)) ~ /^detail[*_]*[ \t]*:/) {
               if (cur == "") { report(n, "Detail: outside a task"); next }
               if (seen[cur]) report(n, "task T" cur " has more than one Detail: link")
               seen[cur] = 1
-              tgt = clean(line); sub(/^[^:]*:[ \t]*/, "", tgt)
+              # the tail is read from the raw line: clean() drops emphasis markers
+              # everywhere, which would also drop a `__` inside a plan path.
+              tgt = line; sub(/^[ \t]*/, "", tgt)
+              while (1) {
+                pv = tgt
+                sub(/^[ \t]*/, "", tgt); sub(/^>[ \t]*/, "", tgt)
+                sub(/^[-*+][ \t]+/, "", tgt); sub(/^(\*\*|__|\*|_)/, "", tgt)
+                if (tgt == pv) break
+              }
+              sub(/^[A-Za-z]+[*_]*[ \t]*:[ \t]*/, "", tgt)
               if (match(tgt, /\[[^]]*\]\([^)]*\)/)) {
                 whole = substr(tgt, RSTART, RLENGTH)
                 label = whole; sub(/\].*/, "", label); sub(/^\[/, "", label)
@@ -317,7 +331,7 @@ for f in "$@"; do
             exit problem ? 1 : 0
           }' || fail=1
         if [ -f "$plantarget" ]; then
-          for n in $(prose "$fmend" "$f" | awk -F'\t' '{ if ($2 ~ /^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/) { s=$2; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/,"",s); sub(/^\*\*/,"",s); if (s ~ /^T[0-9]+/) { sub(/^T/,"",s); sub(/[^0-9].*/,"",s); print s } } }'); do
+          for n in $(prose "$fmend" "$f" | awk -F'\t' '{ if ($2 ~ /^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/) { s=$2; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/,"",s); while (s ~ /^(\*\*|__|\*|_)/) sub(/^(\*\*|__|\*|_)/,"",s); if (s ~ /^T[0-9]+/) { sub(/^T/,"",s); sub(/[^0-9].*/,"",s); print s } } }'); do
             grep -qF "<a id=\"task-$n\"></a>" "$plantarget" ||
               { echo "FAIL $f:1: plan has no anchor task-$n"; fail=1; }
           done
@@ -326,7 +340,7 @@ for f in "$@"; do
         :
       elif awk -v e="$fmend" 'NR<=e && /^plan:/{ok=1} END{exit !ok}' "$f"; then
         echo "FAIL $f:1: plan: has no value"; fail=1
-      elif grep -qiE '^[ \t]*([-*+][ \t]+)?(\*\*|__)?detail[ \t]*:' "$f"; then
+      elif grep -qiE '^[ \t]*([-*+][ \t]+)?(\*\*|__|\*|_)?detail[*_]*[ \t]*:' "$f"; then
         echo "FAIL $f:1: Detail: without plan: in frontmatter"; fail=1
       fi
       ;;
@@ -338,7 +352,12 @@ for f in "$@"; do
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
           function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
           { n = $1; line = substr($0, index($0, "\t") + 1)
-            if (line !~ /[^ \t]/) next
+            # "immediately before" means the next line, so a blank line between
+            # the anchor and its heading breaks the pair.
+            if (line !~ /[^ \t]/) {
+              if (pending != "") { report(pendingline, "anchor task-" pending " has no task heading"); pending = "" }
+              next
+            }
             if (line ~ /^<a id="task-[0-9]+"><\/a>$/) {
               id = line; sub(/^<a id="task-/, "", id); sub(/"><\/a>$/, "", id)
               if (pending != "") {
@@ -369,6 +388,7 @@ for f in "$@"; do
             t = s; sub(/^[ \t]*/, "", t)
             while (1) {
               prev = t
+              sub(/^[ \t]*/, "", t)
               sub(/^>[ \t]*/, "", t)
               sub(/^[-*+][ \t]+/, "", t)
               sub(/^[0-9]+[.)][ \t]+/, "", t)
@@ -377,6 +397,7 @@ for f in "$@"; do
               sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
               if (t == prev) break
             }
+            gsub(/\*\*|__/, "", t)
             return t }
           # wrappers without the heading marker: a checkpoint is a heading, and
           # bare prose that opens with the word is not one
@@ -384,12 +405,14 @@ for f in "$@"; do
             u = s; sub(/^[ \t]*/, "", u)
             while (1) {
               prev = u
+              sub(/^[ \t]*/, "", u)
               sub(/^>[ \t]*/, "", u)
               sub(/^[-*+][ \t]+/, "", u)
               sub(/^(\*\*|__|\*|_)/, "", u)
               sub(/(\*\*|__|\*|_)[ \t]*$/, "", u)
               if (u == prev) break
             }
+            gsub(/\*\*|__/, "", u)
             return u }
           { n = $1; line = substr($0, index($0, "\t") + 1)
             t = clean(line)
