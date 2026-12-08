@@ -105,23 +105,23 @@ found instead of the one the state links. Discovery is decided in
   change-review checklist is the layer.
 
 ## Acceptance criteria
-- [ ] `bash scripts/test-check-docs.sh` exits 0 and prints `fixtures passed`;
+- [x] `bash scripts/test-check-docs.sh` exits 0 and prints `fixtures passed`;
       each new rule has a fixture whose FAIL line names it.
-- [ ] A plan containing `- [ ]`, `Done means:`, `Touches:` or `Depends on:`
+- [x] A plan containing `- [ ]`, `Done means:`, `Touches:` or `Depends on:`
       fails; a task containing a fenced block or `Step` fails.
-- [ ] `Detail: ...#task-2` with no `<a id="task-2">` fails; a duplicate or
+- [x] `Detail: ...#task-2` with no `<a id="task-2">` fails; a duplicate or
       orphan anchor fails.
-- [ ] A skill containing `docs/plans/*`, `ls docs/plans`, `find docs/plans` or
+- [x] A skill containing `docs/plans/*`, `ls docs/plans`, `find docs/plans` or
       `glob` fails `bash scripts/check.sh`.
-- [ ] The decoy case resolves the linked plan: its unique value reaches the
+- [x] The decoy case resolves the linked plan: its unique value reaches the
       code, the foreign plan's value does not, and the grader's self-test
       passes.
-- [ ] `libra-build` stops and names `libra-plan-work` when the task's `plan:`
+- [x] `libra-build` stops and names `libra-plan-work` when the task's `plan:`
       is missing or the link is broken; it never lists `docs/plans/`.
-- [ ] All four existing plans are renamed to `YYYY-MM-DD_desc.md`, every link
+- [x] All four existing plans are renamed to `YYYY-MM-DD_desc.md`, every link
       resolves, and their content is unchanged.
-- [ ] `bash scripts/test.sh` exits 0 with six green lines.
-- [ ] `bash scripts/check-docs.sh docs/specs/plan-documents.md` exits 0.
+- [x] `bash scripts/test.sh` exits 0 with six green lines.
+- [x] `bash scripts/check-docs.sh docs/specs/plan-documents.md` exits 0.
 
 ## Out of scope
 - Retrofitting the five historical task files and four historical plans: they

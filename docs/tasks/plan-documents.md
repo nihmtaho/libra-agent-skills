@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: T6 done 2026-12-08; T7 next
+Stopped at: all tasks done 2026-12-08; ready for review
 
 ## Checkpoint
 
@@ -68,7 +68,7 @@ Stopped at: T6 done 2026-12-08; T7 next
       Touches: `skills/libra-build/SKILL.md`, `skills/libra-ship/SKILL.md`
       Depends on: T5
 
-- [ ] **T7 — The decoy case proves the right plan**
+- [x] **T7 — The decoy case proves the right plan**
       Done means: `bash evals/behavior/run.sh plan-link-decoy --self-test`
       prints `self-test passed`; the fixture grades red, the fix grades green,
       and the wrong answer using the decoy's value grades red.
