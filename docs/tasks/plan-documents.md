@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: T2 done 2026-12-08; T3 next
+Stopped at: T3 done 2026-12-08; T4 next
 
 ## Checkpoint
 
@@ -33,7 +33,7 @@ Stopped at: T2 done 2026-12-08; T3 next
       `scripts/test-check-docs.sh`, `evals/self-test.sh`
       Depends on: T1
 
-- [ ] **T3 — A Detail anchor must exist**
+- [x] **T3 — A Detail anchor must exist**
       Done means: `bash scripts/test-check-docs.sh` prints `fixtures passed`; a
       `Detail: ...#task-2` with no `<a id="task-2">`, a duplicate anchor and an
       orphan anchor each fail with the rule named; `bash evals/self-test.sh`

@@ -808,6 +808,235 @@ Stopped at: not started
 EOF
 expect_clean "a valid task" "$tmp/docs/tasks/valid.md"
 
+# Anchor rules: a task heading needs an anchor with the same number, in order.
+doc docs/plans/2026-01-02_noanchor.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+### Task 1: x
+
+1. x
+EOF
+expect_fail "task heading without an anchor" "task heading has no anchor" \
+  "$tmp/docs/plans/2026-01-02_noanchor.md"
+
+doc docs/plans/2026-01-02_orphan.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+<a id="task-1"></a>
+
+text
+EOF
+expect_fail "orphan anchor" "anchor task-1 has no task heading" \
+  "$tmp/docs/plans/2026-01-02_orphan.md"
+
+doc docs/plans/2026-01-02_mismatch.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+<a id="task-2"></a>
+### Task 1: x
+
+1. x
+EOF
+expect_fail "anchor for another task" "anchor task-2 precedes task 1" \
+  "$tmp/docs/plans/2026-01-02_mismatch.md"
+
+doc docs/plans/2026-01-02_order.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+<a id="task-2"></a>
+### Task 2: x
+
+1. x
+EOF
+expect_fail "task heading out of order" "task heading is out of order" \
+  "$tmp/docs/plans/2026-01-02_order.md"
+
+# A task linked to its plan: plan: and Detail: agree.
+doc docs/tasks/with-plan.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: `bash scripts/test.sh` exits 0.
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_clean "a task linked to its plan" "$tmp/docs/tasks/with-plan.md"
+
+doc docs/tasks/wrong-anchor.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-2)
+EOF
+expect_fail "Detail anchor for another task" "Detail: anchor is task-2, expected task-1" \
+  "$tmp/docs/tasks/wrong-anchor.md"
+
+doc docs/tasks/other-plan.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_noanchor.md#task-1)
+EOF
+expect_fail "Detail points at another plan" "Detail: points at another plan: ../plans/2026-01-02_noanchor.md" \
+  "$tmp/docs/tasks/other-plan.md"
+
+doc docs/tasks/no-detail.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+EOF
+expect_fail "task plan: without Detail:" "task has plan: but no Detail: link" \
+  "$tmp/docs/tasks/no-detail.md"
+
+doc docs/tasks/detail-no-plan.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_fail "Detail: without plan:" "Detail: without plan: in frontmatter" \
+  "$tmp/docs/tasks/detail-no-plan.md"
+
+doc docs/tasks/no-anchor.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_noanchor.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_noanchor.md#task-1)
+EOF
+expect_fail "plan target has no anchor" "plan has no anchor task-1" \
+  "$tmp/docs/tasks/no-anchor.md"
+
+doc docs/tasks/historical-plan.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-01_history.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-01_history.md#task-1)
+EOF
+expect_fail "plan target without spec:" "plan target has no spec: in frontmatter" \
+  "$tmp/docs/tasks/historical-plan.md"
+
 doc docs/imports/plain.md <<'EOF'
 ---
 title: t

@@ -210,6 +210,52 @@ for f in "$@"; do
           else if (line ~ /^[ \t]*Interfaces:/)
             report(n, "task repeats a plan field: Interfaces") }
         END { exit problem ? 1 : 0 }' || fail=1
+      planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:[ ]*/{sub(/^plan:[ ]*/,""); print; exit}' "$f")
+      if [ -n "$planpath" ]; then
+        case "$planpath" in
+          /*) plantarget="$planpath" ;;
+          *) plantarget="$(dirname "$f")/$planpath" ;;
+        esac
+        [ -f "$plantarget" ] || { echo "FAIL $f:1: plan target not found: $planpath"; fail=1; }
+        sed -n '1,10p' "$plantarget" | grep -qE '^spec: [^ ]' ||
+          { echo "FAIL $f:1: plan target has no spec: in frontmatter"; fail=1; }
+        grep -qE '^[ \t]*Detail:' "$f" ||
+          { echo "FAIL $f:1: task has plan: but no Detail: link"; fail=1; }
+        prose "$fmend" "$f" | awk -F'\t' -v f="$f" -v planrel="$planpath" '
+          function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
+          { n = $1; line = substr($0, index($0, "\t") + 1)
+            if (line ~ /^- \[[ xX]\] \*\*T[0-9]+/) {
+              if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
+              cur = line; sub(/.*\*\*T/, "", cur); sub(/[^0-9].*/, "", cur)
+              seen[cur] = 0; curline = n; next
+            }
+            if (line ~ /^[ \t]*Detail:/) {
+              if (cur == "") { report(n, "Detail: outside a task"); next }
+              seen[cur] = 1
+              tgt = line; sub(/^[ \t]*Detail:[ \t]*/, "", tgt)
+              if (match(tgt, /\]\([^)]*\)/)) {
+                tgt = substr(tgt, RSTART + 2, RLENGTH - 3)
+                file = tgt; sub(/#.*/, "", file)
+                frag = tgt
+                if (frag ~ /#/) sub(/^[^#]*#/, "", frag); else frag = ""
+                if (file != planrel) report(n, "Detail: points at another plan: " file)
+                want = "task-" cur
+                if (frag != want)
+                  report(n, "Detail: anchor is " (frag == "" ? "missing" : frag) ", expected " want)
+              } else report(n, "Detail: has no link")
+            }
+          }
+          END {
+            if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
+            exit problem ? 1 : 0
+          }' || fail=1
+        for n in $(prose "$fmend" "$f" | awk -F'\t' '$2 ~ /^- \[[ xX]\] \*\*T[0-9]+/ { s=$2; sub(/.*\*\*T/,"",s); sub(/[^0-9].*/,"",s); print s }'); do
+          grep -qF "<a id=\"task-$n\"></a>" "$plantarget" ||
+            { echo "FAIL $f:1: plan has no anchor task-$n"; fail=1; }
+        done
+      elif grep -qE '^[ \t]*Detail:' "$f"; then
+        echo "FAIL $f:1: Detail: without plan: in frontmatter"; fail=1
+      fi
       ;;
     plan)
       base=$(basename "$f")
@@ -217,10 +263,29 @@ for f in "$@"; do
         { echo "FAIL $f:1: plan filename is not YYYY-MM-DD_desc.md"; fail=1; }
       if [ "$hasspec" = 1 ]; then
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
-          { line = substr($0, index($0, "\t") + 1)
-            if (line ~ /^### Task [0-9]+:/) ok = 1 }
+          function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
+          { n = $1; line = substr($0, index($0, "\t") + 1)
+            if (line !~ /[^ \t]/) next
+            if (line ~ /^<a id="task-[0-9]+"><\/a>$/) {
+              id = line; sub(/^<a id="task-/, "", id); sub(/"><\/a>$/, "", id)
+              if (pending != "") report(n, "anchor task-" pending " has no task heading")
+              pending = id; pendingline = n; next
+            }
+            if (line ~ /^### Task [0-9]+:/) {
+              ok = 1
+              h = line; sub(/^### Task /, "", h); sub(/:.*/, "", h)
+              headcount++
+              if (h != headcount) report(n, "task heading is out of order")
+              if (pending == "") report(n, "task heading has no anchor")
+              else if (pending != h) report(n, "anchor task-" pending " precedes task " h)
+              pending = ""; next
+            }
+            if (pending != "") { report(pendingline, "anchor task-" pending " has no task heading"); pending = "" }
+          }
           END {
-            if (!ok) { printf "FAIL %s:1: plan has no ### Task N: section\n", f; exit 1 }
+            if (pending != "") report(pendingline, "anchor task-" pending " has no task heading")
+            if (!ok) report(1, "plan has no ### Task N: section")
+            exit problem ? 1 : 0
           }' || fail=1
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
           function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
