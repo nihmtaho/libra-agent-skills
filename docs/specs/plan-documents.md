@@ -19,7 +19,7 @@ found instead of the one the state links. Discovery is decided in
 1. `libra-plan-work` after an approved spec: writes the plan at
    `docs/plans/YYYY-MM-DD_short-description.md` and the task file at
    `docs/tasks/<feature>.md`, links each task to its anchor, sets the feature row
-   `in progress`, and runs the five-point self-review.
+   `in progress`, and runs the six-point self-review.
 2. `libra-build` with a ready task: reads the task file, follows `plan:` to the
    plan and `Detail:` to the task's anchor, implements from that section, and
    never lists `docs/plans/`.
@@ -69,8 +69,9 @@ found instead of the one the state links. Discovery is decided in
   `2026-11-15-next-phases-plan.md`, `2026-11-21-field-test.md` and
   `2026-11-25-plugin-distribution.md` — rename the date separator to `_`;
   update the links in `docs/PROJECT.md`, `docs/tasks/plugin-distribution.md`
-  and `docs/ideas/plugin-distribution.md`; content unchanged. The next-phases
-  plan is another tool's and unlinked — the decoy shape this rule rejects.
+  and `docs/ideas/plugin-distribution.md`; content unchanged apart from a
+  plan's own path reference. The next-phases plan is another tool's and
+  unlinked — the decoy shape this rule rejects.
 - `docs/PROJECT.md` — the feature row, the plan row in the module map, and the
   ADR line.
 
@@ -92,9 +93,10 @@ found instead of the one the state links. Discovery is decided in
   the new rules are proven in `test-check-docs.sh`.
 - The decoy behavior case — the grader's self-test passes; the linked value
   reaches the code, the foreign value does not.
-- Failure path: a plan with `Touches:`, a task with a fence or `Step`, a
-  `Detail: #task-2` with no anchor, a skill containing `docs/plans/*`, and a
-  `plan:` pointing at a missing file must each fail a named check.
+- Failure path: a plan with `Touches:`, a task with a fence, `Step` or
+  `Interfaces:`, a `Detail:` that is outside a task, has no link or points at
+  no anchor, a skill containing `docs/plans/*`, and a `plan:` pointing at a
+  missing file must each fail a named check.
 
 ## Risk and assumption
 - Biggest risk: a skill still lists `docs/plans/` at runtime despite the
@@ -119,7 +121,8 @@ found instead of the one the state links. Discovery is decided in
 - [x] `libra-build` stops and names `libra-plan-work` when the task's `plan:`
       is missing or the link is broken; it never lists `docs/plans/`.
 - [x] All four existing plans are renamed to `YYYY-MM-DD_desc.md`, every link
-      resolves, and their content is unchanged.
+      resolves, and their content is unchanged apart from a plan's own path
+      reference.
 - [x] `bash scripts/test.sh` exits 0 with six green lines.
 - [x] `bash scripts/check-docs.sh docs/specs/plan-documents.md` exits 0.
 

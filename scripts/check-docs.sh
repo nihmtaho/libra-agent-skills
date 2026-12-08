@@ -224,7 +224,7 @@ for f in "$@"; do
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" -v planrel="$planpath" '
           function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
           { n = $1; line = substr($0, index($0, "\t") + 1)
-            if (line ~ /^- \[[ xX]\] \*\*T[0-9]+/) {
+            if (line ~ /^[ \t]*- \[[ xX]\] \*\*T[0-9]+/) {
               if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
               cur = line; sub(/.*\*\*T/, "", cur); sub(/[^0-9].*/, "", cur)
               seen[cur] = 0; curline = n; next
@@ -249,7 +249,7 @@ for f in "$@"; do
             if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
             exit problem ? 1 : 0
           }' || fail=1
-        for n in $(prose "$fmend" "$f" | awk -F'\t' '$2 ~ /^- \[[ xX]\] \*\*T[0-9]+/ { s=$2; sub(/.*\*\*T/,"",s); sub(/[^0-9].*/,"",s); print s }'); do
+        for n in $(prose "$fmend" "$f" | awk -F'\t' '$2 ~ /^[ \t]*- \[[ xX]\] \*\*T[0-9]+/ { s=$2; sub(/.*\*\*T/,"",s); sub(/[^0-9].*/,"",s); print s }'); do
           grep -qF "<a id=\"task-$n\"></a>" "$plantarget" ||
             { echo "FAIL $f:1: plan has no anchor task-$n"; fail=1; }
         done

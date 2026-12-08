@@ -31,7 +31,7 @@ updated: 2026-12-08
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
 - `scripts/check.sh` — the skill contract (frontmatter, length, headings, forbidden tokens, empty sections); changing a rule here changes it for all 27 skills.
 - `scripts/check-docs.sh` — the document rules; the copy in `scripts/` and the one shipped in `skills/libra-bootstrap-project/scripts/` must stay byte-identical.
-- `scripts/test-check-docs.sh` — one broken fixture per rule, plus every shipped template and this repo's own documents must stay clean.
+- `scripts/test-check-docs.sh` — one broken fixture per rule, every shipped template and every document type the checker owns; pre-convention plans without `spec:` are grandfathered.
 - `scripts/test-install.sh` — symlink, run twice, refuse to overwrite, the Office-reading script must run from the installed destination.
 - `docs/` — the backbone of this repo itself; this repo is the first place it is dogfooded.
 - `docs/CONSTRAINTS.md` — this repo's own quality bar; `libra-constraint-driven-development` is dogfooded here first.
@@ -70,7 +70,7 @@ updated: 2026-12-08
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
-| feature plans linked from the task file | in progress | T1–T7 done 2026-12-08; review next | [spec](specs/plan-documents.md) · [task](tasks/plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
+| feature plans linked from the task file | in progress | T1–T7 done 2026-12-08; re-review next | [spec](specs/plan-documents.md) · [task](tasks/plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.

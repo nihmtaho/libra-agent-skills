@@ -23,8 +23,8 @@ not a change request.
 
 1. The task file, especially the unchecked task's `Done means:` and `Touches:`.
 2. `docs/PROJECT.md` `## Run & verify` for the commands.
-3. The plan section the task's `Detail:` names, then the spec section it
-   implements, if the acceptance line is not enough.
+3. The plan section the task's `plan:`/`Detail:` links name, then the spec section
+   it implements, if the acceptance line is not enough.
 4. The task's `Depends on:` line; an unchecked dependency means it is not ready.
 
 ## Steps

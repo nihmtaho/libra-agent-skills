@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: all tasks done 2026-12-08; ready for review
+Stopped at: all tasks done 2026-12-08; review fixes committed
 
 ## Checkpoint
 
@@ -30,7 +30,7 @@ Stopped at: all tasks done 2026-12-08; ready for review
       exits 0.
       Touches: `scripts/check-docs.sh`,
       `skills/libra-bootstrap-project/scripts/check-docs.sh`,
-      `scripts/test-check-docs.sh`, `evals/self-test.sh`
+      `scripts/test-check-docs.sh`
       Depends on: T1
 
 - [x] **T3 — A Detail anchor must exist**
@@ -40,14 +40,14 @@ Stopped at: all tasks done 2026-12-08; ready for review
       exits 0.
       Touches: `scripts/check-docs.sh`,
       `skills/libra-bootstrap-project/scripts/check-docs.sh`,
-      `scripts/test-check-docs.sh`, `evals/self-test.sh`
+      `scripts/test-check-docs.sh`
       Depends on: T2
 
 - [x] **T4 — No skill globs docs/plans/**
       Done means: `bash scripts/check.sh` exits 0; a throwaway skill containing
       `docs/plans/*` makes the same command fail with the rule named; `bash
       evals/self-test.sh` exits 0.
-      Touches: `scripts/check.sh`, `evals/self-test.sh`
+      Touches: `scripts/check.sh`
       Depends on: T3
 
 - [x] **T5 — plan-work writes both; context reads the link**

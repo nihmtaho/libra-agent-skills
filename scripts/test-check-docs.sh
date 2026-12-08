@@ -808,6 +808,26 @@ Stopped at: not started
 EOF
 expect_clean "a valid task" "$tmp/docs/tasks/valid.md"
 
+doc docs/tasks/interfaces.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Interfaces: Consumes: none. Produces: x.
+EOF
+expect_fail "task repeats Interfaces" "task repeats a plan field: Interfaces" \
+  "$tmp/docs/tasks/interfaces.md"
+
 # Anchor rules: a task heading needs an anchor with the same number, in order.
 doc docs/plans/2026-01-02_noanchor.md <<'EOF'
 ---
@@ -870,6 +890,23 @@ spec: ../specs/x.md
 EOF
 expect_fail "task heading out of order" "task heading is out of order" \
   "$tmp/docs/plans/2026-01-02_order.md"
+
+doc docs/plans/2026-01-02_duplicate.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+<a id="task-1"></a>
+<a id="task-2"></a>
+### Task 1: x
+
+1. x
+EOF
+expect_fail "duplicate anchor" "anchor task-1 has no task heading" \
+  "$tmp/docs/plans/2026-01-02_duplicate.md"
 
 # A task linked to its plan: plan: and Detail: agree.
 doc docs/tasks/with-plan.md <<'EOF'
@@ -1036,6 +1073,80 @@ Stopped at: not started
 EOF
 expect_fail "plan target without spec:" "plan target has no spec: in frontmatter" \
   "$tmp/docs/tasks/historical-plan.md"
+
+doc docs/tasks/missing-plan.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_missing.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_missing.md#task-1)
+EOF
+expect_fail "plan target not found" "plan target not found: ../plans/2026-01-02_missing.md" \
+  "$tmp/docs/tasks/missing-plan.md"
+
+doc docs/tasks/detail-outside.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_fail "Detail outside a task" "Detail: outside a task" \
+  "$tmp/docs/tasks/detail-outside.md"
+
+doc docs/tasks/detail-no-link.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: not a link
+EOF
+expect_fail "Detail has no link" "Detail: has no link" \
+  "$tmp/docs/tasks/detail-no-link.md"
 
 doc docs/imports/plain.md <<'EOF'
 ---
@@ -1392,7 +1503,7 @@ rm -rf "$tree/skills/no-prefix"
 mkdir -p "$tree/skills/libra-glob-plan"
 sed 's/^name: libra-ship$/name: libra-glob-plan/; s/^# libra-ship$/# libra-glob-plan/' \
   "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-glob-plan/SKILL.md"
-printf '\nList docs/plans/* to find the plan.\n' >> "$tree/skills/libra-glob-plan/SKILL.md"
+printf '\nList docs/plans/* to find the plan.\nls -la docs/plans\n' >> "$tree/skills/libra-glob-plan/SKILL.md"
 if out=$(bash "$tree/scripts/check.sh" 2>&1); then
   echo "FAIL check.sh stayed green on a docs/plans/ glob"
   fail=1
@@ -1431,12 +1542,17 @@ for trigger in \
 done
 
 # The shipped templates and this repo's own documents must stay clean: a checker
-# that cries wolf is as wrong as one that misses a broken file.
+# that cries wolf is as wrong as one that misses a broken file. Feature plans
+# (those with spec:) are swept; pre-convention plans without spec: are history.
 shopt -s nullglob
 for f in "$root"/skills/*/templates/*.md; do
   bash "$check" "$f" || { echo "FAIL clean document reported: $f"; fail=1; }
 done
 for f in "$root"/docs/PROJECT.md "$root"/docs/CONSTRAINTS.md "$root"/docs/RELEASE.md "$root"/docs/specs/*.md "$root"/docs/adr/*.md "$root"/docs/tasks/*.md "$root"/docs/ideas/*.md; do
+  bash "$check" "$f" || { echo "FAIL clean document reported: $f"; fail=1; }
+done
+for f in "$root"/docs/plans/*.md; do
+  sed -n '1,10p' "$f" | grep -qE '^spec: [^ ]' || continue
   bash "$check" "$f" || { echo "FAIL clean document reported: $f"; fail=1; }
 done
 

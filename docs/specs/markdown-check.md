@@ -50,11 +50,19 @@ Per type, by path, in this order of match:
 | `docs/PROJECT.md` | `## Run & verify`, `## Module map`, `## Features`, `## Decisions`, `## Next` |
 | `docs/specs/*.md` | `## Problem`, `## Use cases`, `## Acceptance criteria`, `## Out of scope` |
 | `docs/adr/*.md` | `## Context`, `## Decision`, `## Rejected options`, `## Consequences` |
-| `docs/tasks/*.md` | `Stopped at:`, `## Checkpoint`, `spec:` in frontmatter, at least one `- [ ]` or `- [x]` |
+| `docs/tasks/*.md` | `Stopped at:`, `## Checkpoint`, `spec:` in frontmatter, at least one `- [ ]` or `- [x]`; with `plan:`: one `Detail: ...#task-N` per task, the target resolves and carries `spec:` and the anchor; no fence, `Step` or `Interfaces:` |
+| `docs/plans/*.md` | filename `YYYY-MM-DD_desc.md`; with `spec:`: `## Goal`, `## Architecture`, `## Tech Stack`, `## Spec`, `## Global Constraints`, `## Review Focus`, `## File Structure`, at least one `### Task N:` with `<a id="task-N">` immediately before, in order; no `Done means:`, `Touches:`, `Depends on:`, `Stopped at:`, `Files:`, `## Checkpoint` or checkbox. Without `spec:`: history, grandfathered |
 | `docs/imports/*.md` | `trust: external` in frontmatter; the one-H1 rules do not apply, because the first line names the source file |
 | `docs/ideas/*.md` | `## Problem`, `## Options considered`, `## Chosen direction`, `## Riskiest assumption`, `## Cheapest test` |
 | `docs/CONSTRAINTS.md` | `## Quality bar`, `## Never`, `## When a check is red` |
 | anything else | generic rules only |
+
+The plan rules make the task file the only door: a plan is reached through the
+task's `plan:` and `Detail:` links, never a directory listing. An anchor is
+`<a id="task-N"></a>`, not a slug derived from the heading, so a heading rename
+does not break the link. A plan without `spec:` is history: its filename still
+holds, but the plan rules and the clean sweep skip it, so a renamed
+pre-convention plan keeps its content.
 
 Output: silence and exit 0 when clean; one `FAIL <path>:<line>: <rule>` per
 problem and exit 1 otherwise.
@@ -77,6 +85,7 @@ existing `scripts/check-docs.sh`: keep the project's file and say so in one line
 - [x] From an installed destination (`./install.sh --dest DIR`), `DIR/.agents/skills/libra-bootstrap-project/scripts/check-docs.sh` runs and exits 0 on a good document.
 - [x] Observation: a spec with `## Out of scope` deleted is caught on the next run and comes back fixed in the same turn (this repo, 2026-11-16).
 - [x] Dropping `## Never` from a `CONSTRAINTS.md`, or `## Riskiest assumption` from an idea, is caught with the rule named (this repo, 2026-11-16).
+- [x] A plan with a repeated task field, a task with a fence, `Step` or `Interfaces:`, and a `Detail:` that is missing, outside a task, without a link, or points at no anchor each fail with the rule named (this repo, 2026-12-08).
 - [x] Observation: the `## Features` table in this repo's `docs/PROJECT.md` shipped
       without a separator row and rendered as text; rule 8 caught it on the next
       run (this repo, 2026-11-18).
