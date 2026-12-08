@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: T1 done 2026-12-08; T2 next
+Stopped at: T2 done 2026-12-08; T3 next
 
 ## Checkpoint
 
@@ -23,7 +23,7 @@ Stopped at: T1 done 2026-12-08; T2 next
       `docs/tasks/plugin-distribution.md`, `docs/ideas/plugin-distribution.md`
       Depends on: none
 
-- [ ] **T2 — The checker knows a plan and a closed task**
+- [x] **T2 — The checker knows a plan and a closed task**
       Done means: `bash scripts/test-check-docs.sh` prints `fixtures passed`; a
       plan with `spec:` that carries `Touches:`, and a task that carries a
       fenced step, each fail with the rule named; `bash evals/self-test.sh`

@@ -149,6 +149,7 @@ for f in "$@"; do
     */docs/specs/*.md|docs/specs/*.md) type=spec ;;
     */docs/adr/*.md|docs/adr/*.md) type=adr ;;
     */docs/tasks/*.md|docs/tasks/*.md) type=task ;;
+    */docs/plans/*.md|docs/plans/*.md) type=plan ;;
     */docs/imports/*.md|docs/imports/*.md) type=import ;;
     */docs/constraints.md|docs/constraints.md) type=constraints ;;
     */docs/ideas/*.md|docs/ideas/*.md) type=idea ;;
@@ -159,6 +160,13 @@ for f in "$@"; do
     */templates/idea.md) type=idea ;;
     */templates/constraints.md) type=constraints ;;
   esac
+
+  hasspec=0
+  if [ "$type" = plan ]; then
+    awk -v e="$fmend" 'NR <= e && /^spec:[ ]*[^ ]/{ ok = 1 } END { exit !ok }' "$f" &&
+      hasspec=1
+  fi
+
   case "$type" in
     project) need="Run & verify|Module map|Features|Decisions|Next" ;;
     spec) need="Problem|Use cases|Acceptance criteria|Out of scope" ;;
@@ -166,6 +174,11 @@ for f in "$@"; do
     task) need="Checkpoint" ;;
     idea) need="Problem|Options considered|Chosen direction|Riskiest assumption|Cheapest test" ;;
     constraints) need="Quality bar|Never|When a check is red" ;;
+    plan)
+      [ "$hasspec" = 1 ] &&
+        need="Goal|Architecture|Tech Stack|Spec|Global Constraints|Review Focus|File Structure" ||
+        need=""
+      ;;
     *) need="" ;;
   esac
   # required headings must be real headings: outside frontmatter and outside fences,
@@ -185,6 +198,42 @@ for f in "$@"; do
       grep -qE '^[[:space:]]*- \[[ xX]\]' "$f" || { echo "FAIL $f:1: no task checkbox"; fail=1; }
       awk -v e="$fmend" 'NR<=e && /^spec:/{ok=1} END{exit !ok}' "$f" ||
         { echo "FAIL $f:1: no spec: in frontmatter"; fail=1; }
+      prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
+        function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
+        { n = $1; line = substr($0, index($0, "\t") + 1)
+          if (line == "__FENCE__" || line == "__UNCLOSED_FENCE__" ||
+              line ~ /^[ \t]*(`{3,}|~{3,})/)
+            report(n, "task carries a code fence")
+          else if (line ~ /^[ \t]*- \[[ xX]\] \*\*Step[ 0-9]/ ||
+                   line ~ /^[ \t]*Step [0-9]+[: ]/)
+            report(n, "task carries a plan step")
+          else if (line ~ /^[ \t]*Interfaces:/)
+            report(n, "task repeats a plan field: Interfaces") }
+        END { exit problem ? 1 : 0 }' || fail=1
+      ;;
+    plan)
+      base=$(basename "$f")
+      printf '%s\n' "$base" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-z0-9-]+\.md$' ||
+        { echo "FAIL $f:1: plan filename is not YYYY-MM-DD_desc.md"; fail=1; }
+      if [ "$hasspec" = 1 ]; then
+        prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
+          { line = substr($0, index($0, "\t") + 1)
+            if (line ~ /^### Task [0-9]+:/) ok = 1 }
+          END {
+            if (!ok) { printf "FAIL %s:1: plan has no ### Task N: section\n", f; exit 1 }
+          }' || fail=1
+        prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
+          function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
+          { n = $1; line = substr($0, index($0, "\t") + 1)
+            if (line ~ /^[ \t]*- \[[ xX]\]/)
+              report(n, "plan carries a task checkbox")
+            else if (line ~ /^[ \t]*(Done means|Touches|Depends on|Stopped at|Files):/) {
+              fld = line; sub(/^[ \t]*/, "", fld); sub(/:.*/, "", fld)
+              report(n, "plan repeats a task field: " fld) }
+            else if (line ~ /^## Checkpoint/)
+              report(n, "plan carries a task checkpoint") }
+          END { exit problem ? 1 : 0 }' || fail=1
+      fi
       ;;
     import)
       awk -v e="$fmend" 'NR<=e && /^trust: external$/{ok=1} END{exit !ok}' "$f" ||

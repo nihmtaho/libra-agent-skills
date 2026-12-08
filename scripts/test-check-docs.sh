@@ -530,6 +530,284 @@ green
 EOF
 expect_fail "task without checkbox" "no task checkbox" "$tmp/docs/tasks/no-box.md"
 
+# A feature plan: the header, one task section, and no task field.
+doc docs/specs/x.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+---
+# x
+
+## Problem
+x
+
+## Use cases
+x
+
+## Acceptance criteria
+x
+
+## Out of scope
+x
+EOF
+doc docs/plans/2026-01-02_valid.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+**Interfaces:** Consumes: none. Produces: x.
+
+1. Write the test.
+EOF
+expect_clean "a valid feature plan" "$tmp/docs/plans/2026-01-02_valid.md"
+
+doc docs/plans/2026-01-02_repeat.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+Touches: `src/x`
+EOF
+expect_fail "plan repeats Touches" "plan repeats a task field: Touches" \
+  "$tmp/docs/plans/2026-01-02_repeat.md"
+
+doc docs/plans/2026-01-02_box.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+- [ ] x
+EOF
+expect_fail "plan carries a checkbox" "plan carries a task checkbox" \
+  "$tmp/docs/plans/2026-01-02_box.md"
+
+doc docs/plans/2026-01-02_no-task.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+EOF
+expect_fail "plan has no task section" "plan has no ### Task N: section" \
+  "$tmp/docs/plans/2026-01-02_no-task.md"
+
+doc docs/plans/2026-01-02-missing.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_fail "plan filename" "plan filename is not YYYY-MM-DD_desc.md" \
+  "$tmp/docs/plans/2026-01-02-missing.md"
+
+# A plan without spec: is history: the filename holds, the plan body is not checked.
+doc docs/plans/2026-01-01_history.md <<'EOF'
+---
+title: history
+updated: 2026-11-16
+---
+# history
+
+## Notes
+- [ ] an old checkbox
+EOF
+expect_clean "a historical plan is grandfathered" "$tmp/docs/plans/2026-01-01_history.md"
+
+doc docs/tasks/fenced.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: `bash scripts/test.sh` exits 0.
+      Touches: `src/x`
+      Depends on: none
+      ```bash
+      echo hi
+      ```
+EOF
+expect_fail "task carries a fence" "task carries a code fence" "$tmp/docs/tasks/fenced.md"
+
+doc docs/tasks/step.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Step 1: write the test
+EOF
+expect_fail "task carries a step" "task carries a plan step" "$tmp/docs/tasks/step.md"
+
+doc docs/tasks/valid.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: `bash scripts/test.sh` exits 0.
+      Touches: `src/x`
+      Depends on: none
+EOF
+expect_clean "a valid task" "$tmp/docs/tasks/valid.md"
+
 doc docs/imports/plain.md <<'EOF'
 ---
 title: t
@@ -879,7 +1157,6 @@ else
   esac
 fi
 rm -rf "$tree/skills/no-prefix"
-
 
 # The untrusted-text rule must name the skill that carries the rules: a stray
 # "untrusted" elsewhere is not a policy, and every common spelling is a trigger.
