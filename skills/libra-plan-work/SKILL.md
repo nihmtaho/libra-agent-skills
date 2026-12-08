@@ -34,8 +34,8 @@ acceptance criteria is a wish list.
    project runnable. Never "all of the database, then all of the UI".
 4. For each task write: name, `Done means:` as one command or one observation,
    `Touches:` the paths, and `Depends on:` when it has one.
-5. Put a checkpoint after the first task and after the last: the command to run
-   and what green looks like.
+5. Put a checkpoint in the task file after the first task and after the last:
+   the command to run and what green looks like.
 6. Three to seven tasks. More means the spec is too large: go back and cut scope,
    do not shrink tasks until they fit.
 7. Write the task file. Frontmatter carries `spec:` and `plan:
@@ -45,8 +45,8 @@ acceptance criteria is a wish list.
    (linking the spec), `## Global Constraints`, `## Review Focus`,
    `## File Structure`; then each task as `<a id="task-<n>"></a>` before
    `### Task <n>: <name>`, with `Interfaces:` (Consumes/Produces) and numbered
-   steps. No `Done means:`, `Touches:`, `Depends on:`, `Files:` block or
-   checkbox: those are the task file's.
+   steps. No `Done means:`, `Touches:`, `Depends on:`, `Stopped at:`, `Files:`
+   block, checkbox or `## Checkpoint`: those are the task file's.
 9. Self-review before handoff: every spec requirement has a task; every step
    says one thing; names and types match across tasks; Review Focus has a test;
    the plan is not longer than the code it describes; no task field is repeated.

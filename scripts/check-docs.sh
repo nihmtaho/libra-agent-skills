@@ -201,13 +201,14 @@ for f in "$@"; do
       prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
         function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
         { n = $1; line = substr($0, index($0, "\t") + 1)
+          # a label counts whatever its wrapper: "- **Step 1:**" is still a step
+          t = line; sub(/^[ \t]*/, "", t); sub(/^- (\[[ xX]\] )?/, "", t); sub(/^\*\*/, "", t)
           if (line == "__FENCE__" || line == "__UNCLOSED_FENCE__" ||
               line ~ /^[ \t]*(`{3,}|~{3,})/)
             report(n, "task carries a code fence")
-          else if (line ~ /^[ \t]*- \[[ xX]\] \*\*Step[ 0-9]/ ||
-                   line ~ /^[ \t]*Step [0-9]+[: ]/)
+          else if (t ~ /^Steps?([ :]|$)/)
             report(n, "task carries a plan step")
-          else if (line ~ /^[ \t]*Interfaces:/)
+          else if (t ~ /^Interfaces:/)
             report(n, "task repeats a plan field: Interfaces") }
         END { exit problem ? 1 : 0 }' || fail=1
       planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:[ ]*/{sub(/^plan:[ ]*/,""); print; exit}' "$f")
@@ -233,10 +234,15 @@ for f in "$@"; do
             }
             if (line ~ /^[ \t]*Detail:/) {
               if (cur == "") { report(n, "Detail: outside a task"); next }
+              if (seen[cur]) report(n, "task T" cur " has more than one Detail: link")
               seen[cur] = 1
               tgt = line; sub(/^[ \t]*Detail:[ \t]*/, "", tgt)
-              if (match(tgt, /\]\([^)]*\)/)) {
-                tgt = substr(tgt, RSTART + 2, RLENGTH - 3)
+              if (match(tgt, /\[[^]]*\]\([^)]*\)/)) {
+                whole = substr(tgt, RSTART, RLENGTH)
+                label = whole; sub(/\].*/, "", label); sub(/^\[/, "", label)
+                if (label != "T" cur)
+                  report(n, "Detail: label is " (label == "" ? "missing" : label) ", expected T" cur)
+                tgt = whole; sub(/^\[[^]]*\]\(/, "", tgt); sub(/\)$/, "", tgt)
                 file = tgt; sub(/#.*/, "", file)
                 frag = tgt
                 if (frag ~ /#/) sub(/^[^#]*#/, "", frag); else frag = ""
@@ -297,12 +303,13 @@ for f in "$@"; do
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
           function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
           { n = $1; line = substr($0, index($0, "\t") + 1)
+            t = line; sub(/^[ \t]*/, "", t); sub(/^- (\[[ xX]\] )?/, "", t); sub(/^\*\*/, "", t)
             if (line ~ /^[ \t]*- \[[ xX]\]/)
               report(n, "plan carries a task checkbox")
-            else if (line ~ /^[ \t]*(Done means|Touches|Depends on|Stopped at|Files):/) {
-              fld = line; sub(/^[ \t]*/, "", fld); sub(/:.*/, "", fld)
+            else if (t ~ /^(Done means|Touches|Depends on|Stopped at|Files):/) {
+              fld = t; sub(/:.*/, "", fld)
               report(n, "plan repeats a task field: " fld) }
-            else if (line ~ /^## Checkpoint/)
+            else if (line ~ /^[ \t]*## Checkpoint/)
               report(n, "plan carries a task checkpoint") }
           END { exit problem ? 1 : 0 }' || fail=1
       fi

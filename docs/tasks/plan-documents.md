@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: all tasks done 2026-12-08; review fixes committed
+Stopped at: all tasks done 2026-12-08; review passed at 0e6d08a; nit fixes committed
 
 ## Checkpoint
 

@@ -659,6 +659,80 @@ EOF
 expect_fail "plan repeats Touches" "plan repeats a task field: Touches" \
   "$tmp/docs/plans/2026-01-02_repeat.md"
 
+doc docs/plans/2026-01-02_bold.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+**Touches:** `src/x`
+EOF
+expect_fail "plan repeats a bold Touches" "plan repeats a task field: Touches" \
+  "$tmp/docs/plans/2026-01-02_bold.md"
+
+doc docs/plans/2026-01-02_bullet.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+- Touches: `src/x`
+EOF
+expect_fail "plan repeats a bulleted Touches" "plan repeats a task field: Touches" \
+  "$tmp/docs/plans/2026-01-02_bullet.md"
+
 doc docs/plans/2026-01-02_box.md <<'EOF'
 ---
 title: x
@@ -902,6 +976,26 @@ Stopped at: not started
 EOF
 expect_fail "task repeats Interfaces" "task repeats a plan field: Interfaces" \
   "$tmp/docs/tasks/interfaces.md"
+
+doc docs/tasks/step-bare.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Steps: write the test, run it.
+EOF
+expect_fail "task carries an unnumbered step" "task carries a plan step" \
+  "$tmp/docs/tasks/step-bare.md"
 
 # Anchor rules: a task heading needs an anchor with the same number, in order.
 doc docs/plans/2026-01-02_noanchor.md <<'EOF'
@@ -1222,6 +1316,55 @@ Stopped at: not started
 EOF
 expect_fail "Detail has no link" "Detail: has no link" \
   "$tmp/docs/tasks/detail-no-link.md"
+
+doc docs/tasks/detail-twice.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_fail "two Detail lines under one task" "task T1 has more than one Detail: link" \
+  "$tmp/docs/tasks/detail-twice.md"
+
+doc docs/tasks/detail-label.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T2](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_fail "Detail label names another task" "Detail: label is T2, expected T1" \
+  "$tmp/docs/tasks/detail-label.md"
 
 doc docs/imports/plain.md <<'EOF'
 ---

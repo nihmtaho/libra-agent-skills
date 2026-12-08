@@ -64,8 +64,10 @@ found instead of the one the state links. Discovery is decided in
 - `evals/behavior/` — decoy case: a foreign plan sorts first in `docs/plans/`,
   the linked plan second; the grader requires the linked plan's unique value and
   rejects the foreign one's.
-- `scripts/check.sh` — no-glob rule over `skills/`: every `docs/plans` mention
-  is a concrete path; `docs/plans/*`, `ls`, `find` or `glob` fails.
+- `scripts/check.sh` — no-glob rule over `skills/`: a `docs/plans` glob, or a
+  `ls`, `find` or `glob` naming it, fails; a concrete path and a bare directory
+  mention are allowed, because the read rule has to name the directory it
+  forbids.
 - `docs/plans/2026-11-15-libra-agent-skills-plan.md`,
   `2026-11-15-next-phases-plan.md`, `2026-11-21-field-test.md` and
   `2026-11-25-plugin-distribution.md` — rename the date separator to `_`;
