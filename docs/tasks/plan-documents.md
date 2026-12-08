@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: T5 done 2026-12-08; T6 next
+Stopped at: T6 done 2026-12-08; T7 next
 
 ## Checkpoint
 
@@ -60,7 +60,7 @@ Stopped at: T5 done 2026-12-08; T6 next
       `docs/PROJECT.md`
       Depends on: T1, T2, T3
 
-- [ ] **T6 — build follows the link; ship keeps the plan**
+- [x] **T6 — build follows the link; ship keeps the plan**
       Done means: the `Read first` of `libra-build` follows `plan:` and
       `Detail:`, its `Stop` names a missing link, and `libra-ship` deletes the
       task file but not the plan; `bash scripts/check.sh` and `bash

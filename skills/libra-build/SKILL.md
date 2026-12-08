@@ -23,7 +23,8 @@ not a change request.
 
 1. The task file, especially the unchecked task's `Done means:` and `Touches:`.
 2. `docs/PROJECT.md` `## Run & verify` for the commands.
-3. The spec section this task implements, if the acceptance line is not enough.
+3. The plan section the task's `Detail:` names, then the spec section it
+   implements, if the acceptance line is not enough.
 4. The task's `Depends on:` line; an unchecked dependency means it is not ready.
 
 ## Steps
@@ -71,4 +72,6 @@ Stop when the acceptance line cannot be checked, when the task needs a decision
 the spec does not make, when making a test pass would require disabling a check,
 or when a skill named above is not installed. Report which one. Stop also when
 the acceptance line already passes, a dependency is unchecked, or the work leaves
-`Touches:`. A spike that produced a document has stopped being a spike: say so.
+`Touches:`. Stop also when the task's `plan:` does not resolve: name
+`libra-plan-work`; never list `docs/plans/`. A spike that produced a document has
+stopped being a spike: say so.
