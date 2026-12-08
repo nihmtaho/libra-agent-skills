@@ -588,6 +588,40 @@ one module
 EOF
 expect_clean "a valid feature plan" "$tmp/docs/plans/2026-01-02_valid.md"
 
+doc docs/plans/2026-01-02_no-goal.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_fail "plan missing a required heading" "missing heading '## Goal'" \
+  "$tmp/docs/plans/2026-01-02_no-goal.md"
+
 doc docs/plans/2026-01-02_repeat.md <<'EOF'
 ---
 title: x
@@ -661,6 +695,47 @@ one module
 EOF
 expect_fail "plan carries a checkbox" "plan carries a task checkbox" \
   "$tmp/docs/plans/2026-01-02_box.md"
+
+doc docs/plans/2026-01-02_checkpoint.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_fail "plan carries a checkpoint" "plan carries a task checkpoint" \
+  "$tmp/docs/plans/2026-01-02_checkpoint.md"
 
 doc docs/plans/2026-01-02_no-task.md <<'EOF'
 ---

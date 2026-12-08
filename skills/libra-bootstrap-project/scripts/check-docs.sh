@@ -217,8 +217,10 @@ for f in "$@"; do
           *) plantarget="$(dirname "$f")/$planpath" ;;
         esac
         [ -f "$plantarget" ] || { echo "FAIL $f:1: plan target not found: $planpath"; fail=1; }
-        sed -n '1,10p' "$plantarget" | grep -qE '^spec: [^ ]' ||
-          { echo "FAIL $f:1: plan target has no spec: in frontmatter"; fail=1; }
+        if [ -f "$plantarget" ]; then
+          sed -n '1,10p' "$plantarget" | grep -qE '^spec: [^ ]' ||
+            { echo "FAIL $f:1: plan target has no spec: in frontmatter"; fail=1; }
+        fi
         grep -qE '^[ \t]*Detail:' "$f" ||
           { echo "FAIL $f:1: task has plan: but no Detail: link"; fail=1; }
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" -v planrel="$planpath" '
@@ -249,10 +251,12 @@ for f in "$@"; do
             if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
             exit problem ? 1 : 0
           }' || fail=1
-        for n in $(prose "$fmend" "$f" | awk -F'\t' '$2 ~ /^[ \t]*- \[[ xX]\] \*\*T[0-9]+/ { s=$2; sub(/.*\*\*T/,"",s); sub(/[^0-9].*/,"",s); print s }'); do
-          grep -qF "<a id=\"task-$n\"></a>" "$plantarget" ||
-            { echo "FAIL $f:1: plan has no anchor task-$n"; fail=1; }
-        done
+        if [ -f "$plantarget" ]; then
+          for n in $(prose "$fmend" "$f" | awk -F'\t' '$2 ~ /^[ \t]*- \[[ xX]\] \*\*T[0-9]+/ { s=$2; sub(/.*\*\*T/,"",s); sub(/[^0-9].*/,"",s); print s }'); do
+            grep -qF "<a id=\"task-$n\"></a>" "$plantarget" ||
+              { echo "FAIL $f:1: plan has no anchor task-$n"; fail=1; }
+          done
+        fi
       elif grep -qE '^[ \t]*Detail:' "$f"; then
         echo "FAIL $f:1: Detail: without plan: in frontmatter"; fail=1
       fi
