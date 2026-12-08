@@ -163,7 +163,7 @@ for f in "$@"; do
 
   hasspec=0
   if [ "$type" = plan ]; then
-    awk -v e="$fmend" 'NR <= e && /^spec:[ ]*[^ ]/{ ok = 1 } END { exit !ok }' "$f" &&
+    awk -v e="$fmend" 'NR <= e && /^spec:[ \t]+[^ \t]/{ ok = 1 } END { exit !ok }' "$f" &&
       hasspec=1
   fi
 
@@ -200,8 +200,7 @@ for f in "$@"; do
         { echo "FAIL $f:1: no spec: in frontmatter"; fail=1; }
       prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
         function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
-        # a field or step label counts whatever wraps it: list, quote, number,
-        # emphasis. One normalizer, so a rule cannot be bypassed by a wrapper.
+        # A label counts whatever wraps it: list, quote, number, emphasis, heading.
         function clean(s,  t) {
           t = s; sub(/^[ \t]*/, "", t)
           while (1) {
@@ -210,8 +209,16 @@ for f in "$@"; do
             if (t ~ /^[0-9]+[.)][ \t]+/) { sub(/^[0-9]+[.)][ \t]+/, "", t); continue }
             break
           }
+          sub(/^#+[ \t]*/, "", t)
           sub(/^(\*\*|__|\*|_)/, "", t); sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
           return t }
+        # a numbered step keeps its number when the outer wrapper is removed
+        function unwrap(s,  u) {
+          u = s; sub(/^[ \t]*/, "", u)
+          while (u ~ /^>[ \t]*/) sub(/^>[ \t]*/, "", u)
+          while (u ~ /^[-*+][ \t]+/) sub(/^[-*+][ \t]+/, "", u)
+          sub(/^(\*\*|__|\*|_)/, "", u)
+          return u }
         { n = $1; line = substr($0, index($0, "\t") + 1)
           t = tolower(clean(line))
           if (line == "__FENCE__" || line == "__UNCLOSED_FENCE__" ||
@@ -219,7 +226,7 @@ for f in "$@"; do
             report(n, "task carries a code fence")
           else if (t ~ /^steps?[ \t]*:/ || t ~ /^steps?[ \t]*$/ ||
                    t ~ /^steps?[ \t]*-?[ \t]*[0-9]+([ \t:]|$)/ ||
-                   line ~ /^[ \t]*[0-9]+[.)][ \t]+[^ \t]/)
+                   unwrap(line) ~ /^[0-9]+[.)][ \t]+[^ \t]/)
             report(n, "task carries a plan step")
           else if (t ~ /^interfaces[ \t]*:/)
             report(n, "task repeats a plan field: Interfaces") }
@@ -234,7 +241,7 @@ for f in "$@"; do
         esac
         [ -f "$plantarget" ] || { echo "FAIL $f:1: plan target not found: $planpath"; fail=1; }
         if [ -f "$plantarget" ]; then
-          sed -n '1,10p' "$plantarget" | grep -qE '^spec: [^ ]' ||
+          sed -n '1,10p' "$plantarget" | grep -qE '^spec:[ \t]+[^ \t]' ||
             { echo "FAIL $f:1: plan target has no spec: in frontmatter"; fail=1; }
         fi
         grep -qiE '^[ \t]*([-*+][ \t]+)?(\*\*|__)?detail[ \t]*:' "$f" ||
@@ -249,14 +256,17 @@ for f in "$@"; do
               if (t ~ /^[0-9]+[.)][ \t]+/) { sub(/^[0-9]+[.)][ \t]+/, "", t); continue }
               break
             }
+            sub(/^#+[ \t]*/, "", t)
             sub(/^(\*\*|__|\*|_)/, "", t); sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
             return t }
           { n = $1; line = substr($0, index($0, "\t") + 1)
-            e = line; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/, "", e); sub(/^\*\*/, "", e)
-            if (e ~ /^T[0-9]+/) {
-              if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
-              cur = e; sub(/^T/, "", cur); sub(/[^0-9].*/, "", cur)
-              seen[cur] = 0; curline = n; next
+            if (line ~ /^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/) {
+              e = line; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/, "", e); sub(/^\*\*/, "", e)
+              if (e ~ /^T[0-9]+/) {
+                if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
+                cur = e; sub(/^T/, "", cur); sub(/[^0-9].*/, "", cur)
+                seen[cur] = 0; curline = n; next
+              }
             }
             if (tolower(clean(line)) ~ /^detail[ \t]*:/) {
               if (cur == "") { report(n, "Detail: outside a task"); next }
@@ -286,7 +296,7 @@ for f in "$@"; do
             exit problem ? 1 : 0
           }' || fail=1
         if [ -f "$plantarget" ]; then
-          for n in $(prose "$fmend" "$f" | awk -F'\t' '{ s=$2; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/,"",s); sub(/^\*\*/,"",s); if (s ~ /^T[0-9]+/) { sub(/^T/,"",s); sub(/[^0-9].*/,"",s); print s } }'); do
+          for n in $(prose "$fmend" "$f" | awk -F'\t' '{ if ($2 ~ /^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/) { s=$2; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/,"",s); sub(/^\*\*/,"",s); if (s ~ /^T[0-9]+/) { sub(/^T/,"",s); sub(/[^0-9].*/,"",s); print s } } }'); do
             grep -qF "<a id=\"task-$n\"></a>" "$plantarget" ||
               { echo "FAIL $f:1: plan has no anchor task-$n"; fail=1; }
           done
@@ -340,16 +350,17 @@ for f in "$@"; do
               if (t ~ /^[0-9]+[.)][ \t]+/) { sub(/^[0-9]+[.)][ \t]+/, "", t); continue }
               break
             }
+            sub(/^#+[ \t]*/, "", t)
             sub(/^(\*\*|__|\*|_)/, "", t); sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
             return t }
           { n = $1; line = substr($0, index($0, "\t") + 1)
             t = clean(line)
-            if (line ~ /^[ \t]*[-*+][ \t]+\[[ xX]\]/)
+            if (t ~ /^\[[ xX]\]/)
               report(n, "plan carries a task checkbox")
             else if (tolower(t) ~ /^(done means|touches|depends on|stopped at|files|checkpoint)[ \t]*:/) {
               fld = t; sub(/[ \t]*:.*/, "", fld)
               report(n, "plan repeats a task field: " fld) }
-            else if (tolower(line) ~ /^[ \t]*#{2,}[ \t]+checkpoint[ \t]*:?[ \t]*$/)
+            else if (tolower(t) ~ /^checkpoint([ \t:]|$)/)
               report(n, "plan carries a task checkpoint") }
           END { exit problem ? 1 : 0 }' || fail=1
       fi

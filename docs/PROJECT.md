@@ -70,7 +70,7 @@ updated: 2026-12-08
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
-| feature plans linked from the task file | in progress | T1–T7 done 2026-12-08; review passed at 0e6d08a, nit fixes applied | [spec](specs/plan-documents.md) · [task](tasks/plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
+| feature plans linked from the task file | in progress | T1–T7 done 2026-12-08; review passed at 0e6d08a; wrapper bypasses fixed, re-review next | [spec](specs/plan-documents.md) · [task](tasks/plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.

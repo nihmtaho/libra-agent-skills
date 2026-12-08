@@ -848,6 +848,125 @@ EOF
 expect_fail "plan carries a wide-spaced checkpoint" "plan carries a task checkpoint" \
   "$tmp/docs/plans/2026-01-02_wide-checkpoint.md"
 
+doc docs/plans/2026-01-02_titled-checkpoint.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+## Checkpoint — after T1
+
+`bash scripts/test.sh` exits 0.
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_fail "plan carries a titled checkpoint" "plan carries a task checkpoint" \
+  "$tmp/docs/plans/2026-01-02_titled-checkpoint.md"
+
+doc docs/plans/2026-01-02_quoted-box.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+> - [ ] x
+EOF
+expect_fail "plan carries a quoted checkbox" "plan carries a task checkbox" \
+  "$tmp/docs/plans/2026-01-02_quoted-box.md"
+
+doc docs/plans/2026-01-02_quoted-checkpoint.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+> ## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_fail "plan carries a quoted checkpoint heading" "plan carries a task checkpoint" \
+  "$tmp/docs/plans/2026-01-02_quoted-checkpoint.md"
+
 doc docs/plans/2026-01-02_checkpointing.md <<'EOF'
 ---
 title: x
@@ -1173,6 +1292,26 @@ EOF
 expect_fail "task carries a numbered step" "task carries a plan step" \
   "$tmp/docs/tasks/step-numbered.md"
 
+doc docs/tasks/step-quoted.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      > 1. Write the test.
+EOF
+expect_fail "task carries a quoted numbered step" "task carries a plan step" \
+  "$tmp/docs/tasks/step-quoted.md"
+
 doc docs/tasks/prose.md <<'EOF'
 ---
 title: x
@@ -1188,6 +1327,8 @@ Stopped at: not started
 
 `bash scripts/test.sh` exits 0.
 
+T1 lands when the suite passes.
+
 - [ ] **T1 — x**
       Done means: x
       Touches: `src/x`
@@ -1197,6 +1338,67 @@ Stopped at: not started
       **Detail:** [T1](./../plans/2026-01-02_valid.md#task-1 "why")
 EOF
 expect_clean "a task whose prose starts with Step" "$tmp/docs/tasks/prose.md"
+
+doc docs/plans/2026-01-02_doublespec.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec:  ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_clean "a plan with a double-spaced spec:" \
+  "$tmp/docs/plans/2026-01-02_doublespec.md"
+
+doc docs/tasks/double-spec.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_doublespec.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_doublespec.md#task-1)
+EOF
+expect_clean "a task linking a double-spaced spec: plan" \
+  "$tmp/docs/tasks/double-spec.md"
 
 # Anchor rules: a task heading needs an anchor with the same number, in order.
 doc docs/plans/2026-01-02_noanchor.md <<'EOF'
@@ -2056,7 +2258,7 @@ rm -rf "$tree/skills/libra-list-plan"
 mkdir -p "$tree/skills/libra-find-plan"
 sed 's/^name: libra-ship$/name: libra-find-plan/; s/^# libra-ship$/# libra-find-plan/' \
   "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-find-plan/SKILL.md"
-printf '\nRun find docs/plans -name "*.md" to find the plan.\n' >> "$tree/skills/libra-find-plan/SKILL.md"
+printf '\nRun find ./docs/plans -name "*.md" to find the plan.\n' >> "$tree/skills/libra-find-plan/SKILL.md"
 if out=$(bash "$tree/scripts/check.sh" 2>&1); then
   echo "FAIL check.sh stayed green on a docs/plans/ find"
   fail=1
@@ -2067,6 +2269,25 @@ else
   esac
 fi
 rm -rf "$tree/skills/libra-find-plan"
+
+mkdir -p "$tree/skills/libra-list-verb"
+sed 's/^name: libra-ship$/name: libra-list-verb/; s/^# libra-ship$/# libra-list-verb/' \
+  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-list-verb/SKILL.md"
+sed -i.bak 's/^\(for s in .*\); do$/\1 libra-list-verb; do/' "$tree/README.md"
+rm -f "$tree/README.md.bak"
+printf '\nList docs/plans to find the plan.\n' >> "$tree/skills/libra-list-verb/SKILL.md"
+if out=$(bash "$tree/scripts/check.sh" 2>&1); then
+  echo "FAIL check.sh stayed green on a docs/plans/ List"
+  fail=1
+else
+  case "$out" in
+    *"docs/plans/ glob or directory listing"*) ;;
+    *) echo "FAIL check.sh lost the no-glob rule for a List: $out"; fail=1 ;;
+  esac
+fi
+rm -rf "$tree/skills/libra-list-verb"
+sed -i.bak 's/ libra-list-verb//' "$tree/README.md"
+rm -f "$tree/README.md.bak"
 
 # A bare mention is allowed, and a word that merely starts with a verb is not a
 # listing: "a finding in docs/plans" must not fail the skill contract.
