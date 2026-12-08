@@ -6,8 +6,9 @@ description: Cut an approved spec into three to seven ordered tasks, before any 
 # libra-plan-work
 
 A plan is not a list of chores. It is the smallest set of pieces that each leave
-the project working, in an order where nothing is blocked. One file per feature,
-deleted when the feature ships.
+the project working, in an order where nothing is blocked. One feature gets one
+plan at `docs/plans/YYYY-MM-DD_short-description.md` and one task file; the plan
+is reached only through the task file's `plan:` and `Detail:` links.
 
 ## When to use
 
@@ -37,22 +38,32 @@ acceptance criteria is a wish list.
    and what green looks like.
 6. Three to seven tasks. More means the spec is too large: go back and cut scope,
    do not shrink tasks until they fit.
-7. Write the file, set the feature row to `in progress`, and link the task file in
-   its `Docs` cell.
-8. GitHub issues, only when `docs/PROJECT.md` frontmatter says `issues: on` and
-   `gh` works: open one issue per feature (never one per task). Title is the
-   feature name; body is the goal, a link to the spec, the acceptance summary, and
-   the path `docs/tasks/<feature>.md`. Never copy the checklist into the issue: the
-   file is the list, and a copy starts lying the first time a box is ticked.
-   Record the number as `issue:` in the task frontmatter. No `gh`, or the command
-   errors: skip the issue, say so, and do not block the plan. With more than one
-   remote or more than one signed-in GitHub host, pass `--repo <owner/name>`
-   explicitly; `gh` otherwise picks a host you did not mean.
+7. Write the task file. Frontmatter carries `spec:` and `plan:
+   ../plans/<date>_<slug>.md`. Each task entry carries
+   `Detail: [T<n>](../plans/<date>_<slug>.md#task-<n>)`.
+8. Write the plan: `## Goal`, `## Architecture`, `## Tech Stack`, `## Spec`
+   (linking the spec), `## Global Constraints`, `## Review Focus`,
+   `## File Structure`; then each task as `<a id="task-<n>"></a>` before
+   `### Task <n>: <name>`, with `Interfaces:` (Consumes/Produces) and numbered
+   steps. No `Done means:`, `Touches:`, `Depends on:`, `Files:` block or
+   checkbox: those are the task file's.
+9. Self-review before handoff: every spec requirement has a task; every step
+   says one thing; names and types match across tasks; Review Focus has a test;
+   the plan is not longer than the code it describes; no task field is repeated.
+   Fix inline.
+10. Set the feature row to `in progress` and link the task file in its `Docs`
+    cell.
+11. GitHub issues, only when `docs/PROJECT.md` frontmatter says `issues: on` and
+    `gh` works: one issue per feature, never one per task. Body: the goal, a spec
+    link, the acceptance summary and the task path; never copy the checklist into
+    the issue. Record `issue:` in the task frontmatter. No `gh` or an error: skip
+    it, say so, and do not block. Pass `--repo <owner/name>` with more than one
+    remote or signed-in host; `gh` otherwise picks a host you did not mean.
 
 ## Write
 
-`docs/tasks/<feature>.md`, the feature row in `docs/PROJECT.md`, and at most one
-GitHub issue for the feature.
+`docs/plans/<date>_<slug>.md`, `docs/tasks/<feature>.md`, the feature row in
+`docs/PROJECT.md`, and at most one GitHub issue for the feature.
 
 Run `bash scripts/check-docs.sh <the file you wrote>` and fix every FAIL before
 you finish; no script in the project: say so in one line and continue.

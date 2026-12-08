@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: T4 done 2026-12-08; T5 next
+Stopped at: T5 done 2026-12-08; T6 next
 
 ## Checkpoint
 
@@ -50,7 +50,7 @@ Stopped at: T4 done 2026-12-08; T5 next
       Touches: `scripts/check.sh`, `evals/self-test.sh`
       Depends on: T3
 
-- [ ] **T5 — plan-work writes both; context reads the link**
+- [x] **T5 — plan-work writes both; context reads the link**
       Done means: `bash scripts/check.sh` exits 0; the `Write` of
       `libra-plan-work` names the plan and both links, the `Read first` of
       `libra-context-engineering` names the task link as the only door, and

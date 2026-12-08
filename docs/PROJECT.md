@@ -38,6 +38,7 @@ updated: 2026-12-08
 - `docs/api/` — the document type this set writes into a project, one file per interface; owner `libra-api-and-interface-design`. Not used in this repo.
 - `docs/design-system.md` — the document type for tokens, components and where state lives; owner `libra-frontend-ui-engineering`. Not used in this repo.
 - `docs/GIT.md` — this repository's branching model, merge policy and commit format; owner `libra-git-workflow-and-versioning`. The version scheme lives in `RELEASE.md`.
+- `docs/plans/` — one implementation plan per feature, reached through its task file's `plan:` link; owner `libra-plan-work`.
 - `docs/RELEASE.md` — this repository's release rules: the version scheme and every published place; owner `libra-release`. Read by the release gate.
 - `evals/` — contract evals for the Define and Build skills, plus the live rubric a human runs by hand.
 - `evals/skills/<name>/evals.json` — Anthropic-style prompts and expectations, two or more per skill; `evals/run.sh` checks every skill has one.
