@@ -75,6 +75,15 @@ for dir in "$root"/skills/*/; do
   fi
 done
 
+# A plan is reached through its task link, never by listing the directory: a
+# listing can pick another feature's plan or another tool's plan.
+while IFS= read -r sf; do
+  if grep -qE 'docs/plans/\*|(^|[^[:alnum:]_])(ls|find|glob)[[:space:]]+[^ ]*docs/plans' "$sf"; then
+    echo "FAIL ${sf#$root/}: names a docs/plans/ glob or directory listing; follow the task's plan: link"
+    fail=1
+  fi
+done < <(find "$root/skills" -type f -name '*.md' | sort)
+
 if [ "$skill_count" -eq 0 ]; then
   echo "FAIL skills/: no skill directories found"
   fail=1

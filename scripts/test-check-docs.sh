@@ -1387,6 +1387,23 @@ else
 fi
 rm -rf "$tree/skills/no-prefix"
 
+# A skill that lists docs/plans/ can pick another feature's or another tool's
+# plan; the contract must refuse the glob.
+mkdir -p "$tree/skills/libra-glob-plan"
+sed 's/^name: libra-ship$/name: libra-glob-plan/; s/^# libra-ship$/# libra-glob-plan/' \
+  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-glob-plan/SKILL.md"
+printf '\nList docs/plans/* to find the plan.\n' >> "$tree/skills/libra-glob-plan/SKILL.md"
+if out=$(bash "$tree/scripts/check.sh" 2>&1); then
+  echo "FAIL check.sh stayed green on a docs/plans/ glob"
+  fail=1
+else
+  case "$out" in
+    *"docs/plans/ glob or directory listing"*) ;;
+    *) echo "FAIL check.sh lost the no-glob rule: $out"; fail=1 ;;
+  esac
+fi
+rm -rf "$tree/skills/libra-glob-plan"
+
 # The untrusted-text rule must name the skill that carries the rules: a stray
 # "untrusted" elsewhere is not a policy, and every common spelling is a trigger.
 i=0

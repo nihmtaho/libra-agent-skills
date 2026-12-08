@@ -5,7 +5,7 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: T3 done 2026-12-08; T4 next
+Stopped at: T4 done 2026-12-08; T5 next
 
 ## Checkpoint
 
@@ -43,7 +43,7 @@ Stopped at: T3 done 2026-12-08; T4 next
       `scripts/test-check-docs.sh`, `evals/self-test.sh`
       Depends on: T2
 
-- [ ] **T4 — No skill globs docs/plans/**
+- [x] **T4 — No skill globs docs/plans/**
       Done means: `bash scripts/check.sh` exits 0; a throwaway skill containing
       `docs/plans/*` makes the same command fail with the rule named; `bash
       evals/self-test.sh` exits 0.
