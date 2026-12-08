@@ -216,6 +216,7 @@ for f in "$@"; do
             sub(/(\*\*|__|\*|_)[ \t]*$/, "", t)
             if (t == prev) break
           }
+          gsub(/\*\*|__/, "", t)
           return t }
         # the same strip without the number and heading markers: a numbered step
         # keeps its number, and a checkpoint must still look like a heading.
@@ -229,24 +230,27 @@ for f in "$@"; do
             sub(/(\*\*|__|\*|_)[ \t]*$/, "", u)
             if (u == prev) break
           }
+          gsub(/\*\*|__/, "", u)
           return u }
         { n = $1; line = substr($0, index($0, "\t") + 1)
           t = tolower(clean(line))
           if (line == "__FENCE__" || line == "__UNCLOSED_FENCE__" ||
               line ~ /^[ \t]*(`{3,}|~{3,})/)
             report(n, "task carries a code fence")
-          else if (t ~ /^steps?[ \t]*:/ || t ~ /^steps?[ \t]*$/ ||
-                   t ~ /^steps?[ \t]*-?[ \t]*[0-9]+([ \t:]|$)/ ||
+          else if (t ~ /^steps?[*_]*[ \t]*:/ || t ~ /^steps?[*_]*[ \t]*$/ ||
+                   t ~ /^steps?[ \t]*-?[ \t]*[0-9]+[*_]*([ \t:]|$)/ ||
                    unwrap(line) ~ /^[0-9]+[.)][ \t]+[^ \t]/)
             report(n, "task carries a plan step")
-          else if (t ~ /^interfaces[ \t]*:/)
+          else if (t ~ /^interfaces[*_]*[ \t]*:/)
             report(n, "task repeats a plan field: Interfaces") }
         END { exit problem ? 1 : 0 }' || fail=1
       planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:[ ]*/{sub(/^plan:[ ]*/,""); print; exit}' "$f")
       # a shipped template names a plan with <placeholders>: nothing to resolve,
       # and the real file is written from it with concrete values.
       placeholder=0
-      case "$planpath" in *'<'*) placeholder=1 ;; esac
+      if [ "$tpl" = 1 ]; then
+        case "$planpath" in *'<'*) placeholder=1 ;; esac
+      fi
       if [ -n "$planpath" ] && [ "$placeholder" = 0 ]; then
         planrel=$planpath
         while [ "${planrel#./}" != "$planrel" ]; do planrel=${planrel#./}; done
@@ -389,12 +393,12 @@ for f in "$@"; do
             return u }
           { n = $1; line = substr($0, index($0, "\t") + 1)
             t = clean(line)
-            if (t ~ /^\[[ xX]\]/)
+            if (t ~ /^\[[ xX]\]([ \t]|$)/)
               report(n, "plan carries a task checkbox")
-            else if (tolower(t) ~ /^(done means|touches|depends on|stopped at|files|checkpoint)[ \t]*:/) {
-              fld = t; sub(/[ \t]*:.*/, "", fld)
+            else if (tolower(t) ~ /^(done means|touches|depends on|stopped at|files|checkpoint)[*_]*[ \t]*:/) {
+              fld = t; sub(/[*_]*[ \t]*:.*/, "", fld)
               report(n, "plan repeats a task field: " fld) }
-            else if (tolower(unwrap(line)) ~ /^#+[ \t]+checkpoint([ \t:]|$)/)
+            else if (tolower(unwrap(line)) ~ /^#+[ \t]+[*_]*checkpoint[*_]*([ \t:]|$)/)
               report(n, "plan carries a task checkpoint") }
           END { exit problem ? 1 : 0 }' || fail=1
       fi

@@ -1082,6 +1082,123 @@ EOF
 expect_fail "plan repeats a bold-wrapped list Touches" "plan repeats a task field: Touches" \
   "$tmp/docs/plans/2026-01-02_bold-field.md"
 
+doc docs/plans/2026-01-02_emphasis-label.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+**Touches**: `src/x`
+EOF
+expect_fail "plan repeats a Touches emphasized before the colon" \
+  "plan repeats a task field: Touches" \
+  "$tmp/docs/plans/2026-01-02_emphasis-label.md"
+
+doc docs/plans/2026-01-02_emphasis-heading.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+## **Checkpoint — after T1**
+
+`bash scripts/test.sh` exits 0.
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_fail "plan carries a checkpoint emphasized inside the heading" \
+  "plan carries a task checkpoint" \
+  "$tmp/docs/plans/2026-01-02_emphasis-heading.md"
+
+doc docs/plans/2026-01-02_link-label.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+[x](../specs/x.md)
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+EOF
+expect_clean "a plan link whose label is x" \
+  "$tmp/docs/plans/2026-01-02_link-label.md"
+
 doc docs/plans/2026-01-02_checkpointing.md <<'EOF'
 ---
 title: x
@@ -1503,6 +1620,48 @@ Stopped at: not started
 EOF
 expect_fail "task repeats a bold-wrapped Interfaces" "task repeats a plan field: Interfaces" \
   "$tmp/docs/tasks/interfaces-bold-list.md"
+
+doc docs/tasks/emphasis-label.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      **Interfaces**: none
+EOF
+expect_fail "task repeats an Interfaces emphasized before the colon" \
+  "task repeats a plan field: Interfaces" \
+  "$tmp/docs/tasks/emphasis-label.md"
+
+doc docs/tasks/emphasis-steps.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      **Steps**: write the test
+EOF
+expect_fail "task carries a Steps label emphasized before the colon" \
+  "task carries a plan step" \
+  "$tmp/docs/tasks/emphasis-steps.md"
 
 doc docs/tasks/prose.md <<'EOF'
 ---
