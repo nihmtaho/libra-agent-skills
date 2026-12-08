@@ -23,7 +23,7 @@ the wrong shape.
       Touches: nothing in this repository; spike lives in a temporary directory.
       Depends on: none
 
-      Findings recorded in [the plan](../plans/2026-11-25-plugin-distribution.md):
+      Findings recorded in [the plan](../plans/2026-11-25_plugin-distribution.md):
       OpenCode blocks through `shell.create.before`, not a permission deny;
       OpenCode returns structured tool results; the word "exception" fails open,
       so the marker is required; Claude needs a quoted `${CLAUDE_PLUGIN_ROOT}`;

@@ -5,14 +5,14 @@ spec: ../specs/plan-documents.md
 ---
 # Plan documents linked from the task file
 
-Stopped at: not started 2026-12-08
+Stopped at: T1 done 2026-12-08; T2 next
 
 ## Checkpoint
 
 `bash scripts/test.sh` exits 0 with six green lines, and every
 `docs/plans/*.md` matches `YYYY-MM-DD_desc.md`.
 
-- [ ] **T1 — Existing plans obey the new name**
+- [x] **T1 — Existing plans obey the new name**
       Done means: `find docs/plans -name '*.md' | grep -vE '/[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-z0-9-]+\.md$'`
       prints nothing; `git grep -nE '\]\([^)]*plans/[0-9]{4}-[0-9]{2}-[0-9]{2}-' -- docs`
       prints nothing; `bash scripts/test.sh` exits 0.

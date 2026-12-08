@@ -53,4 +53,4 @@ A spike in a temporary directory, before any repository edit: load two skills in
 each tool, block one `git commit`, and surface one markdown failure. Done on
 2026-11-25; all three behaviours passed on OpenCode 2.4.1, Claude Code 2.1.332,
 Pi 1.6.0 and CommandCode 1.93.3. See the
-[plan](../plans/2026-11-25-plugin-distribution.md).
+[plan](../plans/2026-11-25_plugin-distribution.md).

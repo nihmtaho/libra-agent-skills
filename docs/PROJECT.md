@@ -50,7 +50,7 @@ updated: 2026-12-08
 ## Features
 | Feature | Status | Stopped at | Docs |
 |---|---|---|---|
-| the 14-skill set | done | | [plan](plans/2026-11-15-libra-agent-skills-plan.md) |
+| the 14-skill set | done | | [plan](plans/2026-11-15_libra-agent-skills-plan.md) |
 | the Define pipeline (`libra-interview-me`, `libra-idea-refine`, `libra-spec-driven-development`, `libra-constraint-driven-development`) | done | | [readme](../README.md) |
 | v0.1.2 release | done | | [changelog](../CHANGELOG.md) |
 | v0.2.0 release | done | | [changelog](../CHANGELOG.md) |
@@ -63,9 +63,9 @@ updated: 2026-12-08
 | markdown check after every write | done | | [spec](specs/markdown-check.md) |
 | Phase A: collision renames, installer groups, trust hierarchy, intake gate, `AGENTS.md` bootstrap, branch protection | done | | [spec](specs/phase-a-skill-hardening.md) |
 | per-skill evals and a runnable sandbox per case | done | | [spec](specs/phase-a-skill-hardening.md) · [evals](../evals/skills/README.md) |
-| the two-week field test on three projects | running | first lines in: 2 of 3 `libra-project-status` runs were wrong | [plan](plans/2026-11-21-field-test.md) |
+| the two-week field test on three projects | running | first lines in: 2 of 3 `libra-project-status` runs were wrong | [plan](plans/2026-11-21_field-test.md) |
 | `libra-` prefixed skill names | done | | [spec](specs/libra-prefixed-skill-names.md) · [task](tasks/libra-prefixed-skill-names.md) · [adr](adr/0004-prefix-every-skill-name.md) |
-| plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · [task](tasks/plugin-distribution.md) · [plan](plans/2026-11-25-plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
+| plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · [task](tasks/plugin-distribution.md) · [plan](plans/2026-11-25_plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
@@ -84,5 +84,5 @@ updated: 2026-12-08
 
 ## Next
 1. Grade the three new `libra-release` eval cases live; the suite proves they build, not that they pass.
-2. Review the [two-week field test](plans/2026-11-21-field-test.md), overdue since 2026-12-05; its findings move to `0.4.0`.
+2. Review the [two-week field test](plans/2026-11-21_field-test.md), overdue since 2026-12-05; its findings move to `0.4.0`.
 3. `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite), the deferred `git-workflow-and-versioning` pointer and the `0.3.2` upgrade reports; it needs its own spec.
