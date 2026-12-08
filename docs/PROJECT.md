@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 # 27 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -69,6 +69,7 @@ updated: 2026-12-07
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
+| feature plans linked from the task file | in progress | | [spec](specs/plan-documents.md) · [task](tasks/plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -77,6 +78,7 @@ updated: 2026-12-07
 - [ADR-0004](adr/0004-prefix-every-skill-name.md) — every skill name carries the `libra-` prefix, and a check enforces it; a per-tool reserved-name list is rejected because it goes stale.
 - [ADR-0005](adr/0005-plugin-distribution-before-the-prune.md) — 0.3.0 ships one plugin package and two deterministic guardrails; the prune and the two judgement guardrails move to 0.4.0.
 - [ADR-0006](adr/0006-release-rules-doc.md) — every project records its release rules in `docs/RELEASE.md`; `libra-release` reads them, asks when the file is missing, and never assumes this repository's places.
+- [ADR-0007](adr/0007-plan-discovery-through-the-task-file.md) — a plan is reached through its task file, never by scanning `docs/plans/`; explicit task anchors; the task file stays the only entry.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 
