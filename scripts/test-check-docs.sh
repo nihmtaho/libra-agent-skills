@@ -900,12 +900,12 @@ spec: ../specs/x.md
 # x
 
 <a id="task-1"></a>
-<a id="task-2"></a>
+<a id="task-1"></a>
 ### Task 1: x
 
 1. x
 EOF
-expect_fail "duplicate anchor" "anchor task-1 has no task heading" \
+expect_fail "duplicate anchor" "duplicate anchor task-1" \
   "$tmp/docs/plans/2026-01-02_duplicate.md"
 
 # A task linked to its plan: plan: and Detail: agree.
@@ -1499,21 +1499,36 @@ fi
 rm -rf "$tree/skills/no-prefix"
 
 # A skill that lists docs/plans/ can pick another feature's or another tool's
-# plan; the contract must refuse the glob.
+# plan; prove the glob and the directory listing separately.
 mkdir -p "$tree/skills/libra-glob-plan"
 sed 's/^name: libra-ship$/name: libra-glob-plan/; s/^# libra-ship$/# libra-glob-plan/' \
   "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-glob-plan/SKILL.md"
-printf '\nList docs/plans/* to find the plan.\nls -la docs/plans\n' >> "$tree/skills/libra-glob-plan/SKILL.md"
+printf '\nList docs/plans/* to find the plan.\n' >> "$tree/skills/libra-glob-plan/SKILL.md"
 if out=$(bash "$tree/scripts/check.sh" 2>&1); then
   echo "FAIL check.sh stayed green on a docs/plans/ glob"
   fail=1
 else
   case "$out" in
     *"docs/plans/ glob or directory listing"*) ;;
-    *) echo "FAIL check.sh lost the no-glob rule: $out"; fail=1 ;;
+    *) echo "FAIL check.sh lost the no-glob rule for a glob: $out"; fail=1 ;;
   esac
 fi
 rm -rf "$tree/skills/libra-glob-plan"
+
+mkdir -p "$tree/skills/libra-list-plan"
+sed 's/^name: libra-ship$/name: libra-list-plan/; s/^# libra-ship$/# libra-list-plan/' \
+  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-list-plan/SKILL.md"
+printf '\nRun ls -la docs/plans to find the plan.\n' >> "$tree/skills/libra-list-plan/SKILL.md"
+if out=$(bash "$tree/scripts/check.sh" 2>&1); then
+  echo "FAIL check.sh stayed green on a docs/plans/ listing"
+  fail=1
+else
+  case "$out" in
+    *"docs/plans/ glob or directory listing"*) ;;
+    *) echo "FAIL check.sh lost the no-glob rule for a listing: $out"; fail=1 ;;
+  esac
+fi
+rm -rf "$tree/skills/libra-list-plan"
 
 # The untrusted-text rule must name the skill that carries the rules: a stray
 # "untrusted" elsewhere is not a policy, and every common spelling is a trigger.

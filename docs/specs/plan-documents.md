@@ -36,10 +36,11 @@ found instead of the one the state links. Discovery is decided in
   `Interfaces:` (Consumes/Produces) and numbered steps. It carries no
   `Done means:`, `Touches:`, `Depends on:`, `- [ ]`, or `Files:` block.
 - `docs/tasks/<feature>.md` — stays the entry point and status file. Frontmatter
-  gains `plan:`; each task entry gains `Detail: ../plans/<date>_<slug>.md#task-N`.
+  gains `plan:`; each task entry gains
+  `Detail: [T<n>](../plans/<date>_<slug>.md#task-<n>)`.
   `Done means:`, `Touches:`, `Depends on:` and the checkbox stay. The type is a
   closed schema: frontmatter, task entries, `Stopped at:`, `## Checkpoint`; a
-  fenced code block or a step label fails.
+  fence or a step label fails.
 - `skills/libra-plan-work/SKILL.md` — writes both files in one pass, generates
   anchors from the task headings, and names the self-review; the 80-line limit
   means replacing words, not adding lines.

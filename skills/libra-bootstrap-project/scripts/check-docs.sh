@@ -268,7 +268,10 @@ for f in "$@"; do
             if (line !~ /[^ \t]/) next
             if (line ~ /^<a id="task-[0-9]+"><\/a>$/) {
               id = line; sub(/^<a id="task-/, "", id); sub(/"><\/a>$/, "", id)
-              if (pending != "") report(n, "anchor task-" pending " has no task heading")
+              if (pending != "") {
+                if (pending == id) report(n, "duplicate anchor task-" id)
+                else report(n, "anchor task-" pending " has no task heading")
+              }
               pending = id; pendingline = n; next
             }
             if (line ~ /^### Task [0-9]+:/) {

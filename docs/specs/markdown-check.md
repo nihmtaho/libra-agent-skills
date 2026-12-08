@@ -51,7 +51,7 @@ Per type, by path, in this order of match:
 | `docs/specs/*.md` | `## Problem`, `## Use cases`, `## Acceptance criteria`, `## Out of scope` |
 | `docs/adr/*.md` | `## Context`, `## Decision`, `## Rejected options`, `## Consequences` |
 | `docs/tasks/*.md` | `Stopped at:`, `## Checkpoint`, `spec:` in frontmatter, at least one `- [ ]` or `- [x]`; with `plan:`: one `Detail: ...#task-N` per task, the target resolves and carries `spec:` and the anchor; no fence, `Step` or `Interfaces:` |
-| `docs/plans/*.md` | filename `YYYY-MM-DD_desc.md`; with `spec:`: `## Goal`, `## Architecture`, `## Tech Stack`, `## Spec`, `## Global Constraints`, `## Review Focus`, `## File Structure`, at least one `### Task N:` with `<a id="task-N">` immediately before, in order; no `Done means:`, `Touches:`, `Depends on:`, `Stopped at:`, `Files:`, `## Checkpoint` or checkbox. Without `spec:`: history, grandfathered |
+| `docs/plans/*.md` | filename `YYYY-MM-DD_desc.md`; with `spec:`: `## Goal`, `## Architecture`, `## Tech Stack`, `## Spec`, `## Global Constraints`, `## Review Focus`, `## File Structure`, at least one `### Task N:` with `<a id="task-N">` immediately before, in order, no duplicate anchor; no `Done means:`, `Touches:`, `Depends on:`, `Stopped at:`, `Files:`, `## Checkpoint` or checkbox. Without `spec:`: history, grandfathered |
 | `docs/imports/*.md` | `trust: external` in frontmatter; the one-H1 rules do not apply, because the first line names the source file |
 | `docs/ideas/*.md` | `## Problem`, `## Options considered`, `## Chosen direction`, `## Riskiest assumption`, `## Cheapest test` |
 | `docs/CONSTRAINTS.md` | `## Quality bar`, `## Never`, `## When a check is red` |
