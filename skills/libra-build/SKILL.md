@@ -73,5 +73,6 @@ the spec does not make, when making a test pass would require disabling a check,
 or when a skill named above is not installed. Report which one. Stop also when
 the acceptance line already passes, a dependency is unchecked, or the work leaves
 `Touches:`. Stop also when the task's `plan:` or a `Detail:` link does not
-resolve: name `libra-plan-work`; never list `docs/plans/`. A spike that produced a
-document has stopped being a spike: say so.
+resolve: name `libra-plan-work`; never list the plan directory, because
+`docs/plans/` is not a source. A spike that produced a document has stopped
+being a spike: say so.

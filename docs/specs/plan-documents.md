@@ -69,9 +69,10 @@ found instead of the one the state links. Discovery is decided in
   rejects the foreign one's.
 - `scripts/check.sh` — no-glob rule over `skills/`: a `docs/plans` glob, or a
   listing verb (`ls`, `list`, `find`, `glob`, `cd`) directly before the
-  directory, fails, even in a sentence that forbids the listing. A concrete
-  path, and a bare mention with no verb before it, stay allowed, because the
-  read rule has to name the directory it forbids.
+  directory, fails, even in a sentence that forbids the listing and whether the
+  directory is bare or written as a code span. A concrete path, and a mention
+  with no verb before it, stay allowed, because the read rule has to name the
+  directory it forbids.
 - `docs/plans/2026-11-15-libra-agent-skills-plan.md`,
   `2026-11-15-next-phases-plan.md`, `2026-11-21-field-test.md` and
   `2026-11-25-plugin-distribution.md` — rename the date separator to `_`;

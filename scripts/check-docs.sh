@@ -439,7 +439,7 @@ for f in "$@"; do
             else {
               # the label is the text before the first colon, read without any
               # emphasis marker inside it: "Done *means*:" is the same field.
-              lab = ""
+              lab = ""; llab = ""
               if (match(t, /^[^:]*:/)) {
                 lab = substr(t, 1, RLENGTH - 1)
                 gsub(/[*_]/, "", lab); gsub(/[ \t]+/, " ", lab)

@@ -76,9 +76,13 @@ for dir in "$root"/skills/*/; do
 done
 
 # A plan is reached through its task link, never by listing the directory: a
-# listing can pick another feature's plan or another tool's plan.
+# listing can pick another feature's plan or another tool's plan. The directory
+# may be written as a code span, which is the usual prose style here, so the
+# quote class includes a backtick on both sides.
+bt=$(printf '\140')
+noglob="docs/plans/\\*|(^|[^[:alnum:]_])(ls|list|find|glob|cd)([ \\t]+-{1,2}[^ \\t]+)*[ \\t]+[\"'$bt]?(\\.\\./|\\./)?docs/plans([/ \\t\"'$bt]|$)|find[^|;&]*[ \\t]-path[ \\t]+[\"'$bt]?(\\.\\./|\\./)?docs/plans([/ \\t\"'$bt]|$)"
 while IFS= read -r sf; do
-  if grep -qiE 'docs/plans/\*|(^|[^[:alnum:]_])(ls|list|find|glob|cd)([ \t]+-{1,2}[^ \t]+)*[ \t]+["'"'"']?(\.\./|\./)?docs/plans([/ \t"'"'"']|$)|find[^|;&]*[ \t]-path[ \t]+["'"'"']?(\.\./|\./)?docs/plans([/ \t"'"'"']|$)' "$sf"; then
+  if grep -qiE "$noglob" "$sf"; then
     echo "FAIL ${sf#$root/}: names a docs/plans/ glob or directory listing; follow the task's plan: link"
     fail=1
   fi

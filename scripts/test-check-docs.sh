@@ -2615,6 +2615,30 @@ EOF
 expect_fail "asterisk task entry without a Detail" "task T1 has no Detail: link" \
   "$tmp/docs/tasks/asterisk-entry.md"
 
+doc docs/tasks/plus-entry.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
++ [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_clean "a task whose only checkbox uses a plus" \
+  "$tmp/docs/tasks/plus-entry.md"
+
 doc docs/imports/plain.md <<'EOF'
 ---
 title: t
@@ -3050,7 +3074,7 @@ rm -f "$tree/README.md.bak"
 # The remaining listing verbs: a bare glob, entering the directory, and a find
 # that reaches it through -path.
 i=0
-for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . -path docs/plans -name "*.md"'; do
+for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . -path docs/plans -name "*.md"' 'List `docs/plans/` to find the plan.' 'Run `ls docs/plans` to find the plan.' 'Never list `docs/plans/`.'; do
   i=$((i+1)); name="libra-scan-plan-$i"
   mkdir -p "$tree/skills/$name"
   sed "s/^name: libra-ship$/name: $name/; s/^# libra-ship$/# $name/" \
@@ -3071,6 +3095,22 @@ for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . 
   sed -i.bak "s/ $name//" "$tree/README.md"
   rm -f "$tree/README.md.bak"
 done
+
+# A code span naming the directory is not a listing when no verb stands before
+# it: the prohibition itself has to stay writable.
+mkdir -p "$tree/skills/libra-mention-plan"
+sed 's/^name: libra-ship$/name: libra-mention-plan/; s/^# libra-ship$/# libra-mention-plan/' \
+  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-mention-plan/SKILL.md"
+sed -i.bak 's/^\(for s in .*\); do$/\1 libra-mention-plan; do/' "$tree/README.md"
+rm -f "$tree/README.md.bak"
+printf '\nThe plan directory `docs/plans/` is not a source.\n' >> "$tree/skills/libra-mention-plan/SKILL.md"
+if ! out=$(bash "$tree/scripts/check.sh" 2>&1); then
+  echo "FAIL check.sh rejected a bare code-span mention: $out"
+  fail=1
+fi
+rm -rf "$tree/skills/libra-mention-plan"
+sed -i.bak 's/ libra-mention-plan//' "$tree/README.md"
+rm -f "$tree/README.md.bak"
 
 # The untrusted-text rule must name the skill that carries the rules: a stray
 # "untrusted" elsewhere is not a policy, and every common spelling is a trigger.
