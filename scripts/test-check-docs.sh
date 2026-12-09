@@ -1235,6 +1235,55 @@ expect_fail "plan repeats a Touches with the colon emphasized" \
   "plan repeats a task field: Touches" \
   "$tmp/docs/plans/2026-01-02_inner-colon.md"
 
+# One forbidden label is one problem: a stale label must not spill onto the
+# prose lines that follow it.
+doc docs/plans/2026-01-02_one-fail.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+x
+
+<a id="task-1"></a>
+### Task 1: x
+
+1. Write the test.
+
+Touches: `src/x`
+
+A colon: in prose.
+
+Another line, with a colon: too.
+EOF
+out=$(bash "$check" "$tmp/docs/plans/2026-01-02_one-fail.md" 2>&1)
+fails=$(printf '%s\n' "$out" | grep -c '^FAIL')
+if [ "$fails" != 1 ] || ! printf '%s' "$out" | grep -q 'plan repeats a task field: Touches'; then
+  echo "FAIL a forbidden label reported $fails FAILs, expected 1: $out"
+  fail=1
+fi
+
 doc docs/plans/2026-01-02_emphasis-heading.md <<'EOF'
 ---
 title: x
@@ -3074,7 +3123,7 @@ rm -f "$tree/README.md.bak"
 # The remaining listing verbs: a bare glob, entering the directory, and a find
 # that reaches it through -path.
 i=0
-for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . -path docs/plans -name "*.md"' 'List `docs/plans/` to find the plan.' 'Run `ls docs/plans` to find the plan.' 'Never list `docs/plans/`.'; do
+for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . -path docs/plans -name "*.md"' 'ls -t docs/plans' 'ls --sort=time docs/plans' 'find -type f docs/plans' $'ls\tdocs/plans' 'List `docs/plans/` to find the plan.' 'Run `ls docs/plans` to find the plan.' 'Never list `docs/plans/`.'; do
   i=$((i+1)); name="libra-scan-plan-$i"
   mkdir -p "$tree/skills/$name"
   sed "s/^name: libra-ship$/name: $name/; s/^# libra-ship$/# $name/" \
