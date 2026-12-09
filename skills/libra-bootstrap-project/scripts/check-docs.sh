@@ -220,6 +220,8 @@ for f in "$@"; do
         function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
         # A label counts whatever wraps it: list, quote, number, emphasis, heading.
         # Strip to a fixed point, so an outer wrapper cannot hide an inner one.
+        # This normalizer is copied in the Detail and plan rules below; change all
+        # three together, or one rule will read a wrapper the others miss.
         function clean(s,  t, prev) {
           t = s; sub(/^[ \t]*/, "", t)
           while (1) {
@@ -255,11 +257,11 @@ for f in "$@"; do
           if (line == "__FENCE__" || line == "__UNCLOSED_FENCE__" ||
               line ~ /^[ \t]*(`{3,}|~{3,})/)
             report(n, "task carries a code fence")
-          else if (t ~ /^steps?[*_]*[ \t]*:/ || t ~ /^steps?[*_]*[ \t]*$/ ||
-                   t ~ /^steps?[ \t]*-?[ \t]*[0-9]+[*_]*([ \t:]|$)/ ||
+          else if (t ~ /^steps?[*_ \t]*:/ || t ~ /^steps?[*_ \t]*$/ ||
+                   t ~ /^steps?[ \t]*-?[ \t]*[*_]*[0-9]+[*_]*[ \t]*:?([ \t]|$)/ ||
                    unwrap(line) ~ /^[0-9]+[.)][ \t]+[^ \t]/)
             report(n, "task carries a plan step")
-          else if (t ~ /^interfaces[*_]*[ \t]*:/)
+          else if (t ~ /^interfaces[*_ \t]*:/)
             report(n, "task repeats a plan field: Interfaces") }
         END { exit problem ? 1 : 0 }' || fail=1
       planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:/{sub(/^plan:[ \t]*/,""); sub(/[ \t]+$/,""); print; exit}' "$f")
@@ -434,11 +436,22 @@ for f in "$@"; do
             t = clean(line)
             if (t ~ /^\[[ xX]\]([ \t]|$)/)
               report(n, "plan carries a task checkbox")
-            else if (tolower(t) ~ /^(done means|touches|depends on|stopped at|files|checkpoint)[*_]*[ \t]*:/) {
-              fld = t; sub(/[*_]*[ \t]*:.*/, "", fld)
-              report(n, "plan repeats a task field: " fld) }
-            else if (tolower(unwrap(line)) ~ /^#+[ \t]+[*_]*checkpoint[*_]*([ \t:]|$)/)
-              report(n, "plan carries a task checkpoint") }
+            else {
+              # the label is the text before the first colon, read without any
+              # emphasis marker inside it: "Done *means*:" is the same field.
+              lab = ""
+              if (match(t, /^[^:]*:/)) {
+                lab = substr(t, 1, RLENGTH - 1)
+                gsub(/[*_]/, "", lab); gsub(/[ \t]+/, " ", lab)
+                sub(/^ /, "", lab); sub(/ $/, "", lab)
+                llab = tolower(lab)
+              }
+              if (llab ~ /^(done means|touches|depends on|stopped at|files|checkpoint)$/)
+                report(n, "plan repeats a task field: " lab)
+              else if (tolower(unwrap(line)) ~ /^#+[ \t]+[*_]*checkpoint[*_]*([ \t:]|$)/)
+                report(n, "plan carries a task checkpoint")
+            }
+          }
           END { exit problem ? 1 : 0 }' || fail=1
       fi
       ;;

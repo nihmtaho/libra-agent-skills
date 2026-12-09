@@ -1159,6 +1159,82 @@ expect_fail "plan repeats a Touches emphasized before the colon" \
   "plan repeats a task field: Touches" \
   "$tmp/docs/plans/2026-01-02_emphasis-label.md"
 
+doc docs/plans/2026-01-02_inner-emphasis.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+Done *means*: x
+EOF
+expect_fail "plan repeats an inner-emphasized Done means" \
+  "plan repeats a task field: Done means" \
+  "$tmp/docs/plans/2026-01-02_inner-emphasis.md"
+
+doc docs/plans/2026-01-02_inner-colon.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+one module
+
+<a id="task-1"></a>
+### Task 1: x
+
+Touches *:* `src/x`
+EOF
+expect_fail "plan repeats a Touches with the colon emphasized" \
+  "plan repeats a task field: Touches" \
+  "$tmp/docs/plans/2026-01-02_inner-colon.md"
+
 doc docs/plans/2026-01-02_emphasis-heading.md <<'EOF'
 ---
 title: x
@@ -1701,6 +1777,27 @@ EOF
 expect_fail "task carries a Steps label emphasized before the colon" \
   "task carries a plan step" \
   "$tmp/docs/tasks/emphasis-steps.md"
+
+doc docs/tasks/step-inner-emphasis.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Step *1*: write the test
+EOF
+expect_fail "task carries an inner-emphasized numbered step" \
+  "task carries a plan step" \
+  "$tmp/docs/tasks/step-inner-emphasis.md"
 
 doc docs/tasks/prose.md <<'EOF'
 ---
