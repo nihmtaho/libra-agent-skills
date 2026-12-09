@@ -6,6 +6,21 @@ set -u
 fail=0
 [ $# -gt 0 ] || { echo "usage: check-docs.sh <file>..." >&2; exit 2; }
 
+# An anchor counts only outside a fenced block, the same rule the plan side
+# applies; a task that links an anchor quoted in a fence has no real target.
+has_anchor() { # <file> <id>
+  awk -v want="$2" '
+    { line = $0; sub(/^ {0,3}/, "", line)
+      if (match(line, /^(`{3,}|~{3,})/)) {
+        ch = substr(line, 1, 1); w = RLENGTH; rest = substr(line, RLENGTH + 1)
+        if (fence == "") { fence = ch; fw = w; next }
+        else if (ch == fence && w >= fw && rest ~ /^[ \t]*$/) { fence = "" }
+        next }
+      if (fence != "") next
+      if (line == "<a id=\"" want "\"></a>") found = 1 }
+    END { exit !found }' "$1"
+}
+
 for f in "$@"; do
   if [ ! -f "$f" ]; then
     echo "FAIL $f:0: not a markdown file (pass file paths, not directories)"
@@ -246,7 +261,7 @@ for f in "$@"; do
           else if (t ~ /^interfaces[*_]*[ \t]*:/)
             report(n, "task repeats a plan field: Interfaces") }
         END { exit problem ? 1 : 0 }' || fail=1
-      planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:[ ]*/{sub(/^plan:[ ]*/,""); print; exit}' "$f")
+      planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:[ ]*/{sub(/^plan:[ ]*/,""); sub(/[ \t]+$/,""); print; exit}' "$f")
       # a shipped template names a plan with <placeholders>: nothing to resolve,
       # and the real file is written from it with concrete values.
       placeholder=0
@@ -265,7 +280,7 @@ for f in "$@"; do
           sed -n '1,10p' "$plantarget" | grep -qE '^spec:[ \t]+[^ \t]' ||
             { echo "FAIL $f:1: plan target has no spec: in frontmatter"; fail=1; }
         fi
-        grep -qiE '^[ \t]*([-*+][ \t]+)?(\*\*|__|\*|_)?detail[*_]*[ \t]*:' "$f" ||
+        grep -qiE '^[ \t]*(>[ \t]*)*([-*+][ \t]+)?[*_]*detail[*_]*[ \t]*:' "$f" ||
           { echo "FAIL $f:1: task has plan: but no Detail: link"; fail=1; }
         prose "$fmend" "$f" | awk -F'\t' -v f="$f" -v planrel="$planrel" '
           function report(n, msg) { printf "FAIL %s:%d: %s\n", f, n, msg; problem = 1 }
@@ -285,8 +300,8 @@ for f in "$@"; do
             gsub(/\*\*|__/, "", t)
             return t }
           { n = $1; line = substr($0, index($0, "\t") + 1)
-            if (line ~ /^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/) {
-              e = line; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/, "", e)
+            if (line ~ /^[ \t]*(>[ \t]*)*[-*+][ \t]+\[[ xX]\][ \t]+/) {
+              e = line; sub(/^[ \t]*(>[ \t]*)*[-*+][ \t]+\[[ xX]\][ \t]+/, "", e)
               while (e ~ /^(\*\*|__|\*|_)/) sub(/^(\*\*|__|\*|_)/, "", e)
               if (e ~ /^T[0-9]+/) {
                 if (cur != "" && !seen[cur]) report(curline, "task T" cur " has no Detail: link")
@@ -331,8 +346,8 @@ for f in "$@"; do
             exit problem ? 1 : 0
           }' || fail=1
         if [ -f "$plantarget" ]; then
-          for n in $(prose "$fmend" "$f" | awk -F'\t' '{ if ($2 ~ /^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/) { s=$2; sub(/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]+/,"",s); while (s ~ /^(\*\*|__|\*|_)/) sub(/^(\*\*|__|\*|_)/,"",s); if (s ~ /^T[0-9]+/) { sub(/^T/,"",s); sub(/[^0-9].*/,"",s); print s } } }'); do
-            grep -qF "<a id=\"task-$n\"></a>" "$plantarget" ||
+          for n in $(prose "$fmend" "$f" | awk -F'\t' '{ if ($2 ~ /^[ \t]*(>[ \t]*)*[-*+][ \t]+\[[ xX]\][ \t]+/) { s=$2; sub(/^[ \t]*(>[ \t]*)*[-*+][ \t]+\[[ xX]\][ \t]+/,"",s); while (s ~ /^(\*\*|__|\*|_)/) sub(/^(\*\*|__|\*|_)/,"",s); if (s ~ /^T[0-9]+/) { sub(/^T/,"",s); sub(/[^0-9].*/,"",s); print s } } }'); do
+            has_anchor "$plantarget" "task-$n" ||
               { echo "FAIL $f:1: plan has no anchor task-$n"; fail=1; }
           done
         fi
@@ -340,7 +355,7 @@ for f in "$@"; do
         :
       elif awk -v e="$fmend" 'NR<=e && /^plan:/{ok=1} END{exit !ok}' "$f"; then
         echo "FAIL $f:1: plan: has no value"; fail=1
-      elif grep -qiE '^[ \t]*([-*+][ \t]+)?(\*\*|__|\*|_)?detail[*_]*[ \t]*:' "$f"; then
+      elif grep -qiE '^[ \t]*(>[ \t]*)*([-*+][ \t]+)?[*_]*detail[*_]*[ \t]*:' "$f"; then
         echo "FAIL $f:1: Detail: without plan: in frontmatter"; fail=1
       fi
       ;;

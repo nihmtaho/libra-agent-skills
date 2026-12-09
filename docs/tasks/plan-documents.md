@@ -1,7 +1,8 @@
 ---
 title: Plan documents linked from the task file
-updated: 2026-12-08
+updated: 2026-12-09
 spec: ../specs/plan-documents.md
+plan: ../plans/2026-12-08_plan-documents.md
 ---
 # Plan documents linked from the task file
 
@@ -22,6 +23,7 @@ Stopped at: all tasks done 2026-12-08; checker hardened after review; re-review 
       `docs/plans/2026-11-25_plugin-distribution.md`, `docs/PROJECT.md`,
       `docs/tasks/plugin-distribution.md`, `docs/ideas/plugin-distribution.md`
       Depends on: none
+      Detail: [T1](../plans/2026-12-08_plan-documents.md#task-1)
 
 - [x] **T2 — The checker knows a plan and a closed task**
       Done means: `bash scripts/test-check-docs.sh` prints `fixtures passed`; a
@@ -32,6 +34,7 @@ Stopped at: all tasks done 2026-12-08; checker hardened after review; re-review 
       `skills/libra-bootstrap-project/scripts/check-docs.sh`,
       `scripts/test-check-docs.sh`
       Depends on: T1
+      Detail: [T2](../plans/2026-12-08_plan-documents.md#task-2)
 
 - [x] **T3 — A Detail anchor must exist**
       Done means: `bash scripts/test-check-docs.sh` prints `fixtures passed`; a
@@ -42,6 +45,7 @@ Stopped at: all tasks done 2026-12-08; checker hardened after review; re-review 
       `skills/libra-bootstrap-project/scripts/check-docs.sh`,
       `scripts/test-check-docs.sh`
       Depends on: T2
+      Detail: [T3](../plans/2026-12-08_plan-documents.md#task-3)
 
 - [x] **T4 — No skill globs docs/plans/**
       Done means: `bash scripts/check.sh` exits 0; a throwaway skill containing
@@ -49,6 +53,7 @@ Stopped at: all tasks done 2026-12-08; checker hardened after review; re-review 
       evals/self-test.sh` exits 0.
       Touches: `scripts/check.sh`
       Depends on: T3
+      Detail: [T4](../plans/2026-12-08_plan-documents.md#task-4)
 
 - [x] **T5 — plan-work writes both; context reads the link**
       Done means: `bash scripts/check.sh` exits 0; the `Write` of
@@ -59,6 +64,7 @@ Stopped at: all tasks done 2026-12-08; checker hardened after review; re-review 
       `skills/libra-context-engineering/SKILL.md`, `skills/libra-start/SKILL.md`,
       `docs/PROJECT.md`
       Depends on: T1, T2, T3
+      Detail: [T5](../plans/2026-12-08_plan-documents.md#task-5)
 
 - [x] **T6 — build follows the link; ship keeps the plan**
       Done means: the `Read first` of `libra-build` follows `plan:` and
@@ -67,6 +73,7 @@ Stopped at: all tasks done 2026-12-08; checker hardened after review; re-review 
       scripts/test.sh` exit 0.
       Touches: `skills/libra-build/SKILL.md`, `skills/libra-ship/SKILL.md`
       Depends on: T5
+      Detail: [T6](../plans/2026-12-08_plan-documents.md#task-6)
 
 - [x] **T7 — The decoy case proves the right plan**
       Done means: `bash evals/behavior/run.sh plan-link-decoy --self-test`
@@ -78,6 +85,7 @@ Stopped at: all tasks done 2026-12-08; checker hardened after review; re-review 
       `evals/behavior/cases/plan-link-decoy/fix/`,
       `evals/behavior/cases/plan-link-decoy/wrong/`
       Depends on: T6
+      Detail: [T7](../plans/2026-12-08_plan-documents.md#task-7)
 
 ## Checkpoint — after T7
 

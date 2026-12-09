@@ -1,6 +1,6 @@
 ---
 title: Feature plans linked from the task file
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 # Feature plans linked from the task file
 
@@ -32,7 +32,8 @@ found instead of the one the state links. Discovery is decided in
 - `docs/plans/YYYY-MM-DD_short-description.md` — new document type owned by
   `libra-plan-work`. Header: Goal, Architecture, Tech Stack, `Spec:` link,
   Global Constraints, Review Focus; then File Structure; then one
-  `### Task N: <name>` per task, preceded by `<a id="task-N"></a>`, carrying
+  `### Task N: <name>` per task, immediately preceded by
+  `<a id="task-N"></a>`, carrying
   `Interfaces:` (Consumes/Produces) and numbered steps. It carries no task
   field — `Done means:`, `Touches:`, `Depends on:`, `Stopped at:`, `Files:`,
   `Checkpoint:` — no `## Checkpoint`, and no `- [ ]`, whatever wrapper carries

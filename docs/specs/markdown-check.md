@@ -1,6 +1,6 @@
 ---
 title: Check a markdown file whenever a skill writes one
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 # markdown check after every write
 

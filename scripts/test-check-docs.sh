@@ -2269,6 +2269,143 @@ EOF
 expect_fail "an underscored task entry without a Detail" "task T2 has no Detail: link" \
   "$tmp/docs/tasks/detail-underscored.md"
 
+doc docs/tasks/entry-quoted.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+
+> - [ ] **T2 — y**
+>       Done means: y
+>       Touches: `src/y`
+EOF
+expect_fail "a blockquoted task entry without a Detail" "task T2 has no Detail: link" \
+  "$tmp/docs/tasks/entry-quoted.md"
+
+doc docs/tasks/detail-multi-emphasis.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      **_Detail_**: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_clean "a Detail wrapped in two emphasis layers" \
+  "$tmp/docs/tasks/detail-multi-emphasis.md"
+
+doc docs/tasks/plan-trailing-space.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_clean "a plan: value with trailing spaces" \
+  "$tmp/docs/tasks/plan-trailing-space.md"
+
+doc docs/plans/2026-01-02_fenced-anchor.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+---
+# x
+
+## Goal
+x
+
+## Architecture
+x
+
+## Tech Stack
+x
+
+## Spec
+[the spec](../specs/x.md)
+
+## Global Constraints
+x
+
+## Review Focus
+x
+
+## File Structure
+x
+
+```text
+<a id="task-1"></a>
+```
+
+### Task 1: x
+
+1. Write the test.
+EOF
+doc docs/tasks/fenced-anchor.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_fenced-anchor.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+- [ ] **T1 — x**
+      Done means: x
+      Touches: `src/x`
+      Depends on: none
+      Detail: [T1](../plans/2026-01-02_fenced-anchor.md#task-1)
+EOF
+expect_fail "an anchor quoted inside a fence" "plan has no anchor task-1" \
+  "$tmp/docs/tasks/fenced-anchor.md"
+
 doc docs/tasks/entry-mixed-emphasis.md <<'EOF'
 ---
 title: x
@@ -2770,6 +2907,33 @@ if ! out=$(bash "$tree/scripts/check.sh" 2>&1); then
   fail=1
 fi
 rm -rf "$tree/skills/libra-prose-plan"
+sed -i.bak 's/ libra-prose-plan//' "$tree/README.md"
+rm -f "$tree/README.md.bak"
+
+# The remaining listing verbs: a bare glob, entering the directory, and a find
+# that reaches it through -path.
+i=0
+for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . -path docs/plans -name "*.md"'; do
+  i=$((i+1)); name="libra-scan-plan-$i"
+  mkdir -p "$tree/skills/$name"
+  sed "s/^name: libra-ship$/name: $name/; s/^# libra-ship$/# $name/" \
+    "$root/skills/libra-ship/SKILL.md" > "$tree/skills/$name/SKILL.md"
+  sed -i.bak "s/^\\(for s in .*\\); do$/\\1 $name; do/" "$tree/README.md"
+  rm -f "$tree/README.md.bak"
+  printf '\n%s\n' "$phrase" >> "$tree/skills/$name/SKILL.md"
+  if out=$(bash "$tree/scripts/check.sh" 2>&1); then
+    echo "FAIL check.sh stayed green on: $phrase"
+    fail=1
+  else
+    case "$out" in
+      *"docs/plans/ glob or directory listing"*) ;;
+      *) echo "FAIL check.sh lost the no-glob rule for '$phrase': $out"; fail=1 ;;
+    esac
+  fi
+  rm -rf "$tree/skills/$name"
+  sed -i.bak "s/ $name//" "$tree/README.md"
+  rm -f "$tree/README.md.bak"
+done
 
 # The untrusted-text rule must name the skill that carries the rules: a stray
 # "untrusted" elsewhere is not a policy, and every common spelling is a trigger.

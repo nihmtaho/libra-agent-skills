@@ -65,8 +65,9 @@ acceptance criteria is a wish list.
 `docs/plans/<date>_<slug>.md`, `docs/tasks/<feature>.md`, the feature row in
 `docs/PROJECT.md`, and at most one GitHub issue for the feature.
 
-Run `bash scripts/check-docs.sh <the file you wrote>` and fix every FAIL before
-you finish; no script in the project: say so in one line and continue.
+Run `bash scripts/check-docs.sh <plan> <task file>` on both files you wrote and
+fix every FAIL before you finish; no script in the project: say so in one line
+and continue.
 
 ## Stop
 
