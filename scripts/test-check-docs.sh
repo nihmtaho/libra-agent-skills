@@ -3123,7 +3123,7 @@ rm -f "$tree/README.md.bak"
 # The remaining listing verbs: a bare glob, entering the directory, and a find
 # that reaches it through -path.
 i=0
-for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . -path docs/plans -name "*.md"' 'ls -t docs/plans' 'ls --sort=time docs/plans' 'find -type f docs/plans' $'ls\tdocs/plans' 'List `docs/plans/` to find the plan.' 'Run `ls docs/plans` to find the plan.' 'Never list `docs/plans/`.'; do
+for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . -path docs/plans -name "*.md"' 'ls -t docs/plans' 'ls --sort=time docs/plans' 'ls --sort time docs/plans' 'ls -I "*.md" docs/plans' 'find -type f docs/plans' 'find "$ROOT/docs/plans"' $'ls\tdocs/plans' 'List `docs/plans/` to find the plan.' 'Run `ls docs/plans` to find the plan.' 'Never list `docs/plans/`.'; do
   i=$((i+1)); name="libra-scan-plan-$i"
   mkdir -p "$tree/skills/$name"
   sed "s/^name: libra-ship$/name: $name/; s/^# libra-ship$/# $name/" \
@@ -3152,7 +3152,7 @@ sed 's/^name: libra-ship$/name: libra-mention-plan/; s/^# libra-ship$/# libra-me
   "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-mention-plan/SKILL.md"
 sed -i.bak 's/^\(for s in .*\); do$/\1 libra-mention-plan; do/' "$tree/README.md"
 rm -f "$tree/README.md.bak"
-printf '\nThe plan directory `docs/plans/` is not a source.\n' >> "$tree/skills/libra-mention-plan/SKILL.md"
+printf '\nThe plan directory `docs/plans/` is not a source.\nFind the plan through the task link, not docs/plans\n' >> "$tree/skills/libra-mention-plan/SKILL.md"
 if ! out=$(bash "$tree/scripts/check.sh" 2>&1); then
   echo "FAIL check.sh rejected a bare code-span mention: $out"
   fail=1

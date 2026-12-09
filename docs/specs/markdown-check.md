@@ -82,7 +82,8 @@ existing `scripts/check-docs.sh`: keep the project's file and say so in one line
 
 - [x] `bash scripts/check-docs.sh docs/specs/markdown-check.md` exits 0 and prints nothing.
 - [x] `bash scripts/test-check-docs.sh` exits 0 and prints `fixtures passed`; it holds one broken fixture per rule above and asserts the FAIL line names that rule.
-- [x] The shipped templates in `skills/*/templates/` pass their type's rules despite `<placeholders>`.
+- [x] The typed templates in `skills/*/templates/`, and the untyped release-notes
+  template, pass their type's rules despite `<placeholders>`.
 - [x] `bash scripts/check.sh` fails if any doc-writing skill stops naming `check-docs.sh`; `test-check-docs.sh` proves this by dropping the line in a throwaway tree.
 - [x] `bash scripts/test.sh` prints `all checks passed`, `fixtures passed`, then `install tests passed`, all exit 0.
 - [x] From an installed destination (`./install.sh --dest DIR`), `DIR/.agents/skills/libra-bootstrap-project/scripts/check-docs.sh` runs and exits 0 on a good document.

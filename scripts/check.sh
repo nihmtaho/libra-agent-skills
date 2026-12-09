@@ -80,7 +80,7 @@ done
 # may be written as a code span, which is the usual prose style here, so the
 # quote class includes a backtick on both sides.
 bt=$(printf '\140')
-noglob="docs/plans/\\*|(^|[^[:alnum:]_])(ls|list|find|glob|cd)([[:space:]]+-{1,2}[^[:space:]]+)*[[:space:]]+[\"'$bt]?(\\.\\./|\\./)?docs/plans([/[:space:]\"'$bt]|$)|(^|[^[:alnum:]_])find[[:space:]][^|;&]*[[:space:]][\"'$bt]?(\\.\\./|\\./)?docs/plans([/[:space:]\"'$bt]|$)"
+noglob="docs/plans/\\*|(^|[^[:alnum:]_])(ls|list|find|glob|cd)([[:space:]]+-{1,2}[^[:space:]]+([[:space:]]+[^[:space:]-][^[:space:]]*)?)*[[:space:]]+[\"'$bt]?([^[:space:]]*/)?docs/plans([/[:space:]\"'$bt]|$)|(^|[^[:alnum:]_])find[[:space:]]+([-.][^|;&]*[[:space:]])?[\"'$bt]?([^[:space:]]*/)?docs/plans([/[:space:]\"'$bt]|$)"
 while IFS= read -r sf; do
   if grep -qiE "$noglob" "$sf"; then
     echo "FAIL ${sf#$root/}: names a docs/plans/ glob or directory listing; follow the task's plan: link"
