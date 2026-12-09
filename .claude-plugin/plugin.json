@@ -1,6 +1,6 @@
 {
   "name": "libra",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "27 skills for coding agents, with a markdown check and a direct-commit guard.",
   "author": {
     "name": "nihmtaho"

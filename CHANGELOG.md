@@ -2,6 +2,31 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
+## [0.3.4] - 2026-12-09
+
+A feature plan is reached through its task file, never by scanning `docs/plans/`,
+and one format carries the design while the task keeps the order.
+
+### Added
+- `docs/plans/YYYY-MM-DD_short-description.md`: one plan per feature, reached
+  through the task file's `plan:` frontmatter and a per-task
+  `Detail: [T<n>](../plans/<file>.md#task-<n>)` link that lands on an explicit
+  `<a id="task-n"></a>` anchor.
+- `libra-plan-work` writes the plan and the task together; its task template
+  carries `plan:` and `Detail:`.
+- checker rules for the plan file, its task link, the anchor and the fields a
+  plan must not duplicate, one FAIL per problem, with a broken fixture per rule.
+- ADR-0007 and a behavior case: when a foreign plan sorts first, only the plan
+  linked from the task is read.
+
+### Changed
+- `libra-build`, `libra-context-engineering`, `libra-ship` and `libra-start`
+  follow the task file's link; none lists `docs/plans/`, and `scripts/check.sh`
+  refuses a skill that does.
+- the four existing plans are renamed from `YYYY-MM-DD-desc.md` to
+  `YYYY-MM-DD_desc.md`; links are updated and their content is unchanged.
+- `docs/specs/markdown-check.md` records the plan and task rules.
+
 ## [0.3.3] - 2026-12-07
 
 The release skill becomes a shared one: it reads each project's release rules
