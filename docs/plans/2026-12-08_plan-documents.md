@@ -55,7 +55,8 @@ Bash and awk in `scripts/check-docs.sh`, the same shape as the existing
 ## File Structure
 - `docs/plans/2026-12-08_plan-documents.md` — this plan.
 - `docs/specs/plan-documents.md` — the contract and acceptance criteria.
-- `docs/tasks/plan-documents.md` — the entry point, order and status.
+- `docs/tasks/plan-documents.md` — the entry point, order and status; deleted
+  when the feature shipped, as every shipped task file is.
 - `docs/adr/0007-plan-discovery-through-the-task-file.md` — why the task link is
   the only door.
 - `scripts/check-docs.sh` and `skills/libra-bootstrap-project/scripts/`
