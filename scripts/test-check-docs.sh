@@ -2342,8 +2342,48 @@ Stopped at: not started
       Depends on: none
       Detail: [T1](../plans/2026-01-02_valid.md#task-1)
 EOF
+# The heredoc cannot carry the spaces a formatter would strip, so add them and
+# assert they are really there; otherwise this fixture proves nothing.
+perl -i -pe 's/^(plan: .*?)[ \t]*$/$1   / if /^plan:/' \
+  "$tmp/docs/tasks/plan-trailing-space.md"
+grep -qE 'plans/2026-01-02_valid\.md   $' "$tmp/docs/tasks/plan-trailing-space.md" ||
+  { echo "FAIL the trailing-space fixture lost its spaces"; fail=1; }
 expect_clean "a plan: value with trailing spaces" \
   "$tmp/docs/tasks/plan-trailing-space.md"
+
+printf '%s\n' \
+  '---' 'title: x' 'updated: 2026-11-16' 'spec: ../specs/x.md' \
+  'plan:	../plans/2026-01-02_valid.md' '---' '# x' '' \
+  'Stopped at: not started' '' '## Checkpoint' '' \
+  '`bash scripts/test.sh` exits 0.' '' '- [ ] **T1 — x**' \
+  '      Done means: x' '      Touches: `src/x`' '      Depends on: none' \
+  '      Detail: [T1](../plans/2026-01-02_valid.md#task-1)' \
+  > "$tmp/docs/tasks/plan-tab.md"
+expect_clean "a plan: separated by a tab" "$tmp/docs/tasks/plan-tab.md"
+
+doc docs/tasks/all-quoted.md <<'EOF'
+---
+title: x
+updated: 2026-11-16
+spec: ../specs/x.md
+plan: ../plans/2026-01-02_valid.md
+---
+# x
+
+Stopped at: not started
+
+## Checkpoint
+
+`bash scripts/test.sh` exits 0.
+
+> - [ ] **T1 — x**
+>       Done means: x
+>       Touches: `src/x`
+>       Depends on: none
+>       Detail: [T1](../plans/2026-01-02_valid.md#task-1)
+EOF
+expect_clean "a task whose only entry is blockquoted" \
+  "$tmp/docs/tasks/all-quoted.md"
 
 doc docs/plans/2026-01-02_fenced-anchor.md <<'EOF'
 ---

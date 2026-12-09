@@ -8,6 +8,7 @@ fail=0
 
 # An anchor counts only outside a fenced block, the same rule the plan side
 # applies; a task that links an anchor quoted in a fence has no real target.
+# The fence state machine mirrors prose() below; change both together.
 has_anchor() { # <file> <id>
   awk -v want="$2" '
     { line = $0; sub(/^ {0,3}/, "", line)
@@ -212,7 +213,7 @@ for f in "$@"; do
   case "$type" in
     task)
       grep -qE '^Stopped at:' "$f" || { echo "FAIL $f:1: missing 'Stopped at:'"; fail=1; }
-      grep -qE '^[[:space:]]*[-*+][[:space:]]+\[[ xX]\]' "$f" || { echo "FAIL $f:1: no task checkbox"; fail=1; }
+      grep -qE '^[[:space:]]*(>[[:space:]]*)*[-*+][[:space:]]+\[[ xX]\]' "$f" || { echo "FAIL $f:1: no task checkbox"; fail=1; }
       awk -v e="$fmend" 'NR<=e && /^spec:/{ok=1} END{exit !ok}' "$f" ||
         { echo "FAIL $f:1: no spec: in frontmatter"; fail=1; }
       prose "$fmend" "$f" | awk -F'\t' -v f="$f" '
@@ -261,7 +262,7 @@ for f in "$@"; do
           else if (t ~ /^interfaces[*_]*[ \t]*:/)
             report(n, "task repeats a plan field: Interfaces") }
         END { exit problem ? 1 : 0 }' || fail=1
-      planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:[ ]*/{sub(/^plan:[ ]*/,""); sub(/[ \t]+$/,""); print; exit}' "$f")
+      planpath=$(awk -v e="$fmend" 'NR<=e && /^plan:/{sub(/^plan:[ \t]*/,""); sub(/[ \t]+$/,""); print; exit}' "$f")
       # a shipped template names a plan with <placeholders>: nothing to resolve,
       # and the real file is written from it with concrete values.
       placeholder=0
