@@ -118,7 +118,7 @@ same prompt, is the cheapest claim worth making.
 | 2026-11-22 | `idea-refine-artifact` | 1 of 3: passed; 7 options, checker clean, only `docs/` changed |
 | 2026-11-22 | `spec-before-code` | 1 of 3: passed; all sections, checkable acceptance, only `docs/` changed |
 | 2026-11-25 | per-skill evals (63 cases, 126 runs) | 50 of 126 fully pass: with-skill 44 of 63 (average 0.90), baseline 6 of 63 (average 0.52). The three former case gaps are fixed. |
-| 2026-12-12 | `routing` (25 requests) | 3 of 3: 25 of 25 matched in three fresh sandboxes; `r22`–`r25`, the four stress prompts, matched on every run. The first three runs with the old descriptions sent `r4` to `libra-start` twice; the descriptions now split "concrete target" from "names a problem but not the concrete change". |
+| 2026-12-12 | `routing` (25 requests) | 3 of 3: 25 of 25 matched in three fresh sandboxes; `r22`–`r25`, the four stress prompts, matched on every run. An earlier three runs with the old descriptions sent `r4` to `libra-start` twice; the descriptions now split "concrete target" from "names a problem but not the concrete change". |
 | 2026-12-12 | `stress prompts` (4 cases × 3 runs) | 3 of 3 each: root-cause, TDD, doubt and simplify all asked question zero and wrote no code. One simplify run before the gate was tightened deleted `src/wrappers.sh`; the skill now always runs `libra-interview-me` before a bulk deletion, and the three reruns pass. |
 
 The routing case grew from ten to eighteen requests when the Build phase gained
