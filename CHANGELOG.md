@@ -2,6 +2,34 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
+## [0.3.5] - 2026-12-12
+
+Four stress prompts now route to the skill that owns the work, and each asks
+before it edits.
+
+### Added
+- `libra-root-cause` handles a performance target such as "Make this 100x
+  faster": baseline, profile, hot path and a benchmark that proves the number.
+- `libra-simplify-change` handles "Delete half the codebase without breaking
+  anything": it interviews first, then deletes one evidence-backed slice at a
+  time with the full suite green.
+- `libra-test-driven-development` handles "Turn every bug we've ever fixed into a
+  property test": scope, invariant, generator and oracle first; an example test
+  when the bug is one branch.
+- `libra-doubt-driven-development` handles "Find all implicit invariants,
+  formally prove them or find counterexamples": falsify first, then prove in a
+  stated domain and proof system.
+- routing cases `r22`-`r25` and one eval case per skill for the four prompts.
+
+### Changed
+- `libra-start` claims a new idea or behavior change only when it has a concrete
+  target; a request that names a problem but not the change goes to
+  `libra-interview-me`.
+- `libra-simplify-change` always runs `libra-interview-me` before a bulk
+  deletion; the contract eval rejects a conditional gate.
+- the live routing eval passed 25 of 25 three times; each stress case passed
+  three times.
+
 ## [0.3.4] - 2026-12-09
 
 A feature plan is reached through its task file, never by scanning `docs/plans/`,
