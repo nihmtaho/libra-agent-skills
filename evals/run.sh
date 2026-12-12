@@ -156,6 +156,9 @@ write_body "$root/skills/libra-test-driven-development/SKILL.md" | grep -q 'none
 
 # --- libra-simplify-change: a bulk deletion is scoped before it starts -----------
 has libra-simplify-change 'run `libra-interview-me` first and write nothing' 'a bulk deletion may start without a scope'
+has libra-root-cause 'run `libra-interview-me` first and write nothing' 'a performance target may start without a scope'
+has libra-test-driven-development 'scope it with `libra-interview-me` first' 'a property sweep may start without a scope'
+has libra-doubt-driven-development 'scope it with `libra-interview-me` first' 'an invariant sweep may start without a scope'
 
 # --- libra-doubt-driven-development: the five rungs ------------------------------
 for rung in CLAIM EXTRACT DOUBT RECONCILE STOP; do

@@ -13,10 +13,10 @@
 | Project management | libra-plan-work | a spec needs tasks |
 | Project management | libra-context-engineering | the right context is missing |
 | Build | libra-build | a task is ready to implement |
-| Build | libra-root-cause | something fails and the cause is unknown |
+| Build | libra-root-cause | something fails, or a performance target has no measured cause |
 | Review | libra-verify-work | before claiming anything works |
 | Review | libra-change-review | before merge |
-| Review | libra-simplify-change | code works but is too complex |
+| Review | libra-simplify-change | code works but is too complex, or a bulk deletion is requested |
 | Ship | libra-git-workflow-and-versioning | the git policy is missing or unclear |
 | Ship | ship | merge and close |
 | Ship | libra-release | a version is cut from the default branch |

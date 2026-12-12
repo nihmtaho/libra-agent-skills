@@ -37,11 +37,11 @@ Not for taste, naming or style.
    Never hand it your conclusion or your preferred answer.
 4. **RECONCILE** — take each objection and file it: refuted with the evidence,
    accepted into a weaker claim, or open with what would settle it.
-5. **STOP** — a claim with an open objection is not settled. Say which objection
-   is open and what would close it. Do not upgrade "probably fine" to "done".
-6. **Invariants** — for a sweep, list candidates from the code and tests, then
+5. **Invariants** — for a sweep, list candidates from the code and tests, then
    try to falsify each with a concrete input before proving it. A counterexample
    is a result; a proof without a stated domain proves nothing.
+6. **STOP** — a claim with an open objection is not settled. Say which objection
+   is open and what would close it. Do not upgrade "probably fine" to "done".
 
 ## Write
 
