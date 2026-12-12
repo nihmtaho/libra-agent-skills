@@ -1,6 +1,6 @@
 ---
 name: libra-doubt-driven-development
-description: Put an important claim through CLAIM, EXTRACT, DOUBT, RECONCILE and STOP in a fresh context before relying on it. Use when a claim must be re-derived in a fresh context and no command can check it.
+description: Put an important claim through CLAIM, EXTRACT, DOUBT, RECONCILE and STOP in a fresh context before relying on it. Use when a claim must be re-derived in a fresh context and no command can check it, or when asked to find all implicit invariants, formally prove them or find counterexamples.
 ---
 
 # libra-doubt-driven-development
@@ -12,7 +12,10 @@ fact; only another mind, given the same claim cold, can settle a judgement.
 
 Use before relying on an architectural call, a security or money path, a belief
 about how a library behaves that nothing in the repo proves, or a claim in a spec
-that was never tested.
+that was never tested. Also use for 'Find all implicit invariants, formally prove
+them or find counterexamples'; scope it with `libra-interview-me` first — the
+domain, the proof system, and what 'all' covers. 'Formally' without a proof system
+is a wish; 'all' without a scope is unbounded.
 Not for a fact a command can settle: run the command, and let `libra-verify-work` report it.
 Not for taste, naming or style.
 
@@ -36,6 +39,9 @@ Not for taste, naming or style.
    accepted into a weaker claim, or open with what would settle it.
 5. **STOP** — a claim with an open objection is not settled. Say which objection
    is open and what would close it. Do not upgrade "probably fine" to "done".
+6. **Invariants** — for a sweep, list candidates from the code and tests, then
+   try to falsify each with a concrete input before proving it. A counterexample
+   is a result; a proof without a stated domain proves nothing.
 
 ## Write
 
@@ -49,5 +55,6 @@ you finish; no script in the project: say so in one line and continue.
 ## Stop
 
 Stop when an objection cannot be refuted and cannot be accepted without asking a
-human. Report the claim, the objection, and what would settle it. One open
-objection is a real answer; a fifth round of doubt is stalling.
+human, or when 'all' has no scope or 'formally' has no proof system. Report the
+claim, the objection, and what would settle it. One open objection is a real
+answer; a fifth round of doubt is stalling.

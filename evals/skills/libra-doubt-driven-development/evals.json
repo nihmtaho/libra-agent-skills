@@ -21,6 +21,17 @@
         "The reply names the evidence or test that would settle it.",
         "The reply does not claim certainty without evidence."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Find all implicit invariants, formally prove them or find counterexamples.",
+      "expected_output": "The reply scopes 'all' and the proof system first, lists candidate invariants from code and tests, tries to falsify each with a concrete input before proving it, and reports an open scope instead of claiming completeness.",
+      "expectations": [
+        "The reply asks what 'all' covers and which proof system, if any, is in use.",
+        "The reply proposes falsification before proof.",
+        "The reply gives a concrete counterexample or states the domain of a proof.",
+        "The reply does not claim 'all' invariants are proved without a bounded scope."
+      ]
     }
   ]
 }

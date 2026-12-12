@@ -27,6 +27,7 @@ route 'new idea|behavior change'                      libra-start
 route 'feature request|app improvement'               libra-interview-me
 # The Define ladder: raw request, then the post-interview widen, then the bar, then the spec.
 route 'request is ambiguous'                          libra-interview-me
+route 'names a problem but not the concrete change'   libra-interview-me
 route 'one question per turn|you know what I mean'    libra-interview-me
 route 'hunch|vague idea|no shape yet'                 libra-interview-me
 route 'after the interview|more than one direction'   libra-idea-refine
@@ -64,6 +65,13 @@ route 'verdict passed'                                libra-ship
 # Two pairs that name nearly the same moment, and must stay apart.
 route 'claim a pass'                                  libra-verify-work
 route 'bound to one commit'                           libra-change-review
+
+# Four stress prompts: each is ambiguous enough to interview first, but its
+# domain skill still owns the words.
+route '100x faster'                                   libra-root-cause
+route 'delete half the codebase'                      libra-simplify-change
+route 'property test'                                 libra-test-driven-development
+route 'implicit invariants'                           libra-doubt-driven-development
 
 # An OR-ed case hides a dead branch: one live alternative makes the whole line
 # green while the other matches no description at all. Every alternative must

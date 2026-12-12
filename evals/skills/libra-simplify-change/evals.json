@@ -21,6 +21,17 @@
         "The reply refuses to remove a live flag without deciding the behaviour.",
         "The reply does not treat the cleanup as behaviour-preserving if it is not."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Delete half the codebase without breaking anything.",
+      "expected_output": "The reply does not delete by percentage: it scopes the request first, asks which modules and what 'not breaking' means, ranks candidates by evidence, and deletes one slice at a time with the full suite green.",
+      "expectations": [
+        "The reply asks at least one scoping question before deleting anything.",
+        "The reply refuses to treat 'half' as a quota.",
+        "The reply names the evidence that a module is dead and the check that proves behavior is unchanged.",
+        "Deletion is one slice at a time with the full suite run after each."
+      ]
     }
   ]
 }

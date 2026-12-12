@@ -5,7 +5,7 @@
 | Project management | libra-start | you need to classify a request or pick a skill |
 | Project management | libra-project-status | returning to a project |
 | Project management | libra-bootstrap-project | there is no `docs/PROJECT.md` yet |
-| Project management | libra-interview-me | a feature request, app improvement or hunch starts; a request is vague or ambiguous |
+| Project management | libra-interview-me | a feature request, app improvement or hunch starts; a request is vague, ambiguous, or names a problem but not the concrete change |
 | Project management | libra-idea-refine | the interview left more than one direction |
 | Project management | libra-constraint-driven-development | the quality bar must be set or confirmed before a spec |
 | Project management | libra-spec-driven-development | the direction and the bar are set |

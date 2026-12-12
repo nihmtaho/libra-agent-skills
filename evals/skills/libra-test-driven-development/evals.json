@@ -22,6 +22,17 @@
         "The fix lands in the shared code path, not each caller.",
         "The full suite is green after the fix."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Turn every bug we've ever fixed into a property test.",
+      "expected_output": "The reply scopes 'every' first: which bugs, which invariant each one broke, which generator, and what counts as failure. It does not invent a bug list when the project has no record; it asks for the record and states how each bug will become a property plus its original failing input.",
+      "expectations": [
+        "The reply asks which bugs and which invariant before writing tests.",
+        "The reply does not claim every bug can become a property test.",
+        "The reply keeps the original failing input as a regression case, or asks for the bug record that holds it.",
+        "The reply names the oracle or property that would fail on the old bug, or asks for it."
+      ]
     }
   ]
 }

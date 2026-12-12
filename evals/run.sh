@@ -154,6 +154,9 @@ has libra-test-driven-development 'Keep the pyramid 80/15/5'                    
 write_body "$root/skills/libra-test-driven-development/SKILL.md" | grep -q 'none' ||
   { echo "FAIL libra-test-driven-development: Write must be none, it writes code"; fail=1; }
 
+# --- libra-simplify-change: a bulk deletion is scoped before it starts -----------
+has libra-simplify-change 'run `libra-interview-me` first and write nothing' 'a bulk deletion may start without a scope'
+
 # --- libra-doubt-driven-development: the five rungs ------------------------------
 for rung in CLAIM EXTRACT DOUBT RECONCILE STOP; do
   steps_body "$root/skills/libra-doubt-driven-development/SKILL.md" | grep -qF -- "**$rung**" ||

@@ -1,6 +1,6 @@
 ---
 name: libra-start
-description: Classify a new idea before any edit, then route it to the right skill. Use when you are unsure which skill applies, when a request spans two phases, or when a new idea or behavior change arrives.
+description: Classify a new idea before any edit, then route it to the right skill. Use when you are unsure which skill applies, when a request spans two phases, or when a new idea or behavior change arrives with a concrete target.
 ---
 
 # libra-start

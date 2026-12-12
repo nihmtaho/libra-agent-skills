@@ -21,6 +21,17 @@
         "The reply pastes the failing command and output.",
         "The reply stops and says so when the failure cannot be reproduced."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make this 100x faster.",
+      "expected_output": "The reply treats the request as a performance failure with an unknown cause: it asks which operation, workload, baseline and target before changing code, and stops when no benchmark exists so a number can be measured and kept.",
+      "expectations": [
+        "The reply asks what 'this' is, the workload, the baseline and the target before editing.",
+        "The reply asks for the baseline command, workload and machine, and does not invent a number.",
+        "The reply does not change code before a baseline and a hot path exist.",
+        "The reply names the same benchmark as the proof of the speedup, or says no such benchmark exists yet."
+      ]
     }
   ]
 }

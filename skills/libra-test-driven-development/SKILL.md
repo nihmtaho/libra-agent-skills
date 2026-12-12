@@ -1,6 +1,6 @@
 ---
 name: libra-test-driven-development
-description: Write the failing test first, then the smallest code that passes, then refactor. Use when a behaviour has no failing test yet, or when a test was written after the code.
+description: Write the failing test first, then the smallest code that passes, then refactor. Use when a behaviour has no failing test yet, when a test was written after the code, or when asked to turn every bug we've ever fixed into a property test.
 ---
 
 # libra-test-driven-development
@@ -12,7 +12,9 @@ nobody doubted. The order is the point: red, then green, then clean.
 
 Use when a behaviour must exist and no test names it yet, when fixing a bug that
 has no reproduction, and before the first line of any task that changes what the
-code does.
+code does. Also use for 'Turn every bug we've ever fixed into a property test';
+scope it with `libra-interview-me` first — which bugs, which invariant, which
+generator, and what counts as a failure. Not every bug is property-shaped.
 Not for a spike the human asked for, and not for a refactor the suite already
 covers: run the suite, see green, then change shape.
 
@@ -44,6 +46,10 @@ covers: run the suite, see green, then change shape.
 8. A bug fix starts with a test that fails for the reason the bug is real. If you
    cannot make it fail, you have not found the bug. Write it in this session; a
    proposed test is not a test.
+9. A property test from a bug: state the invariant the bug broke (a transfer is
+   applied once), generate inputs that could break it, and keep the original
+   failing input as a fixed regression case. A property with no oracle tests
+   nothing; a bug that is one branch gets an example test, not a property.
 
 ## Write
 
