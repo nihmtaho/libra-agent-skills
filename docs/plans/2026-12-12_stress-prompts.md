@@ -52,6 +52,7 @@ checks, and the manual per-skill eval harness.
   `skills/libra-doubt-driven-development/SKILL.md` — the four prompts and gates.
 - `skills/libra-start/SKILL.md`, `skills/libra-interview-me/SKILL.md` — the
   routing split.
+- `skills/libra-start/references/routing.md` — the same split in the table.
 - `scripts/test-routing.sh`, `evals/routing/cases.tsv` — the deterministic
   routes and the live cases.
 - `evals/run.sh`, `evals/skills/*/evals.json` — the contract checks and the
@@ -80,7 +81,8 @@ one route per prompt and one contract check per gate.
 
 1. Add `r22`-`r25` to `evals/routing/cases.tsv`.
 2. Add one `route` line per prompt to `scripts/test-routing.sh`.
-3. Add a `has` check for each of the four gates to `evals/run.sh`.
+3. Add a contract check for each of the four gates to `evals/run.sh`; the
+   simplify, TDD and doubt gates use `has_unconditional`.
 4. Add one case per skill to `evals/skills/*/evals.json`.
 5. Run `bash scripts/test-routing.sh` and `bash evals/run.sh`.
 
