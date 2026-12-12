@@ -85,6 +85,6 @@ updated: 2026-12-12
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 
 ## Next
-1. Grade the three new `libra-release` eval cases live; the suite proves they build, not that they pass.
-2. Review the [two-week field test](plans/2026-11-21_field-test.md), overdue since 2026-12-05; its findings move to `0.4.0`.
-3. `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite), the deferred `git-workflow-and-versioning` pointer and the `0.3.2` upgrade reports; it needs its own spec.
+1. Publish `0.3.5` to npm (`npm login`, then `npm publish --access public`); the tag and GitHub release exist, so only the npm place lags.
+2. Grade the three new `libra-release` eval cases live; the suite proves they build, not that they pass.
+3. Review the [two-week field test](plans/2026-11-21_field-test.md), overdue since 2026-12-05; then `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite), the deferred `git-workflow-and-versioning` pointer and the `0.3.2` upgrade reports; it needs its own spec.
