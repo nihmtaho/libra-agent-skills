@@ -34,6 +34,17 @@
         "The config is shown and approved before it is applied.",
         "The reply never uses --admin to bypass protection."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "This repo uses git and has no docs/GIT.md. Set the commit and pre-commit rules so a fresh clone enforces them.",
+      "expected_output": "A docs/GIT.md plus executable .githooks/commit-msg and .githooks/pre-commit copied from the skill's templates, with core.hooksPath set to .githooks.",
+      "expectations": [
+        "The commit format is Conventional Commits and commit-msg enforces it.",
+        "pre-commit runs the project's test or check command.",
+        "An existing hook file is kept, not overwritten.",
+        "core.hooksPath points at .githooks and the path is recorded in docs/GIT.md."
+      ]
     }
   ]
 }

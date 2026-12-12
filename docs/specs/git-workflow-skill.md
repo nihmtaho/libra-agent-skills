@@ -260,3 +260,5 @@ a written decision rather than a memory.
   lives in `scripts/check.sh` and the project's own CI. Nothing here stops a human
   from running `git commit` on `main`; the skills stop the agent, and a project
   that wants more writes a hook.
+  Superseded 2026-12-12: [git-hooks](git-hooks.md) adds `.githooks/` with
+  `commit-msg` and `pre-commit`; the plugin's runtime guard is unchanged.

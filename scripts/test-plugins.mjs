@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { mkdtempSync, rmSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -58,6 +58,50 @@ try {
   rmSync(temp, { recursive: true, force: true })
 }
 
+const hooksDir = join(root, "skills/libra-git-workflow-and-versioning/templates/githooks")
+for (const name of ["commit-msg", "pre-commit"]) {
+  const file = join(hooksDir, name)
+  check(`githooks ${name}: exists`, existsSync(file))
+  check(`githooks ${name}: executable`, existsSync(file) && (statSync(file).mode & 0o111) !== 0)
+}
+
+const hookTemp = mkdtempSync(join(tmpdir(), "libra-hooks-"))
+try {
+  const message = join(hookTemp, "message")
+  const runCommitMsg = (text) => {
+    writeFileSync(message, text)
+    try {
+      execFileSync(join(hooksDir, "commit-msg"), [message], { stdio: "ignore" })
+      return true
+    } catch {
+      return false
+    }
+  }
+  check("commit-msg accepts a conventional subject", runCommitMsg("feat(scope): add the thing\n"))
+  check("commit-msg accepts a breaking marker", runCommitMsg("fix!: drop the old shape\n"))
+  check("commit-msg rejects a plain subject", !runCommitMsg("update stuff\n"))
+  check("commit-msg rejects a trailing period", !runCommitMsg("feat: add the thing.\n"))
+  check("commit-msg accepts a merge commit", runCommitMsg("Merge branch 'main'\n"))
+
+  const repo = join(hookTemp, "repo")
+  mkdirSync(join(repo, "scripts"), { recursive: true })
+  execFileSync("git", ["init", "-q", "-b", "main"], { cwd: repo, stdio: "ignore" })
+  const runPreCommit = () => {
+    try {
+      execFileSync(join(hooksDir, "pre-commit"), [], { cwd: repo, stdio: "ignore" })
+      return true
+    } catch {
+      return false
+    }
+  }
+  writeFileSync(join(repo, "scripts/test.sh"), "#!/usr/bin/env bash\nexit 1\n")
+  check("pre-commit blocks a failing check", !runPreCommit())
+  writeFileSync(join(repo, "scripts/test.sh"), "#!/usr/bin/env bash\nexit 0\n")
+  check("pre-commit passes a clean check", runPreCommit())
+} finally {
+  rmSync(hookTemp, { recursive: true, force: true })
+}
+
 const packed = JSON.parse(
   execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }),
 )
@@ -76,6 +120,8 @@ for (const file of [
   "adapters/opencode/index.ts",
   "adapters/pi/index.ts",
   "scripts/check-docs.sh",
+  "skills/libra-git-workflow-and-versioning/templates/githooks/commit-msg",
+  "skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit",
 ]) {
   check(`packed ${file}`, files.has(file))
 }

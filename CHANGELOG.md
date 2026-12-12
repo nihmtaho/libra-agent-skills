@@ -2,6 +2,16 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
+## [Unreleased]
+
+The git policy is executable now, not only written down.
+
+### Added
+- `libra-git-workflow-and-versioning` ships `templates/githooks/` and copies it
+  into a git project as `.githooks/`: `commit-msg` enforces the Conventional
+  Commits subject, `pre-commit` runs the project's own test or check command, and
+  `core.hooksPath` points at the folder.
+
 ## [0.3.5] - 2026-12-12
 
 Four stress prompts now route to the skill that owns the work, and each asks

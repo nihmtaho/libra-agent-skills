@@ -133,7 +133,7 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 
 | Skill | What it does |
 |---|---|
-| `libra-git-workflow-and-versioning` | Branching model, merge policy, version scheme, commit format |
+| `libra-git-workflow-and-versioning` | Branching model, merge policy, version scheme, commit format, and the `.githooks/` that enforce them |
 | `libra-ship` | Evidence, docs fresh, no AI traces |
 | `libra-release` | Four gates, changelog, tag, notes, verified |
 
