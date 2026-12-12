@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 # 27 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -71,6 +71,7 @@ updated: 2026-12-09
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
 | feature plans linked from the task file | done | | [spec](specs/plan-documents.md) · [plan](plans/2026-12-08_plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
+| the four stress prompts and their interview gates | done | | [evals](../evals/README.md) · [changelog](../CHANGELOG.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -82,8 +83,9 @@ updated: 2026-12-09
 - [ADR-0007](adr/0007-plan-discovery-through-the-task-file.md) — a plan is reached through its task file, never by scanning `docs/plans/`; explicit task anchors; the task file stays the only entry.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
+- `0.4.0` ships the four stress prompts; the prune planned in ADR-0005 moves to `0.5.0`.
 
 ## Next
 1. Grade the three new `libra-release` eval cases live; the suite proves they build, not that they pass.
-2. Review the [two-week field test](plans/2026-11-21_field-test.md), overdue since 2026-12-05; its findings move to `0.4.0`.
-3. `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite), the deferred `git-workflow-and-versioning` pointer and the `0.3.2` upgrade reports; it needs its own spec.
+2. Review the [two-week field test](plans/2026-11-21_field-test.md), overdue since 2026-12-05; its findings move to `0.5.0`.
+3. `0.5.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite), the deferred `git-workflow-and-versioning` pointer and the `0.3.2` upgrade reports; it needs its own spec.
