@@ -13,7 +13,7 @@ has the same shape: the failure is measured time, and the cause is where it goes
 
 Use when something that should work does not: a failing test, a broken build, an
 error in a log, a wrong result, or a performance target such as 'Make this 100x
-faster'. When 'this', the workload or the baseline is missing, run
+faster'. When 'this', the workload, the baseline or the target is missing, run
 `libra-interview-me` first and write nothing; a speedup nobody can reproduce is a
 guess.
 Not when the behavior is merely undesigned; that is `libra-spec-driven-development`.

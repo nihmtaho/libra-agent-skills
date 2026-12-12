@@ -122,10 +122,11 @@ same prompt, is the cheapest claim worth making.
 | 2026-12-12 | `stress prompts` (4 cases × 3 runs) | 3 of 3 each: root-cause, TDD, doubt and simplify all asked question zero and wrote no code. One simplify run before the gate was tightened deleted `src/wrappers.sh`; the skill now always runs `libra-interview-me` before a bulk deletion, and the three reruns pass. |
 
 The routing case grew from ten to eighteen requests when the Build phase gained
-eight skills, to nineteen when the git skill landed, and to twenty-five with the
-four stress prompts. Earlier passes do not count towards the new requests: a case
-is only as strong as the requests in it. The three fresh runs on 2026-12-12 cover
-all twenty-five requests.
+eight skills, to nineteen when the git skill landed, to twenty-one with the two
+later interview-funnel cases, and to twenty-five with the four stress prompts.
+Earlier passes do not count towards the new requests: a case is only as strong as
+the requests in it. The three fresh runs on 2026-12-12 cover all twenty-five
+requests.
 
 ## Why the script makes no model call
 

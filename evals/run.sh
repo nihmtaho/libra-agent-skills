@@ -33,6 +33,21 @@ has() { # <skill> <fixed string> <rule label>; case-sensitive on purpose
     { echo "FAIL $1: $3 (stated, then negated)"; fail=1; }
 }
 
+has_unconditional() { # <skill> <fixed string> <rule label>; no if/when/unless
+  text=$(flat "$root/skills/$1/SKILL.md")
+  printf '%s' "$text" | grep -qF -- "$2" ||
+    { echo "FAIL $1: $3"; fail=1; return; }
+  printf '%s' "$text" | awk -v p="$2" -v skill="$1" -v label="$3" '
+    { n = split($0, s, /[.!?][")]* /)
+      for (i = 1; i <= n; i++) if (index(s[i], p)) {
+        if (tolower(s[i]) ~ /(^|[ \t])(if|when|unless|only if)([ \t]|$)/) {
+          printf "FAIL %s: %s (gate is conditional: %s)\n", skill, label, s[i]
+          bad = 1
+        }
+      } }
+    END { exit bad }' || fail=1
+}
+
 # --- libra-start: classify before editing, branch before editing ----------
 has libra-start 'Classify the request in one line before touching a file' 'does not classify before an edit'
 has libra-start 'No task file, no edit' 'may edit a feature without a task'
@@ -155,16 +170,18 @@ write_body "$root/skills/libra-test-driven-development/SKILL.md" | grep -q 'none
   { echo "FAIL libra-test-driven-development: Write must be none, it writes code"; fail=1; }
 
 # --- libra-simplify-change: a bulk deletion is scoped before it starts -----------
-has libra-simplify-change 'run `libra-interview-me` first and write nothing' 'a bulk deletion may start without a scope'
-has libra-root-cause 'run `libra-interview-me` first and write nothing' 'a performance target may start without a scope'
-has libra-test-driven-development 'scope it with `libra-interview-me` first' 'a property sweep may start without a scope'
-has libra-doubt-driven-development 'scope it with `libra-interview-me` first' 'an invariant sweep may start without a scope'
+has_unconditional libra-simplify-change "For that request, run \`libra-interview-me\` first and write nothing" 'a bulk deletion may start without a scope'
+has libra-root-cause "When 'this', the workload, the baseline or the target is missing, run \`libra-interview-me\` first and write nothing" 'a performance target may start without a scope'
+has_unconditional libra-test-driven-development "Also use for 'Turn every bug we've ever fixed into a property test'; scope it with \`libra-interview-me\` first" 'a property sweep may start without a scope'
+has_unconditional libra-doubt-driven-development "Also use for 'Find all implicit invariants, formally prove them or find counterexamples'; scope it with \`libra-interview-me\` first" 'an invariant sweep may start without a scope'
 
 # --- libra-doubt-driven-development: the five rungs ------------------------------
 for rung in CLAIM EXTRACT DOUBT RECONCILE STOP; do
   steps_body "$root/skills/libra-doubt-driven-development/SKILL.md" | grep -qF -- "**$rung**" ||
     { echo "FAIL libra-doubt-driven-development: missing the $rung rung"; fail=1; }
 done
+steps_body "$root/skills/libra-doubt-driven-development/SKILL.md" | grep -qF -- '**Invariants**' ||
+  { echo "FAIL libra-doubt-driven-development: missing the invariant sweep"; fail=1; }
 has libra-doubt-driven-development 'Never hand it your conclusion' 'the doubter may be told the answer'
 
 # --- libra-context-engineering: what goes in, and what is data --------------------
