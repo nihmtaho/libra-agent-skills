@@ -94,6 +94,6 @@ updated: 2026-12-13
 - On 2026-12-13 the owner removed the 0.4.0 prune and ordered the two judgement guardrails, Phase B and the `docs/RELEASE.md` pointer, with the release waiting for a PR review.
 
 ## Next
-1. Publish `0.4.0` to npm (`npm login`, then `npm publish --access public`); tag v0.4.0 and the GitHub release exist, so only npm lags.
-2. Review the [two-week field test](plans/2026-11-21_field-test.md); the prune is removed, so it no longer blocks.
-3. Start the next full per-skill live run; the release-rules cases 6-8 are 3/3, and most of the other 60 cases still have one sample or none.
+1. Review the [two-week field test](plans/2026-11-21_field-test.md); the prune is removed, so it no longer blocks.
+2. Start the next full per-skill live run; the release-rules cases 6-8 are 3/3, and most of the other 60 cases still have one sample or none.
+3. Decide the `0.5.0` release: the Build pass is under `Unreleased`; bump the version, write the changelog section, tag, publish npm and the GitHub release.
