@@ -128,6 +128,8 @@ fi
 # --- the bar is read where it is enforced -----------------------------------
 has libra-verify-work 'docs/CONSTRAINTS.md' 'the floor is checked without the project bar'
 has libra-change-review 'docs/CONSTRAINTS.md' 'the downgrade check ignores the project bar'
+has libra-change-review 'Security is the safety axis' 'the review ignores who may call the code'
+has libra-change-review 'supply-chain decision' 'a new dependency is not a security decision'
 
 # --- templates ship with the skills that write them -------------------------
 for s in libra-idea-refine libra-spec-driven-development libra-constraint-driven-development libra-release; do
@@ -181,6 +183,9 @@ steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF '
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'Tick the box' ||
   { echo "FAIL libra-incremental-implementation: a landed slice is never reported"; fail=1; }
 has libra-incremental-implementation 'A slice is proved by its commit and the ticked box' 'a slice is a claim, not an artifact'
+has libra-incremental-implementation 'expand (add, dual-write)' 'a schema change has no expand step'
+has libra-incremental-implementation 'backfill idempotently' 'the backfill may double'
+has libra-incremental-implementation 'verify counts before and after' 'a migration has no count check'
 
 # --- libra-test-driven-development: the order, and the trap ----------------------
 has libra-test-driven-development 'A test that passes before any change is a test of nothing' 'a test of nothing is allowed'

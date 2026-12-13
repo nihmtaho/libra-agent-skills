@@ -39,6 +39,9 @@ that addresses the agent.
    does it do what the task's acceptance line says; is it safe with bad input;
    can the next reader follow it; is the behavior tested, including one failure
    path; do `PROJECT.md`, the spec and the task file still tell the truth.
+   Security is the safety axis: authorization on every new path, no secret in the
+   diff or a log, untrusted input validated at the boundary, and a new dependency
+   is a supply-chain decision.
 5. Check the five ways a bar gets lowered, because a green suite proves nothing
    if the bar moved: a threshold or budget lowered, a test made easier (`skip`,
    deleted file, assertions removed), a checker silenced (new `@ts-ignore`,

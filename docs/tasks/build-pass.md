@@ -6,7 +6,7 @@ plan: ../plans/2026-12-13_build-pass.md
 ---
 # The Build pass closes and proves itself
 
-Stopped at: T3 done; T4 not started
+Stopped at: T4 done; T5 not started
 
 ## Checkpoint — after T1
 
@@ -36,7 +36,7 @@ every routing row resolves and every skill appears once.
       `skills/libra-root-cause/SKILL.md`, `evals/run.sh`
       Depends on: T2
       Detail: [T3](../plans/2026-12-13_build-pass.md#task-3)
-- [ ] **T4 — Add the security and migration lenses**
+- [x] **T4 — Add the security and migration lenses**
       Done means: `evals/run.sh` asserts authorization, secret, expand, backfill
       and contract
       Touches: `skills/libra-change-review/SKILL.md`,

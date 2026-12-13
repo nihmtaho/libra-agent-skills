@@ -39,17 +39,20 @@ it.
 4. One slice, one commit, in the format `docs/GIT.md` names: Conventional
    Commits, English, and never a co-author line or an AI signature unless the
    project or the platform requires one — format, not concealment.
-5. Before the first commit, say which branch you are on and which one the task
+5. A schema or data migration: expand (add, dual-write), backfill idempotently
+   in batches, switch reads, then contract (drop) in a later slice. Each step
+   names its rollback; the backfill is re-runnable; verify counts before and after.
+6. Before the first commit, say which branch you are on and which one the task
    expects: `git rev-parse --abbrev-ref HEAD`. A commit on a branch you did not
    choose is a merge nobody planned, and the mistake is invisible until release
    time. On the default branch, `docs/GIT.md` must allow the commit and the reply
    must say so; without that file, do not guess.
-6. Tick the box in `docs/tasks/<feature>.md` as each slice lands. When you stop
+7. Tick the box in `docs/tasks/<feature>.md` as each slice lands. When you stop
    mid-task write the exact position in `Stopped at:`, for example
    `T2, retry not on yet`. A position someone can resume from, not a mood. A
    slice is proved by its commit and the ticked box, not by a claim; show both
    with `git show --stat`.
-7. Delete the flag when the feature is complete, in the same change that makes it
+8. Delete the flag when the feature is complete, in the same change that makes it
    complete. A flag nobody removes is a branch that lives forever.
 
 ## Write
