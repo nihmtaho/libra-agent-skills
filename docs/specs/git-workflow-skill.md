@@ -137,11 +137,12 @@ so in `docs/GIT.md` and `release` stops rather than guessing.
 - anything else: stop and report the scheme it found.
 
 Conventional Commits, defined once: `feat`, `fix`, `docs`, `style`, `refactor`,
-`perf`, `test`, `build`, `ci`, `chore`, `revert`; an optional `(scope)`; `!` or a
-`BREAKING CHANGE:` footer for a break; the subject in the imperative, lower case,
-no trailing period; a body only when the why is not obvious. Never a co-author
-line or an AI signature unless the project or the platform requires one: format,
-not concealment.
+`perf`, `test`, `build`, `ci`, `chore`, `revert`; an optional lower-case
+`(scope)`; `!` or a `BREAKING CHANGE:` footer for a break; the subject in the
+imperative, lower case, 72 characters or fewer, no trailing period, no task ID.
+The header is the whole message: a body is refused. Never a co-author line or an
+AI signature: the hook added in the 2026-12-13 revision blocks one, and
+[git-hooks.md](git-hooks.md) owns that rule.
 
 ## What changes around them
 

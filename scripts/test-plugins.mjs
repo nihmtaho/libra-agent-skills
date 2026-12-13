@@ -74,6 +74,10 @@ for (const name of ["commit-msg", "pre-commit"]) {
   check(`githooks ${name}: exists`, existsSync(file))
   check(`githooks ${name}: executable`, existsSync(file) && (statSync(file).mode & 0o111) !== 0)
 }
+check(
+  "templates/git.md: exists",
+  existsSync(join(root, "skills/libra-git-workflow-and-versioning/templates/git.md")),
+)
 
 const hookTemp = mkdtempSync(join(tmpdir(), "libra-hooks-"))
 try {
@@ -89,17 +93,28 @@ try {
   }
   check("commit-msg accepts a conventional subject", runCommitMsg("feat(scope): add the thing\n"))
   check("commit-msg accepts a breaking marker", runCommitMsg("fix!: drop the old shape\n"))
+  check("commit-msg accepts a version in the subject", runCommitMsg("chore(release): 0.5.0\n"))
+  check("commit-msg accepts a breaking footer", runCommitMsg("feat: add the thing\n\nBREAKING CHANGE: the old shape is gone\n"))
   check("commit-msg rejects a plain subject", !runCommitMsg("update stuff\n"))
   check("commit-msg rejects a trailing period", !runCommitMsg("feat: add the thing.\n"))
   check("commit-msg accepts a merge commit", runCommitMsg("Merge branch 'main'\n"))
   check("commit-msg accepts an amend marker", runCommitMsg("amend! feat: add the thing\n"))
+  check("commit-msg rejects an AI co-author trailer", !runCommitMsg("feat: add the thing\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"))
+  check("commit-msg rejects a generated-with line", !runCommitMsg("feat: add the thing\n\n🤖 Generated with Claude Code\n"))
+  check("commit-msg rejects a body", !runCommitMsg("feat: add the thing\n\nbecause the old one was slow\n"))
+  check("commit-msg rejects a task id", !runCommitMsg("feat: add ABC-12\n"))
+  check("commit-msg rejects a long subject", !runCommitMsg(`feat: ${"a".repeat(70)}\n`))
 
   const repo = join(hookTemp, "repo")
   mkdirSync(join(repo, "scripts"), { recursive: true })
   execFileSync("git", ["init", "-q", "-b", "main"], { cwd: repo, stdio: "ignore" })
-  const runPreCommit = () => {
+  const runPreCommit = (env = {}) => {
     try {
-      execFileSync(join(hooksDir, "pre-commit"), [], { cwd: repo, stdio: "ignore" })
+      execFileSync(join(hooksDir, "pre-commit"), [], {
+        cwd: repo,
+        stdio: "ignore",
+        env: { ...process.env, ...env },
+      })
       return true
     } catch {
       return false
@@ -109,6 +124,15 @@ try {
   check("pre-commit blocks a failing check", !runPreCommit())
   writeFileSync(join(repo, "scripts/test.sh"), "#!/usr/bin/env bash\nexit 0\n")
   check("pre-commit passes a clean check", runPreCommit())
+  execFileSync(
+    "git",
+    ["-c", "user.email=a@b", "-c", "user.name=a", "commit", "-q", "--allow-empty", "--no-verify", "-m", "chore: init"],
+    { cwd: repo, stdio: "ignore" },
+  )
+  check("pre-commit refuses main once it has a commit", !runPreCommit())
+  check("pre-commit allows main with ALLOW_MAIN=1", runPreCommit({ ALLOW_MAIN: "1" }))
+  execFileSync("git", ["switch", "-q", "-c", "feat/x"], { cwd: repo, stdio: "ignore" })
+  check("pre-commit passes on a feature branch", runPreCommit())
 } finally {
   rmSync(hookTemp, { recursive: true, force: true })
 }
@@ -250,6 +274,7 @@ for (const file of [
   "scripts/check-docs.sh",
   "skills/libra-git-workflow-and-versioning/templates/githooks/commit-msg",
   "skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit",
+  "skills/libra-git-workflow-and-versioning/templates/git.md",
   "skills/libra-github/templates/workflow.yml",
 ]) {
   check(`packed ${file}`, files.has(file))

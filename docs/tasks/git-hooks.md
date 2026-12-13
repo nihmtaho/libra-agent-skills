@@ -37,6 +37,41 @@ Stopped at: done
       `docs/specs/git-hooks.md`, `docs/tasks/git-hooks.md`
       Depends on: T2
 
+## Revision — 2026-12-13
+
+Two projects ran the skill and both let `Co-Authored-By:` through: the template
+never checked it, and one copy had dead variables. The hook now carries the
+whole policy.
+
+- [x] **R1 — the hooks**
+      Done means: `templates/githooks/commit-msg` exits 1 on a message carrying
+      `Co-Authored-By: Claude <noreply@anthropic.com>`, on a body line, on a task
+      ID and on a 73-character subject, and exits 0 on a `BREAKING CHANGE:`
+      footer and on a human co-author; `templates/githooks/pre-commit` exits 1 on
+      `main` and 0 on a branch or with `ALLOW_MAIN=1`; both are executable.
+      Touches: `skills/libra-git-workflow-and-versioning/templates/githooks/`
+      Depends on: none
+
+- [x] **R2 — the GIT.md template and the skill**
+      Done means: `templates/git.md` exists, passes `bash scripts/check-docs.sh`,
+      and carries the four decisions, the commit format and the hook line; the
+      skill copies it when `docs/GIT.md` is missing; the skill stays at 80 lines
+      or fewer and its step 6 and step 7 match the hook.
+      Touches: `skills/libra-git-workflow-and-versioning/templates/git.md`,
+      `skills/libra-git-workflow-and-versioning/SKILL.md`, `docs/GIT.md`,
+      `docs/specs/git-workflow-skill.md`
+      Depends on: R1
+
+- [x] **R3 — the proof and the record**
+      Done means: `bash scripts/test-plugins.sh` prints `plugin tests passed` and
+      goes red when the AI block, the body rule or the branch guard is removed;
+      `npm pack` lists all three templates; `bash scripts/test.sh` prints its six
+      green lines; `bash scripts/check-docs.sh` on every changed document prints
+      nothing.
+      Touches: `scripts/test-plugins.mjs`, `CHANGELOG.md`, `docs/PROJECT.md`,
+      `docs/tasks/git-hooks.md`
+      Depends on: R2
+
 ## Notes
 
 - One commit on `feat/githooks`: `feat(skills): define .githooks with the git policy`.

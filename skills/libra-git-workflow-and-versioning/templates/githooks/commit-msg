@@ -1,15 +1,58 @@
 #!/usr/bin/env sh
-# Enforce the Conventional Commits subject recorded in docs/GIT.md.
+# commit-msg: block AI attribution and enforce the format in docs/GIT.md.
+# Bypass once with: git commit --no-verify
 set -eu
-message=${1:?commit-msg: message file missing}
-subject=$(awk '!/^#/ && NF { sub(/^[ \t]+/, ""); sub(/[ \t]+$/, ""); print; exit }' "$message")
+MSG_FILE=${1:?commit-msg: message file missing}
 
+# 1) Block AI attribution trailers anywhere in the message.
+AI='co-authored-by:.*(claude|anthropic|openai|chatgpt|gpt|copilot|cursor|gemini|codex|noreply@anthropic)|generated with (claude|copilot|cursor|codex|ai)|🤖 generated'
+if grep -iqE "$AI" "$MSG_FILE"; then
+  echo "commit-msg: AI attribution is not allowed in a commit message:" >&2
+  grep -inE "$AI" "$MSG_FILE" >&2
+  exit 1
+fi
+
+body=$(grep -vE '^[[:space:]]*#' "$MSG_FILE" | grep -vE '^[[:space:]]*$' || true)
+subject=$(printf '%s\n' "$body" | head -n 1)
+
+# 2) Merge, revert and autosquash messages pass untouched.
 case "$subject" in
   'Merge '* | 'Revert '* | 'Reapply '* | 'amend!'* | 'fixup!'* | 'squash!'*) exit 0 ;;
 esac
 
-if ! printf '%s\n' "$subject" |
-  grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([A-Za-z0-9._/-]+\))?!?: [a-z0-9][^.]*$'; then
-  printf 'commit-msg: expected "type(scope): lower-case subject", got: %s\n' "${subject:-<empty>}" >&2
+# 3) The header is the whole message; only a breaking-change footer may follow.
+extra=$(printf '%s\n' "$body" | tail -n +2 | grep -cvE '^BREAKING[ -]CHANGE:' || true)
+if [ "$extra" -gt 0 ]; then
+  echo "commit-msg: the message is the header plus an optional BREAKING CHANGE: footer, nothing else." >&2
   exit 1
 fi
+
+# 4) No task IDs in the header.
+if printf '%s' "$subject" | grep -qE '[A-Z]{2,}-[0-9]+|#[0-9]+'; then
+  echo "commit-msg: no task IDs in the header: $subject" >&2
+  exit 1
+fi
+
+# 5) Require a Conventional Commit subject.
+TYPES='feat|fix|perf|refactor|docs|style|test|build|ci|chore|revert'
+if ! printf '%s' "$subject" | grep -qE "^($TYPES)(\([a-z0-9._/-]+\))?!?: [a-z0-9]"; then
+  echo "commit-msg: subject must follow Conventional Commits." >&2
+  echo "  got:      ${subject:-<empty>}" >&2
+  echo "  expected: <type>(<scope>)?: <summary>" >&2
+  echo "  types:    $TYPES" >&2
+  exit 1
+fi
+
+if printf '%s' "$subject" | grep -qE '\.$'; then
+  echo "commit-msg: the subject has no trailing period: $subject" >&2
+  exit 1
+fi
+
+# 6) Subject length limit (72 characters).
+LEN=$(printf '%s' "$subject" | wc -m | tr -d ' ')
+if [ "$LEN" -gt 72 ]; then
+  echo "commit-msg: subject is ${LEN} characters (max 72). Shorten it." >&2
+  exit 1
+fi
+
+exit 0

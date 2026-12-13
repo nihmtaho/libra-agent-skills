@@ -27,12 +27,10 @@ change that passed review: that is `libra-ship`.
 
 1. Branching model. Trunk-based by default: short-lived branches, merged at least
    daily. A commit may go straight to the default branch only when this file says
-   so. A long-lived `develop` is legitimate with a reason: a release train, a
-   supported older version, an environment that cannot deploy every commit.
+   so; a long-lived `develop` needs a reason, such as an undeployable environment.
 2. The single commit. State branch-or-direct before the first edit, then create the
    branch. Direct only when this file allows it and the change alters no behaviour;
-   branch when it alters behaviour, needs review or feeds a release. Unclear means
-   branch: a merge costs one step, a default-branch commit costs a revert.
+   branch when it alters behaviour or needs review. Unclear means branch.
 3. Merge policy, decided by the commits and not by taste:
 
    | The branch's commits | Merge as |
@@ -41,9 +39,8 @@ change that passed review: that is `libra-ship`.
    | any is wip, a fixup, or does not build | squash |
 
    Squash destroys "every commit is a save point", so use it only when the commits
-   were never save points. A rebase or fast-forward rewrites shas: in a project
-   that reviews a commit, that voids the review. Clean the history before review,
-   never after a verdict.
+   were never save points. Clean the history before review, never after a verdict:
+   a rebase or fast-forward rewrites the sha a review was bound to.
 4. Too many commits is two diseases. A dirty history is `git rebase -i` into three
    or four coherent commits before review — only on your own unpushed branch; a
    branch that lived too long is a slice problem, back to
@@ -51,19 +48,21 @@ change that passed review: that is `libra-ship`.
 5. Version scheme. `semver` or `none`, and where the version lives. SemVer is the
    default; `none` fits continuous shipping. `libra-release` never infers it; point
    `docs/GIT.md` at `docs/RELEASE.md` when that file exists.
-6. Commit format. Conventional Commits: `feat`, `fix`, `docs`, `style`, `refactor`,
-   `perf`, `test`, `build`, `ci`, `chore`, `revert`; an optional `(scope)`; `!` or
-   a `BREAKING CHANGE:` footer; an imperative, lower-case subject with no trailing
-   period; a body only when the why is not obvious. Never a co-author line or an
-   AI signature unless the project or the platform requires one — format, not
-   concealment.
+6. Commit format, which the hook enforces: Conventional Commits — `feat`, `fix`,
+   `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`; an
+   optional lower-case `(scope)`; `!` or a `BREAKING CHANGE:` footer; an imperative,
+   lower-case subject of 72 characters or fewer, no trailing period, no task ID. The
+   header is the whole message: a body is refused. Never a co-author line or an AI
+   signature unless the project or the platform requires one — format, not concealment.
 7. Hooks. Copy `templates/githooks/` to `<project>/.githooks/`, keep a file the
    project already has, make the copies executable, and run
-   `git -C <project> config core.hooksPath .githooks`. `commit-msg` enforces
-   step 6; `pre-commit` runs `scripts/test.sh`, else `scripts/check.sh`, else
-   `npm test`. Record the path in `docs/GIT.md`.
-8. Write `docs/GIT.md`, one page. `libra-bootstrap-project` records one line in
-   `## Decisions`; past bootstrap, `libra-decide` does. For GitHub follow
+   `git -C <project> config core.hooksPath .githooks`. `commit-msg` blocks an AI
+   attribution trailer and enforces step 6; `pre-commit` refuses `main`/`master`
+   until there is a commit or `ALLOW_MAIN=1`, then runs `scripts/test.sh`, else
+   `scripts/check.sh`, else `npm test`. Record the path in `docs/GIT.md`.
+8. Write `docs/GIT.md`, one page, from `templates/git.md` when the project has
+   none. `libra-bootstrap-project` records one line in `## Decisions`; past
+   bootstrap, `libra-decide` does. For GitHub follow
    `references/branch-protection.md`: checks, reviews, rulesets, auto-merge;
    apply it only after the human approves, never `--admin`.
 
