@@ -11,6 +11,7 @@ import {
   isDirectCommit,
   isMarkdownPath,
   isPlannedEdit,
+  commitAll,
   readProjectDoc,
   readTasks,
   repoRoot,
@@ -113,7 +114,7 @@ export default Plugin.define({
       const warning = stagedStateWarning({
         command: event.command,
         projectDoc: readProjectDoc(repo),
-        staged: stagedPaths(repo),
+        staged: stagedPaths(repo, commitAll(event.command)),
       })
       if (warning) event.command = `printf '%s\\n' ${shellQuote(warning)} >&2; ${event.command}`
     })

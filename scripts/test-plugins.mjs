@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -13,6 +13,7 @@ import {
   isDirectCommit,
   isMarkdownPath,
   isPlannedEdit,
+  commitAll,
   stagedStateWarning,
 } from "../lib/guardrails.mjs"
 import { loadSkills } from "../lib/skills.mjs"
@@ -91,6 +92,7 @@ try {
   check("commit-msg rejects a plain subject", !runCommitMsg("update stuff\n"))
   check("commit-msg rejects a trailing period", !runCommitMsg("feat: add the thing.\n"))
   check("commit-msg accepts a merge commit", runCommitMsg("Merge branch 'main'\n"))
+  check("commit-msg accepts an amend marker", runCommitMsg("amend! feat: add the thing\n"))
 
   const repo = join(hookTemp, "repo")
   mkdirSync(join(repo, "scripts"), { recursive: true })
@@ -143,15 +145,29 @@ try {
   check("planned edit: root docs pass", isPlannedEdit({ root: planTemp, file: join(planTemp, "AGENTS.md"), projectDoc, tasks: [] }))
   check("planned edit: githooks pass", isPlannedEdit({ root: planTemp, file: join(planTemp, ".githooks/commit-msg"), projectDoc, tasks: [] }))
   check("planned edit: package.json blocks", !isPlannedEdit({ root: planTemp, file: join(planTemp, "package.json"), projectDoc, tasks: [] }))
+  const link = join(planTemp, "link")
+  symlinkSync(planTemp, link)
+  check("planned edit: a new directory under a symlink blocks", !isPlannedEdit({ root: planTemp, file: join(link, "src/new/deep/app.js"), projectDoc, tasks: [] }))
+  const outsideSpec = join(planTemp, "..", `outside-${process.pid}.md`)
+  writeFileSync(outsideSpec, "x")
+  check("planned edit: a spec outside the repo blocks", !isPlannedEdit({ root: planTemp, file: code, projectDoc, tasks: task(`---\nspec: ${outsideSpec}\n---\nStopped at: in progress\n`) }))
+  rmSync(outsideSpec, { force: true })
+  mkdirSync(join(planTemp, "docs/specs/dir"))
+  check("planned edit: a directory spec blocks", !isPlannedEdit({ root: planTemp, file: code, projectDoc, tasks: task("---\nspec: ../specs/dir\n---\nStopped at: in progress\n") }))
+  check("planned edit: a dropped task blocks", !isPlannedEdit({ root: planTemp, file: code, projectDoc, tasks: task("---\nspec: ../specs/x.md\n---\nStopped at: dropped\n") }))
+  check("planned edit: a not-started task passes", isPlannedEdit({ root: planTemp, file: code, projectDoc, tasks: task("---\nspec: ../specs/x.md\n---\nStopped at: not started\n") }))
+  check("commitAll finds -am", commitAll("git commit -am x"))
+  check("commitAll ignores -m", !commitAll("git commit -m x"))
+  check("commitAll ignores a commit word in a log", !commitAll("git log --grep commit"))
 
   const editGuard = join(root, "hooks/guardrails/edit-guard.mjs")
-  const runEditGuard = () => {
+  const runEditGuard = (tool = "Write", key = "file_path") => {
     try {
       execFileSync("node", [editGuard], {
         cwd: planTemp,
         encoding: "utf8",
         stdio: ["pipe", "pipe", "pipe"],
-        input: JSON.stringify({ tool_name: "Write", cwd: planTemp, tool_input: { file_path: "src/app.js" } }),
+        input: JSON.stringify({ tool_name: tool, cwd: planTemp, tool_input: { [key]: "src/app.js" } }),
       })
       return true
     } catch {
@@ -159,6 +175,7 @@ try {
     }
   }
   check("edit-guard hook blocks an unplanned write", !runEditGuard())
+  check("edit-guard hook reads a lowercase tool and the path key", !runEditGuard("write", "path"))
   writeFileSync(taskPath, openTask)
   check("edit-guard hook passes an open task", runEditGuard())
   writeFileSync(join(planTemp, "docs/PROJECT.md"), `${projectDoc}${UNPLANNED_MARKER}\n`)
@@ -171,16 +188,43 @@ try {
   execFileSync("git", ["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"], { cwd: planTemp, stdio: "ignore" })
   execFileSync("git", ["switch", "-q", "-c", "feat/x"], { cwd: planTemp, stdio: "ignore" })
   const gitGuard = join(root, "hooks/guardrails/git-guard.mjs")
-  const runGitGuard = () =>
+  const runGitGuard = (command = "git commit -m x") =>
     execFileSync("node", [gitGuard], {
       cwd: planTemp,
       encoding: "utf8",
       stdio: ["pipe", "pipe", "pipe"],
-      input: JSON.stringify({ cwd: planTemp, tool_input: { command: "git commit -m x" } }),
+      input: JSON.stringify({ cwd: planTemp, tool_input: { command } }),
     })
   check("git-guard warns at commit", runGitGuard().includes("docs/PROJECT.md is unchanged"))
+  check("git-guard warning is JSON", JSON.parse(runGitGuard()).systemMessage.includes("docs/PROJECT.md is unchanged"))
   execFileSync("git", ["add", "docs/PROJECT.md"], { cwd: planTemp, stdio: "ignore" })
   check("git-guard is silent with PROJECT.md staged", runGitGuard() === "")
+  execFileSync("git", ["reset", "-q"], { cwd: planTemp, stdio: "ignore" })
+  execFileSync("git", ["add", "-A"], { cwd: planTemp, stdio: "ignore" })
+  execFileSync("git", ["-c", "user.email=t@e", "-c", "user.name=T", "commit", "-qm", "init"], { cwd: planTemp, stdio: "ignore" })
+  writeFileSync(join(planTemp, "src/app.js"), "export const x = 2\n")
+  check("git-guard warns on commit -am", runGitGuard("git commit -am x").includes("docs/PROJECT.md is unchanged"))
+  rmSync(join(planTemp, "src/app.js"))
+  execFileSync("git", ["add", "-A"], { cwd: planTemp, stdio: "ignore" })
+  check("git-guard warns on a staged deletion", runGitGuard().includes("docs/PROJECT.md is unchanged"))
+
+  const blockRepo = join(planTemp, "block")
+  mkdirSync(blockRepo)
+  execFileSync("git", ["init", "-q", "-b", "main"], { cwd: blockRepo, stdio: "ignore" })
+  let blockCode = 0
+  let blockError = ""
+  try {
+    execFileSync("node", [gitGuard], {
+      cwd: blockRepo,
+      encoding: "utf8",
+      stdio: ["pipe", "pipe", "pipe"],
+      input: JSON.stringify({ cwd: blockRepo, tool_input: { command: "git commit -m x" } }),
+    })
+  } catch (error) {
+    blockCode = error.status
+    blockError = String(error.stderr ?? "")
+  }
+  check("git-guard blocks a direct commit", blockCode === 2 && blockError.includes("direct commit"), blockError)
 } finally {
   rmSync(planTemp, { recursive: true, force: true })
 }
@@ -206,6 +250,7 @@ for (const file of [
   "scripts/check-docs.sh",
   "skills/libra-git-workflow-and-versioning/templates/githooks/commit-msg",
   "skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit",
+  "skills/libra-github/templates/workflow.yml",
 ]) {
   check(`packed ${file}`, files.has(file))
 }

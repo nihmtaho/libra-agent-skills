@@ -13,15 +13,15 @@ updated: 2026-12-13
 - `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one.
 - `bash evals/behavior/run.sh <case>` — prepares a sandbox and prints the prompt; `--verify <dir>` grades it, `--self-test` proves the grader can fail.
 - `bash evals/routing/run.sh` — the requests a model must route to the right skill; `--verify <dir>` grades the answers, `--self-test` proves the grader can fail.
-- `bash scripts/test-plugins.sh` — the plugin package: 30 skills parsed, the commit and edit matrices, and the `npm pack` contents.
+- `bash scripts/test-plugins.sh` — the plugin package: 30 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
 - Sign of success: exit 0, and six lines `all checks passed`, `fixtures passed`, `routing passed`, `evals passed`, `plugin tests passed`, `install tests passed`.
 
 ## Module map
 - `skills/<name>/SKILL.md` — the single source of the skill set; ≤80 lines, five fixed sections; renaming the file means renaming `name`.
 - `package.json` — the package manifest: `exports` for OpenCode, `pi.skills` and `pi.extensions` for Pi, `files` for the tarball; changing it changes every install path.
 - `adapters/opencode/index.ts` — registers the 30 skills, the `groups` filter and the four guards.
-- `adapters/pi/index.ts` — the Pi extension: the commit block, the edit block, the two warnings; skills come from `pi.skills`.
-- `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the four scripts. `edit-guard.mjs` blocks an unplanned edit; `git-guard.mjs` blocks a direct commit and warns on a stale state file.
+- `adapters/pi/index.ts` — the Pi extension: the commit block, the edit block, the state warning and the markdown feedback; skills come from `pi.skills`.
+- `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the guard scripts. `edit-guard.mjs` blocks an unplanned edit; `git-guard.mjs` blocks a direct commit and warns on a stale state file.
 - `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share.
 - `scripts/test-plugins.sh` — parses 30 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
 - `.claude-plugin/marketplace.json` — groups the 30 skills for `npx skills add`; every skill appears exactly once.
@@ -29,6 +29,7 @@ updated: 2026-12-13
 - `skills/libra-start/references/routing.md` — the full routing table behind the classifier.
 - `skills/libra-git-workflow-and-versioning/references/branch-protection.md` — checks, reviews, rulesets and auto-merge.
 - `skills/libra-git-workflow-and-versioning/templates/githooks/` — the two hooks copied into `.githooks/`; `commit-msg` enforces the format, `pre-commit` runs the project's check.
+- `skills/libra-github/templates/workflow.yml` — the Actions workflow the GitHub suite copies; the check command is the project's own.
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
 - `scripts/check.sh` — the skill contract (frontmatter, length, headings, forbidden tokens, empty sections); changing a rule here changes it for all 30 skills.
 - `scripts/check-docs.sh` — the document rules; the copy in `scripts/` and the one shipped in `skills/libra-bootstrap-project/scripts/` must stay byte-identical.

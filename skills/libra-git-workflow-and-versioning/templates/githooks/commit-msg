@@ -5,7 +5,7 @@ message=${1:?commit-msg: message file missing}
 subject=$(awk '!/^#/ && NF { sub(/^[ \t]+/, ""); sub(/[ \t]+$/, ""); print; exit }' "$message")
 
 case "$subject" in
-  'Merge '* | 'Revert '* | 'Reapply '* | 'fixup!'* | 'squash!'*) exit 0 ;;
+  'Merge '* | 'Revert '* | 'Reapply '* | 'amend!'* | 'fixup!'* | 'squash!'*) exit 0 ;;
 esac
 
 if ! printf '%s\n' "$subject" |

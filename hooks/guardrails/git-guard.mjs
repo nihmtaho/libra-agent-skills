@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
 import {
   MARKER,
+  commitAll,
   defaultBranch,
   isDirectCommit,
   readProjectDoc,
@@ -37,7 +38,7 @@ if (!isDirectCommit({ command, branch, defaultBranch: main, gitDoc })) {
   const warning = stagedStateWarning({
     command,
     projectDoc: readProjectDoc(root),
-    staged: stagedPaths(root),
+    staged: stagedPaths(root, commitAll(command)),
   })
   if (warning) process.stdout.write(`${JSON.stringify({ systemMessage: warning })}\n`)
   process.exit(0)

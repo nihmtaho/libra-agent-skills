@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { isAbsolute, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
-import { MARKER, defaultBranch, isDirectCommit, isMarkdownPath, isPlannedEdit, readProjectDoc, readTasks, repoRoot, shellQuote, stagedPaths, stagedStateWarning, unplannedEditMessage } from "../../lib/guardrails.mjs"
+import { MARKER, defaultBranch, isDirectCommit, isMarkdownPath, isPlannedEdit, commitAll, readProjectDoc, readTasks, repoRoot, shellQuote, stagedPaths, stagedStateWarning, unplannedEditMessage } from "../../lib/guardrails.mjs"
 
 const run = promisify(execFile)
 const root = fileURLToPath(new URL("../..", import.meta.url))
@@ -54,7 +54,7 @@ export default function libra(pi: ExtensionAPI) {
     const warning = stagedStateWarning({
       command: event.input.command,
       projectDoc: readProjectDoc(repo),
-      staged: stagedPaths(repo),
+      staged: stagedPaths(repo, commitAll(event.input.command)),
     })
     if (warning) event.input.command = `printf '%s\\n' ${shellQuote(warning)} >&2; ${event.input.command}`
   })
