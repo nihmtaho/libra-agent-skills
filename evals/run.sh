@@ -180,17 +180,21 @@ steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF '
   { echo "FAIL libra-incremental-implementation: a stop position is a mood, not a line"; fail=1; }
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'Tick the box' ||
   { echo "FAIL libra-incremental-implementation: a landed slice is never reported"; fail=1; }
+has libra-incremental-implementation 'A slice is proved by its commit and the ticked box' 'a slice is a claim, not an artifact'
 
 # --- libra-test-driven-development: the order, and the trap ----------------------
 has libra-test-driven-development 'A test that passes before any change is a test of nothing' 'a test of nothing is allowed'
 has libra-test-driven-development 'Prefer DAMP to DRY in tests'          'tests may hide their data behind a helper'
 has libra-test-driven-development 'Keep the pyramid 80/15/5'                               'the test pyramid is gone'
+has libra-test-driven-development 'the commit body quotes it' 'the first red line is lost'
 write_body "$root/skills/libra-test-driven-development/SKILL.md" | grep -q 'none' ||
   { echo "FAIL libra-test-driven-development: Write must be none, it writes code"; fail=1; }
 
 # --- libra-simplify-change: a bulk deletion is scoped before it starts -----------
 has_unconditional libra-simplify-change "For that request, run \`libra-interview-me\` first and write nothing" 'a bulk deletion may start without a scope'
 has libra-root-cause "When 'this', the workload, the baseline or the target is missing, run \`libra-interview-me\` first and write nothing" 'a performance target may start without a scope'
+has libra-root-cause 'red on the parent commit' 'the guard was never seen to fail'
+has libra-root-cause 'libra-failure-guardrails' 'a recurring class has no next step'
 has_unconditional libra-test-driven-development "Also use for 'Turn every bug we've ever fixed into a property test'; scope it with \`libra-interview-me\` first" 'a property sweep may start without a scope'
 has_unconditional libra-doubt-driven-development "Also use for 'Find all implicit invariants, formally prove them or find counterexamples'; scope it with \`libra-interview-me\` first" 'an invariant sweep may start without a scope'
 
@@ -221,6 +225,7 @@ write_body "$root/skills/libra-source-driven-development/SKILL.md" | grep -q 'no
 # --- libra-subagent-driven-development: the parent keeps the commit -------------
 has libra-subagent-driven-development 'Build the overlap table: which tasks share a path'      'parallel work is dispatched without checking paths'
 has libra-subagent-driven-development 'A subagent never commits, never pushes, and never ticks a box'      'a subagent can commit'
+has libra-subagent-driven-development 'Quote the `Touches:` line in the dispatch' 'the subagent never sees the limit it must obey'
 steps_body "$root/skills/libra-subagent-driven-development/SKILL.md" | grep -qF 'Run the suite yourself' ||
   { echo "FAIL libra-subagent-driven-development: the parent may trust a subagent green"; fail=1; }
 write_body "$root/skills/libra-subagent-driven-development/SKILL.md" | grep -q 'none' ||

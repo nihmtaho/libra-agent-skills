@@ -6,7 +6,7 @@ plan: ../plans/2026-12-13_build-pass.md
 ---
 # The Build pass closes and proves itself
 
-Stopped at: T2 done; T3 not started
+Stopped at: T3 done; T4 not started
 
 ## Checkpoint — after T1
 
@@ -27,7 +27,7 @@ every routing row resolves and every skill appears once.
       `evals/skills/libra-build/evals.json`, `evals/run.sh`
       Depends on: T1
       Detail: [T2](../plans/2026-12-13_build-pass.md#task-2)
-- [ ] **T3 — Leave evidence in the four disciplines**
+- [x] **T3 — Leave evidence in the four disciplines**
       Done means: `evals/run.sh` asserts the red line, the slice commit and tick,
       the `Touches:` quote and the parent-commit guard
       Touches: `skills/libra-test-driven-development/SKILL.md`,

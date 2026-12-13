@@ -41,10 +41,13 @@ Not when the behavior is merely undesigned; that is `libra-spec-driven-developme
    is the hot path the profile named, not the code that looks slow. Patching each
    caller is how one bug becomes three. If the test is the cause, fix the test,
    not the source. Apply the fix in this session; a proposal is not a fix.
-5. Add the regression test that fails before the fix and passes after. Run it
-   before and after; if you did not watch it fail, you do not know it tests the
-   defect. For performance, the test is the benchmark: it misses the target
-   before and meets it after, and the number goes in the task file.
+5. Add the regression test that fails before the fix and passes after. Prove it
+   red on the parent commit: revert the fix, run the guard, see the failure for
+   the reason the bug is real, then reapply. If you did not watch it fail, you do
+   not know it tests the defect. For performance, the test is the benchmark: it
+   misses the target before and meets it after, and the number goes in the task
+   file. A class that returned twice also gets `libra-failure-guardrails`; this
+   skill fixes the cause once.
 
 ## Write
 

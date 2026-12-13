@@ -46,7 +46,9 @@ it.
    must say so; without that file, do not guess.
 6. Tick the box in `docs/tasks/<feature>.md` as each slice lands. When you stop
    mid-task write the exact position in `Stopped at:`, for example
-   `T2, retry not on yet`. A position someone can resume from, not a mood.
+   `T2, retry not on yet`. A position someone can resume from, not a mood. A
+   slice is proved by its commit and the ticked box, not by a claim; show both
+   with `git show --stat`.
 7. Delete the flag when the feature is complete, in the same change that makes it
    complete. A flag nobody removes is a branch that lives forever.
 

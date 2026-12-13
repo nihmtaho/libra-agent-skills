@@ -28,8 +28,10 @@ covers: run the suite, see green, then change shape.
 
 1. Write one test for the acceptance line. Name it after the behaviour, not the
    function: "refuses a second transfer in the same minute" beats "testTransfer".
-2. Run it and read the failure. Assert it fails for the right reason. A test that
-   passes before any change is a test of nothing: fix the test, not the code.
+2. Run it and read the failure. Assert it fails for the right reason. Keep the
+   first red line: the commit body quotes it, so the next reader sees the test
+   failed before the fix. A test that passes before any change is a test of
+   nothing: fix the test, not the code.
 3. Write the smallest code that makes it pass. Not the shape you would like, the
    shape the test needs. Run the whole command from `## Run & verify`, not only
    the new test.
