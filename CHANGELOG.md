@@ -2,9 +2,10 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
-## [Unreleased]
+## [0.4.0] - 2026-12-13
 
-The git policy is executable now, not only written down.
+Thirty skills, a git policy that runs as `.githooks/`, and two judgement checks
+around the plan and the state file.
 
 ### Added
 - `libra-git-workflow-and-versioning` ships `templates/githooks/` and copies it
