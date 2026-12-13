@@ -2,6 +2,31 @@
 
 All notable changes to this skill set. Earlier releases are in the git tags.
 
+## [Unreleased]
+
+The Build pass closes through an independent review, and the menu resolves every
+skill.
+
+### Added
+- `libra-build` closes a task through `libra-verify-work`, an independent
+  `libra-change-review` bound to the head sha, and `libra-ship` on that sha; a
+  stale `PASS` does not ship.
+- the routing table lists all 30 skills once with how each is entered; ten
+  routing cases, a coverage guard and a mutation keep a typo or an orphan from
+  surviving a green suite.
+- four Build disciplines leave evidence: the first red line in the commit body,
+  the slice commit and ticked box, the quoted `Touches:` in a subagent dispatch,
+  and the guard red on the parent commit.
+- `libra-change-review` checks authorization, secrets and untrusted input;
+  `libra-incremental-implementation` names expand, backfill, contract and
+  rollback for a schema or data migration.
+
+### Changed
+- `libra-build` is three stages: enter, cook, pass. The duplicate question and
+  spike rules were removed to stay within 80 lines.
+- `libra-documentation-and-adrs` is named before the review when a change makes a
+  document false; `libra-failure-guardrails` follows a class that returned twice.
+
 ## [0.4.0] - 2026-12-13
 
 Thirty skills, a git policy that runs as `.githooks/`, and two judgement checks

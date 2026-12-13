@@ -66,17 +66,17 @@ gaps a Build set is expected to cover. The decision is recorded in
 
 ## Acceptance criteria
 
-- [ ] `bash scripts/test.sh` exits 0 and prints the six green lines.
-- [ ] `evals/self-test.sh` proves a routing row that loses its `libra-` prefix
+- [x] `bash scripts/test.sh` exits 0 and prints the six green lines.
+- [x] `evals/self-test.sh` proves a routing row that loses its `libra-` prefix
   turns `evals/run.sh` red.
-- [ ] `evals/run.sh` asserts that every skill directory appears once in
+- [x] `evals/run.sh` asserts that every skill directory appears once in
   `routing.md`, and that `libra-build` names `libra-verify-work`,
   `libra-change-review`, `libra-ship` and `PASS <sha>`.
-- [ ] `evals/run.sh` asserts the TDD red line, the incremental commit and tick,
+- [x] `evals/run.sh` asserts the TDD red line, the incremental commit and tick,
   the subagent `Touches:` quote, and the root-cause guard red on the parent.
-- [ ] `evals/run.sh` asserts the change-review authorization and secret lens, and
+- [x] `evals/run.sh` asserts the change-review authorization and secret lens, and
   the incremental expand, backfill and contract steps.
-- [ ] `bash evals/skills/run.sh --inventory` prints `OK` for the new build case.
+- [x] `bash evals/skills/run.sh --inventory` prints `OK` for the new build case.
 
 ## Out of scope
 
