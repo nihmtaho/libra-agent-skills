@@ -21,6 +21,8 @@ The git policy is executable now, not only written down.
 ### Changed
 - `libra-git-workflow-and-versioning` points `docs/GIT.md` at `docs/RELEASE.md`
   when the project has that file.
+- every change now lands through a short branch and a PR into `main`, including
+  docs and config; the direct-commit exception is removed.
 
 ## [0.3.5] - 2026-12-12
 

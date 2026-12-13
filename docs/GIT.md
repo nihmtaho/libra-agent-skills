@@ -1,6 +1,6 @@
 ---
 title: How this repository uses git
-updated: 2026-11-18
+updated: 2026-12-13
 ---
 # How this repository uses git
 
@@ -12,14 +12,13 @@ this repository records its own choices.
 
 Trunk-based. `main` is the only long-lived branch and it is always releasable.
 
-A **documentation or configuration commit may go straight to `main`** when it
-changes no behaviour and needs no review: a typo, a README count, a task file.
-Anything that changes behaviour — a skill rule, a script, an eval — lands on a
-short branch named `<type>/<slug>` and is merged the same day.
+**Every change lands through a short branch and a pull request into `main`**,
+including documentation, configuration and task files. No direct commit to
+`main`, and this repository never adds the guard's allow marker.
 
-The exception above is deliberate and is recorded here rather than assumed. It
-was decided in [ADR-0003](adr/0003-direct-commits-need-a-recorded-exception.md),
-together with the reason both extremes were rejected.
+The rule was decided in [ADR-0008](adr/0008-every-change-through-a-pr.md) and
+supersedes the direct-commit exception in
+[ADR-0003](adr/0003-direct-commits-need-a-recorded-exception.md).
 
 ## Merge policy
 
@@ -27,10 +26,12 @@ The decision follows the branch's commits, not preference:
 
 | The branch's commits | Merge as |
 |---|---|
-| each one passes `bash scripts/test.sh` | fast-forward, so `main` stays a straight line |
-| any of them is a work in progress or does not pass | squash first, then fast-forward |
+| each one passes `bash scripts/test.sh` | fast-forward after the PR passes, so `main` stays a straight line |
+| any of them is a work in progress or does not pass | squash before review, then fast-forward |
 
-This repository has no merge commits before 2026-11-18 and keeps it that way.
+A PR is the only door to `main`. A required check or review is the gate; never
+bypass it with `--admin`. This repository has no merge commits before 2026-11-18
+and keeps it that way.
 
 A review verdict is bound to a sha. Any rebase or squash after a `PASS` voids it,
 so clean history **before** asking for review and never after.
