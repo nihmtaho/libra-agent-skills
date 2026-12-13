@@ -4,6 +4,8 @@ updated: 2026-11-18
 ---
 # A direct commit needs a recorded exception, and one commit is judged
 
+> Superseded by [ADR-0008](0008-every-change-through-a-pr.md) on 2026-12-13.
+
 ## Context
 The Build phase already commits, and the git decisions around those commits were
 owned by nobody: which branching model, which merge policy, which version scheme,

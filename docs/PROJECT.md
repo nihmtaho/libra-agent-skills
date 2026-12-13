@@ -70,6 +70,7 @@ updated: 2026-12-13
 | the two-week field test on three projects | running | first lines in: 2 of 3 `libra-project-status` runs were wrong | [plan](plans/2026-11-21_field-test.md) |
 | `libra-` prefixed skill names | done | | [spec](specs/libra-prefixed-skill-names.md) · [task](tasks/libra-prefixed-skill-names.md) · [adr](adr/0004-prefix-every-skill-name.md) |
 | plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · [task](tasks/plugin-distribution.md) · [plan](plans/2026-11-25_plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
+| every change lands through a PR into `main` | done | | [git](GIT.md) · [adr](adr/0008-every-change-through-a-pr.md) |
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
@@ -80,7 +81,8 @@ updated: 2026-12-13
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
 - [ADR-0002](adr/0002-four-define-skills-and-constraints-md.md) — `libra-spec-driven-development` replaces `write-spec`; the quality bar lives in `docs/CONSTRAINTS.md`.
-- [ADR-0003](adr/0003-direct-commits-need-a-recorded-exception.md) — a direct commit to the default branch needs a recorded exception in `docs/GIT.md`; a single commit is judged, and the merge policy follows the commits.
+- [ADR-0003](adr/0003-direct-commits-need-a-recorded-exception.md) — a direct commit to the default branch needs a recorded exception in `docs/GIT.md`; a single commit is judged, and the merge policy follows the commits. Superseded by ADR-0008.
+- [ADR-0008](adr/0008-every-change-through-a-pr.md) — every change, including docs and config, lands through a short branch and a PR into `main`; no direct commits and no allow marker in this repository.
 - [ADR-0004](adr/0004-prefix-every-skill-name.md) — every skill name carries the `libra-` prefix, and a check enforces it; a per-tool reserved-name list is rejected because it goes stale.
 - [ADR-0005](adr/0005-plugin-distribution-before-the-prune.md) — 0.3.0 ships one plugin package and two deterministic guardrails; the prune and the two judgement guardrails move to 0.4.0.
 - [ADR-0006](adr/0006-release-rules-doc.md) — every project records its release rules in `docs/RELEASE.md`; `libra-release` reads them, asks when the file is missing, and never assumes this repository's places.
