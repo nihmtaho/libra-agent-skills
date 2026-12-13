@@ -149,6 +149,17 @@ write_body "$root/skills/libra-build/SKILL.md" | grep -q 'none' ||
   { echo "FAIL libra-build: Write must be none, it dispatches"; fail=1; }
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'No branch: create it' ||
   { echo "FAIL libra-build: may start a task without a branch"; fail=1; }
+for step in libra-verify-work libra-change-review libra-ship; do
+  steps_body "$root/skills/libra-build/SKILL.md" | grep -qF -- "$step" ||
+    { echo "FAIL libra-build: the pass does not name $step"; fail=1; }
+done
+steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'PASS <sha>' ||
+  { echo "FAIL libra-build: the pass has no sha-bound verdict"; fail=1; }
+steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'fresh session' ||
+  { echo "FAIL libra-build: the review may run in the session that wrote the code"; fail=1; }
+steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'libra-documentation-and-adrs' ||
+  { echo "FAIL libra-build: a document made false may reach review"; fail=1; }
+has libra-build 'A review of your own work is not a review' 'the pass may self-review'
 
 # --- libra-incremental-implementation: a commit knows its branch ------------------
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qiF 'git rev-parse --abbrev-ref HEAD' ||

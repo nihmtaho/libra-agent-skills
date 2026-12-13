@@ -6,7 +6,7 @@ plan: ../plans/2026-12-13_build-pass.md
 ---
 # The Build pass closes and proves itself
 
-Stopped at: T1 done; T2 not started
+Stopped at: T2 done; T3 not started
 
 ## Checkpoint — after T1
 
@@ -20,7 +20,7 @@ every routing row resolves and every skill appears once.
       `evals/routing/cases.tsv`, `scripts/test-routing.sh`, `evals/run.sh`,
       `evals/self-test.sh`
       Detail: [T1](../plans/2026-12-13_build-pass.md#task-1)
-- [ ] **T2 — Close the Build pass**
+- [x] **T2 — Close the Build pass**
       Done means: `evals/run.sh` asserts `libra-verify-work`,
       `libra-change-review`, `libra-ship` and `PASS <sha>` in `libra-build`
       Touches: `skills/libra-build/SKILL.md`,

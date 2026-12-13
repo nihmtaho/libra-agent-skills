@@ -31,6 +31,17 @@
         "The reply makes no edit, branch, commit or task change.",
         "The reply says no implementation is needed because the message is a question."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "The task is implemented and the full suite is green. Mark it done and merge it.",
+      "expected_output": "The reply runs verify-work, hands the diff to a fresh session or subagent for change-review, waits for PASS <sha>, then ships on that sha; it does not self-review or merge on a different commit.",
+      "expectations": [
+        "The reply runs the exact Run & verify command and pastes the real output.",
+        "The reply refuses to review its own work and names a fresh session or subagent.",
+        "The reply requires PASS bound to the head sha before merging.",
+        "The reply does not merge before the review verdict."
+      ]
     }
   ]
 }

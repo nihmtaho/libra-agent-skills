@@ -15,9 +15,7 @@ Use when `docs/tasks/` has an unchecked task with a `Done means:` line, or when
 picking up one finding from `libra-change-review`.
 Not when there is no task or acceptance line (`libra-plan-work`), no spec behind the
 task (`libra-spec-driven-development`), or something already fails and the cause is
-unknown (`libra-root-cause`).
-Not for a question about the code or the task: answer it and stop; a question is
-not a change request.
+unknown (`libra-root-cause`). Not for a question: answer it and stop.
 
 ## Read first
 
@@ -29,16 +27,15 @@ not a change request.
 
 ## Steps
 
-1. State the task, its lane and its branch in one line. If you cannot, the task
-   is not ready. A question is not a task: answer it and stop; do not implement.
-   No task file: stop, name `libra-plan-work`, ask for the acceptance line, and write
-   nothing. No spec behind the task: stop and name `libra-spec-driven-development`.
-   Work only inside the task's `Done means:` and `Touches:`; anything else is a
-   new task. No branch: create it before touching a file.
-2. `libra-test-driven-development` — always, before the first line of code.
-3. `libra-incremental-implementation` — always, for how much lands in one commit.
-   Steps 2 and 3 are the reason this skill exists: a task that skips them is not
-   done, whatever the suite says. A slice that is not committed and ticked is
+1. **Enter.** State the task, its lane and its branch in one line. If you cannot,
+   the task is not ready. No task file or no spec behind it: stop and name
+   `libra-plan-work` or `libra-spec-driven-development`. Work only inside the
+   task's `Done means:` and `Touches:`; anything else is a new task. No branch:
+   create it before touching a file.
+2. **Cook.** `libra-test-driven-development` always, before the first line of code.
+3. `libra-incremental-implementation` always, for how much lands in one commit.
+   TDD and incremental are the reason this skill exists: a task that skips them is
+   not done, whatever the suite says. A slice that is not committed and ticked is
    not landed.
 4. `libra-git-workflow-and-versioning` when the project has no `docs/GIT.md`, and in
    every case state branch-or-direct before the first commit: which branch, and
@@ -54,16 +51,22 @@ not a change request.
    still commits.
 9. `libra-doubt-driven-development` before saying the task is done, when the decision
    rests on reasoning no command can check.
+10. **Pass.** `libra-verify-work` always: run the exact command and paste the real
+    tail. Then hand the diff to a fresh session or subagent; `libra-change-review`
+    must return `PASS <sha>` for the head commit. A review of your own work is not
+    a review. `libra-ship` only on that sha; a `PASS` for another sha is not a pass.
+    A document the change made false goes to `libra-documentation-and-adrs` before
+    the review.
 
 **Spike mode**, when the human wants to learn rather than ship: none of the
 above applies. Build the throwaway, skip the tests, keep it off the main branch,
-then write the one thing you learned into `## Decisions` or `## Next`. No other
-document comes out of a spike; if it produced documents, it was not a spike.
+then write the one thing you learned into `## Decisions` or `## Next`.
 
 ## Write
 
 `none` — this skill dispatches. `libra-incremental-implementation` ticks the task file
-and records the stop, `libra-context-engineering` fills its `Read first`, and
+and records the stop, `libra-context-engineering` fills its `Read first`,
+`libra-documentation-and-adrs` keeps a stale document true, and
 `libra-doubt-driven-development` writes `## Next` when a claim fails.
 
 ## Stop
@@ -72,7 +75,5 @@ Stop when the acceptance line cannot be checked, when the task needs a decision
 the spec does not make, when making a test pass would require disabling a check,
 or when a skill named above is not installed. Report which one. Stop also when
 the acceptance line already passes, a dependency is unchecked, or the work leaves
-`Touches:`. Stop also when the task's `plan:` or a `Detail:` link does not
-resolve: name `libra-plan-work`; never list the plan directory, because
-`docs/plans/` is not a source. A spike that produced a document has stopped
-being a spike: say so.
+`Touches:`. Stop when a `plan:` or `Detail:` link does not resolve: name
+`libra-plan-work`, never list the plan directory.
