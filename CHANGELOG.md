@@ -27,6 +27,13 @@ skill.
 - `libra-documentation-and-adrs` is named before the review when a change makes a
   document false; `libra-failure-guardrails` follows a class that returned twice.
 
+### Fixed
+- `libra-git-workflow-and-versioning` shipped a `commit-msg` that never looked at
+  the trailer, so `Co-Authored-By:` landed in two projects. It now blocks AI
+  attribution, refuses a body, a task ID and a subject over 72 characters, and
+  `pre-commit` refuses `main`. The skill also ships `templates/git.md`, the shape
+  of `docs/GIT.md`, and this repository runs those hooks itself.
+
 ## [0.4.0] - 2026-12-13
 
 Thirty skills, a git policy that runs as `.githooks/`, and two judgement checks

@@ -1,0 +1,32 @@
+#!/usr/bin/env sh
+# pre-commit: refuse the default branch, then run the project's own check.
+# Override the branch guard once with:  ALLOW_MAIN=1 git commit ...
+# Bypass everything once with:         git commit --no-verify
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+# A branch with no commit yet is not a default branch anybody can protect.
+if git rev-parse --verify --quiet HEAD >/dev/null; then
+  branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || echo "")
+  case "$branch" in
+    main|master)
+      if [ "${ALLOW_MAIN:-0}" != "1" ]; then
+        echo "pre-commit: refusing to commit on '$branch'." >&2
+        echo "Create a branch first, or set ALLOW_MAIN=1 to override." >&2
+        exit 1
+      fi ;;
+  esac
+fi
+
+if [ -f scripts/test.sh ]; then
+  exec bash scripts/test.sh
+fi
+if [ -f scripts/check.sh ]; then
+  exec bash scripts/check.sh
+fi
+if [ -f package.json ] && grep -q '"test"[[:space:]]*:' package.json; then
+  exec npm test
+fi
+
+echo "pre-commit: no scripts/test.sh, scripts/check.sh or npm test; nothing run"

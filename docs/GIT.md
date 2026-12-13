@@ -45,12 +45,18 @@ gate checks; this page keeps the git policy only.
 ## Commit format
 
 Conventional Commits: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
-`build`, `ci`, `chore`, `revert`; an optional `(scope)`; `!` or a
-`BREAKING CHANGE:` footer for a break. The subject is imperative, lower case, and
-has no trailing period. A body is allowed only when the why is not obvious.
+`build`, `ci`, `chore`, `revert`; an optional lower-case `(scope)`; `!` or a
+`BREAKING CHANGE:` footer for a break. The subject is imperative, lower case, at
+72 characters or fewer, with no trailing period and no task ID. The header is the
+whole message: a `BREAKING CHANGE:` footer may follow it, and a body is refused.
 
-Never a co-author line or an AI signature unless this repository or the platform
-requires one. That is a format convention, not a claim about who wrote what, and
-the human who commits is the author of record. It matches the global `git-commit`
-convention, so an agent obeying either one satisfies both — except where a
-platform requires a trailer, where the platform's rule wins.
+Never a co-author line or an AI signature. That is a format convention, not a
+claim about who wrote what, and the human who commits is the author of record:
+`.githooks/commit-msg` refuses the line, whatever its case.
+
+## Hooks
+
+`.githooks/` carries the shipped `commit-msg` and `pre-commit`; a clone runs
+`git config core.hooksPath .githooks` once. `pre-commit` refuses `main`, then
+runs `bash scripts/test.sh`. An emergency keeps `git commit --no-verify`, and it
+is recorded in the PR rather than used quietly.

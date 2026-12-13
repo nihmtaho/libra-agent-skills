@@ -28,7 +28,8 @@ updated: 2026-12-13
 - `skills/libra-bootstrap-project/references/` — the `AGENTS.md` template and the old-repo rebuild steps.
 - `skills/libra-start/references/routing.md` — the full routing table behind the classifier.
 - `skills/libra-git-workflow-and-versioning/references/branch-protection.md` — checks, reviews, rulesets and auto-merge.
-- `skills/libra-git-workflow-and-versioning/templates/githooks/` — the two hooks copied into `.githooks/`; `commit-msg` enforces the format, `pre-commit` runs the project's check.
+- `skills/libra-git-workflow-and-versioning/templates/githooks/` — the two hooks copied into `.githooks/`; `commit-msg` blocks an AI trailer and enforces the format, `pre-commit` refuses `main` and runs the project's check.
+- `skills/libra-git-workflow-and-versioning/templates/git.md` — the shape of `docs/GIT.md`: the four decisions, the commit format, the hooks and the check.
 - `skills/libra-github/templates/workflow.yml` — the Actions workflow the GitHub suite copies; the check command is the project's own.
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
 - `scripts/check.sh` — the skill contract (frontmatter, length, headings, forbidden tokens, empty sections); changing a rule here changes it for all 30 skills.
@@ -60,7 +61,7 @@ updated: 2026-12-13
 | the release skill | done | | [spec](specs/release-skill.md) |
 | the Build phase skills (nine behind one dispatcher) | done | | [spec](specs/build-phase-skills.md) · [task](tasks/build-phase-skills.md) |
 | the git workflow skill and the recorded exception | done | | [spec](specs/git-workflow-skill.md) · [adr](adr/0003-direct-commits-need-a-recorded-exception.md) |
-| the `.githooks/` templates that enforce the git policy | done | | [spec](specs/git-hooks.md) · [task](tasks/git-hooks.md) |
+| the `.githooks/` templates and the `docs/GIT.md` template that enforce the git policy | done | | [spec](specs/git-hooks.md) · [task](tasks/git-hooks.md) |
 | the evals stop passing on an inverted rule | done | | [evals](../evals/README.md) |
 | reading Office documents | done | | [spec](specs/office-docs.md) |
 | github distribution | done | | [readme](../README.md) |
@@ -91,9 +92,11 @@ updated: 2026-12-13
 - [ADR-0009](adr/0009-build-pass-closes-with-evidence.md) — the Build pass closes through verify, a fresh review and a sha-bound ship; evidence lives in the commit, the task box and the dispatch, not a new run log.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
+- On 2026-12-13 the owner chose the `libra-kotoba` hook over the shipped one, after a `Co-Authored-By:` trailer landed in `washi-tasks`: the hook blocks AI attribution, the header is the whole message apart from a `BREAKING CHANGE:` footer, `pre-commit` refuses the default branch, and the plugin ships `templates/git.md` for `docs/GIT.md`.
 - On 2026-12-13 the owner removed the 0.4.0 prune and ordered the two judgement guardrails, Phase B and the `docs/RELEASE.md` pointer, with the release waiting for a PR review.
 
 ## Next
-1. Review the [two-week field test](plans/2026-11-21_field-test.md); the prune is removed, so it no longer blocks.
-2. Start the next full per-skill live run; the release-rules cases 6-8 are 3/3, and most of the other 60 cases still have one sample or none.
-3. Decide the `0.5.0` release: the Build pass is under `Unreleased`; bump the version, write the changelog section, tag, publish npm and the GitHub release.
+1. Re-run `libra-git-workflow-and-versioning` in `washi-tasks` and `libra-kotoba` so both pick up the fixed hook; `washi-tasks/.githooks/commit-msg` is a broken merge with dead variables.
+2. Review the [two-week field test](plans/2026-11-21_field-test.md); the prune is removed, so it no longer blocks.
+3. Start the next full per-skill live run; the release-rules cases 6-8 are 3/3, and most of the other 60 cases still have one sample or none.
+4. Decide the `0.5.0` release: the Build pass is under `Unreleased`; bump the version, write the changelog section, tag, publish npm and the GitHub release.
