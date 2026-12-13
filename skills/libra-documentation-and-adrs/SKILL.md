@@ -1,9 +1,9 @@
 ---
 name: libra-documentation-and-adrs
-description: Find documentation that no longer matches the code and decide what needs an ADR. Use when docs may be stale, or when a change needs a durable record.
+description: 🟧 Find documentation that no longer matches the code and decide what needs an ADR. Use when docs may be stale, or when a change needs a durable record.
 ---
 
-# libra-documentation-and-adrs
+# 🟧 libra-documentation-and-adrs
 
 A document is a claim about code at a moment. This skill finds the claims that
 have expired and either corrects them or records the decision that made them

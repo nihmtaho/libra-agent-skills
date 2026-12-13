@@ -6,6 +6,17 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 fail=0
 shopt -s nullglob
 
+# A group's marker is shown to a human in two places and defined in one:
+# lib/groups.mjs. A skill that moves group without both markers fails here.
+group_badges=$(awk '
+  /^export const GROUP_OF/ { section = 1; next }
+  /^export const GROUP_COLOR/ { section = 2; next }
+  /^}/ { section = 0 }
+  section == 1 && /^  "/ { id = $1; gsub(/[":,]/,"",id); g = $2; gsub(/[",]/,"",g); group_of[id] = g }
+  section == 2 && /^  [a-z"]/ { n = $1; gsub(/[":,]/,"",n); c = $2; gsub(/[",]/,"",c); colour_of[n] = c }
+  END { for (id in group_of) print id "\t" colour_of[group_of[id]] }
+' "$root/lib/groups.mjs")
+
 skill_count=0
 
 for dir in "$root"/skills/*/; do
@@ -42,6 +53,21 @@ for dir in "$root"/skills/*/; do
       fail=1
       ;;
   esac
+  badge=$(printf '%s\n' "$group_badges" | awk -F'\t' -v id="$name" '$1 == id { print $2 }')
+  # A fixture tree carries no lib/, and a skill outside the map is a skill this
+  # repo does not ship; the rule that matters is a grouped skill whose two
+  # markers drifted from the group it moved to.
+  if [ -n "$badge" ]; then
+    h1=$(grep -m1 '^# ' "$f")
+    case "$h1" in
+      "# $badge "*) ;;
+      *) echo "FAIL $name: H1 lacks the $badge marker of its group"; fail=1 ;;
+    esac
+    case "$desc" in
+      "$badge "*) ;;
+      *) echo "FAIL $name: description lacks the $badge marker of its group"; fail=1 ;;
+    esac
+  fi
   lines=$(wc -l < "$f" | tr -d ' ')
   [ "$lines" -le 80 ] || { echo "FAIL $name: $lines lines (max 80)"; fail=1; }
   for h in "## When to use" "## Read first" "## Steps" "## Write" "## Stop"; do

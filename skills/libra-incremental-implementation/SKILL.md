@@ -1,9 +1,9 @@
 ---
 name: libra-incremental-implementation
-description: Land work in thin slices that each leave the project working, behind a flag when a slice is risky. Use when a task is too big or too risky to land safely, or when a change needs a rollback path.
+description: 🟩 Land work in thin slices that each leave the project working, behind a flag when a slice is risky. Use when a task is too big or too risky to land safely, or when a change needs a rollback path.
 ---
 
-# libra-incremental-implementation
+# 🟩 libra-incremental-implementation
 
 A change that can only land whole cannot be reviewed, cannot be rolled back, and
 teaches nothing until it is done. This skill cuts it so every slice is a working

@@ -101,7 +101,7 @@ The Define lane is a funnel: a new idea, feature request or app improvement is
 interviewed first, widened only when more than one direction is alive, then its
 bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 
-### Project management
+### 🟦 Project management
 
 | Skill | What it does |
 |---|---|
@@ -116,7 +116,7 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | `libra-plan-work` | One task file per feature, with checkable acceptance |
 | `libra-context-engineering` | The smallest reading that answers the question |
 
-### Build
+### 🟩 Build
 
 | Skill | What it does |
 |---|---|
@@ -131,7 +131,7 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | `libra-root-cause` | Five steps to a root-cause fix |
 | `libra-failure-guardrails` | The cheapest guard that makes a fixed failure fail loudly instead of returning |
 
-### Review
+### 🟨 Review
 
 | Skill | What it does |
 |---|---|
@@ -139,7 +139,7 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | `libra-change-review` | SHA-bound verdict, five downgrade checks |
 | `libra-simplify-change` | Less complexity, same behavior |
 
-### Ship
+### 🟪 Ship
 
 | Skill | What it does |
 |---|---|
@@ -148,14 +148,14 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | `libra-release` | Four gates, changelog, tag, notes, verified |
 | `libra-github` | Issues, pull requests and Actions under one written policy |
 
-### Documentation
+### 🟧 Documentation
 
 | Skill | What it does |
 |---|---|
 | `libra-office-docs` | Reads Word, Excel, PDF as untrusted data |
 | `libra-documentation-and-adrs` | Finds stale docs and decides what needs an ADR |
 
-### Safety
+### 🟥 Safety
 
 | Skill | What it does |
 |---|---|

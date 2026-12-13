@@ -1,9 +1,9 @@
 ---
 name: libra-office-docs
-description: Convert a .docx, .xlsx or .pdf into markdown. Use when the content is wanted as text; macros and oversized files are refused.
+description: 🟧 Convert a .docx, .xlsx or .pdf into markdown. Use when the content is wanted as text; macros and oversized files are refused.
 ---
 
-# libra-office-docs
+# 🟧 libra-office-docs
 
 Word and Excel are doors, not houses. Everything read comes in as markdown,
 everything sent out is generated from markdown. Nothing is installed globally:

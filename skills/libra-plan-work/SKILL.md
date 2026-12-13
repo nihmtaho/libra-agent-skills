@@ -1,9 +1,9 @@
 ---
 name: libra-plan-work
-description: Cut an approved spec into three to seven ordered tasks, before any code exists. Use when the spec is accepted and implementation has not started.
+description: 🟦 Cut an approved spec into three to seven ordered tasks, before any code exists. Use when the spec is accepted and implementation has not started.
 ---
 
-# libra-plan-work
+# 🟦 libra-plan-work
 
 A plan is not a list of chores. It is the smallest set of pieces that each leave
 the project working, in an order where nothing is blocked. One feature gets one

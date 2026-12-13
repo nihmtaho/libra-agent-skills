@@ -1,9 +1,9 @@
 ---
 name: libra-decide
-description: Record a real decision as an ADR with rejected options and consequences. Use when a choice between two or more approaches will be hard to reverse, or when asked why something is built this way.
+description: 🟦 Record a real decision as an ADR with rejected options and consequences. Use when a choice between two or more approaches will be hard to reverse, or when asked why something is built this way.
 ---
 
-# libra-decide
+# 🟦 libra-decide
 
 An ADR is ten minutes that prevent a two-hour argument six months later. It
 records what was rejected, because that is what the next reader cannot recover

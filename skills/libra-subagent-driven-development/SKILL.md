@@ -1,9 +1,9 @@
 ---
 name: libra-subagent-driven-development
-description: Run independent tasks in parallel, each in a fresh context, and keep the commit with the parent. Use when two or more tasks touch disjoint files and can run without waiting for each other.
+description: 🟩 Run independent tasks in parallel, each in a fresh context, and keep the commit with the parent. Use when two or more tasks touch disjoint files and can run without waiting for each other.
 ---
 
-# libra-subagent-driven-development
+# 🟩 libra-subagent-driven-development
 
 Parallel work is a bet that the pieces do not touch. Make the bet by path, before
 dispatch, not by hope afterwards. A subagent that commits is a branch nobody

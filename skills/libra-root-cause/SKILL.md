@@ -1,9 +1,9 @@
 ---
 name: libra-root-cause
-description: Diagnose a failure whose cause is unknown, then fix the cause once. Use when a test fails, a build breaks, behavior contradicts expectation, or the request is a performance target such as 'Make this 100x faster'.
+description: 🟩 Diagnose a failure whose cause is unknown, then fix the cause once. Use when a test fails, a build breaks, behavior contradicts expectation, or the request is a performance target such as 'Make this 100x faster'.
 ---
 
-# libra-root-cause
+# 🟩 libra-root-cause
 
 Five steps, in order. The point is that the fix follows the cause, not the
 symptom, and that the same defect cannot come back quietly. A performance target

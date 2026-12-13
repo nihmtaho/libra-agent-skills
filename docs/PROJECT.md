@@ -22,7 +22,7 @@ updated: 2026-12-13
 - `adapters/opencode/index.ts` — registers the 30 skills, the `groups` filter and the four guards.
 - `adapters/pi/index.ts` — the Pi extension: the commit block, the edit block, the state warning and the markdown feedback; skills come from `pi.skills`.
 - `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the guard scripts. `edit-guard.mjs` blocks an unplanned edit; `git-guard.mjs` blocks a direct commit and warns on a stale state file.
-- `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share.
+- `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share. `groups.mjs` also holds `GROUP_COLOR`, the marker each group wears in its skills.
 - `scripts/test-plugins.sh` — parses 30 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
 - `.claude-plugin/marketplace.json` — groups the 30 skills for `npx skills add`; every skill appears exactly once.
 - `skills/libra-bootstrap-project/references/` — the `AGENTS.md` template and the old-repo rebuild steps.
@@ -78,6 +78,7 @@ updated: 2026-12-13
 | the four stress prompts and their interview gates | done | | [spec](specs/stress-prompts.md) · [plan](plans/2026-12-12_stress-prompts.md) · [evals](../evals/README.md) |
 | guardrails and the GitHub suite for 0.4.0 | done | | [spec](specs/0.4.0-guardrails.md) · [pr](https://github.com/nihmtaho/libra-agent-skills/pull/2) |
 | the Build pass closes and proves itself | done | | [spec](specs/build-pass.md) · [plan](plans/2026-12-13_build-pass.md) · [adr](adr/0009-build-pass-closes-with-evidence.md) |
+| one colour marker per skill group, on the menu and the loaded H1 | done | | [spec](specs/skill-group-colors.md) · [task](tasks/skill-group-colors.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.

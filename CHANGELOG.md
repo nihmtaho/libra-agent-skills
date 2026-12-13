@@ -8,6 +8,11 @@ The Build pass closes through an independent review, and the menu resolves every
 skill.
 
 ### Added
+- each of the six skill groups wears one colour marker — 🟦 project management,
+  🟩 build, 🟨 review, 🟪 ship, 🟧 documentation, 🟥 safety — in front of the
+  description a menu shows and on the heading a loaded skill opens with; the
+  map lives in `lib/groups.mjs` and `scripts/check.sh` fails when a skill and
+  its group disagree.
 - `libra-build` closes a task through `libra-verify-work`, an independent
   `libra-change-review` bound to the head sha, and `libra-ship` on that sha; a
   stale `PASS` does not ship.

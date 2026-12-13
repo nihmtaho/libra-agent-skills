@@ -1,9 +1,9 @@
 ---
 name: libra-source-driven-development
-description: Ground a framework or API decision in the official source, and cite the docs. Use when choosing which library to use, or when a claim about how an API behaves cannot be proved from the repository.
+description: 🟩 Ground a framework or API decision in the official source, and cite the docs. Use when choosing which library to use, or when a claim about how an API behaves cannot be proved from the repository.
 ---
 
-# libra-source-driven-development
+# 🟩 libra-source-driven-development
 
 A remembered API is a guess with good manners. Version-specific behaviour changes
 between releases, and the repository cannot tell you which version is installed

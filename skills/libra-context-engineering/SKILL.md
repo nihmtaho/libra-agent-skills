@@ -1,9 +1,9 @@
 ---
 name: libra-context-engineering
-description: Load the right information at the right moment, and drop what does not answer the question. Use when the agent is missing context, has too much to read, or a rules file must change.
+description: 🟦 Load the right information at the right moment, and drop what does not answer the question. Use when the agent is missing context, has too much to read, or a rules file must change.
 ---
 
-# libra-context-engineering
+# 🟦 libra-context-engineering
 
 A model does not fail because it knows too little; it fails because the right
 sentence was three files away and the wrong two hundred lines were at the top.

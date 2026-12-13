@@ -1,9 +1,9 @@
 ---
 name: libra-idea-refine
-description: Widen a chosen problem into a set of options, then keep one and record why the rest died. Use when, after the interview, more than one direction is still alive.
+description: 🟦 Widen a chosen problem into a set of options, then keep one and record why the rest died. Use when, after the interview, more than one direction is still alive.
 ---
 
-# libra-idea-refine
+# 🟦 libra-idea-refine
 
 Widen first, or you will polish the first idea. Narrow second, or you will ship a
 list. The output is one direction, the options it beat, and the assumption that

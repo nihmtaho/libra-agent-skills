@@ -1,9 +1,9 @@
 ---
 name: libra-git-workflow-and-versioning
-description: Decide the branching model, the merge policy, the version scheme and the commit format before they are needed. Use when a project has no git policy written down, or when asking whether to squash or keep the commits.
+description: 🟪 Decide the branching model, the merge policy, the version scheme and the commit format before they are needed. Use when a project has no git policy written down, or when asking whether to squash or keep the commits.
 ---
 
-# libra-git-workflow-and-versioning
+# 🟪 libra-git-workflow-and-versioning
 
 Four decisions every project makes anyway, and most make by accident. Written
 down once, they stop being a discussion at every merge.

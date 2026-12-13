@@ -1,9 +1,9 @@
 ---
 name: libra-github
-description: Set up GitHub issues, pull requests and Actions so the repository follows one written policy. Use when a project uses GitHub and its issue, PR or CI habits are undocumented.
+description: 🟪 Set up GitHub issues, pull requests and Actions so the repository follows one written policy. Use when a project uses GitHub and its issue, PR or CI habits are undocumented.
 ---
 
-# libra-github
+# 🟪 libra-github
 
 GitHub is three surfaces with one policy each: issues say what is being done,
 pull requests carry the evidence, Actions run the gate. This skill writes the

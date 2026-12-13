@@ -1,9 +1,9 @@
 ---
 name: libra-simplify-change
-description: Remove complexity while keeping behavior identical. Use when code works but is harder to read, change or extend than it should be, when asked to clean up a change, or when asked to delete half the codebase without breaking anything.
+description: 🟨 Remove complexity while keeping behavior identical. Use when code works but is harder to read, change or extend than it should be, when asked to clean up a change, or when asked to delete half the codebase without breaking anything.
 ---
 
-# libra-simplify-change
+# 🟨 libra-simplify-change
 
 Less code, same behavior, proven by the same tests. Understanding why something
 exists comes before deciding it should not. A bulk deletion is the same rule at

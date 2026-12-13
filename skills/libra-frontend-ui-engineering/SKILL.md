@@ -1,9 +1,9 @@
 ---
 name: libra-frontend-ui-engineering
-description: Build a screen from components, one design system and one state model, and make it work at every width and for every keyboard. Use when building or changing a component, a responsive layout, or an accessibility (a11y) fix.
+description: 🟩 Build a screen from components, one design system and one state model, and make it work at every width and for every keyboard. Use when building or changing a component, a responsive layout, or an accessibility (a11y) fix.
 ---
 
-# libra-frontend-ui-engineering
+# 🟩 libra-frontend-ui-engineering
 
 A screen is three decisions, not one: what it is made of, where its truth lives,
 and who can use it. Made separately, in that order, each stays cheap. Made

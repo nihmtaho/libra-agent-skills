@@ -1,9 +1,9 @@
 ---
 name: libra-constraint-driven-development
-description: Set the quality bar in `CONSTRAINTS.md` before work starts, and catch a check weakened to make the build pass. Use when a project has no bar written down, or when a test, lint rule or threshold changed to get green.
+description: 🟦 Set the quality bar in `CONSTRAINTS.md` before work starts, and catch a check weakened to make the build pass. Use when a project has no bar written down, or when a test, lint rule or threshold changed to get green.
 ---
 
-# libra-constraint-driven-development
+# 🟦 libra-constraint-driven-development
 
 A green build proves the checks passed, not that they were the right checks. This
 skill writes the bar down before the work, and reads the diff for the ways it can

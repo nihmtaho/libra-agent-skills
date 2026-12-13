@@ -1,9 +1,9 @@
 ---
 name: libra-failure-guardrails
-description: Add the cheapest guard that stops a fixed failure from returning. Use when a bug was fixed and needs a regression test, or when the same mistake keeps coming back.
+description: 🟩 Add the cheapest guard that stops a fixed failure from returning. Use when a bug was fixed and needs a regression test, or when the same mistake keeps coming back.
 ---
 
-# libra-failure-guardrails
+# 🟩 libra-failure-guardrails
 
 A fix removes today's symptom. A guard makes the next occurrence fail loudly
 instead of reaching a human. The cheapest guard that catches the class wins.

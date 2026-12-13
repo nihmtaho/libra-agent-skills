@@ -1,9 +1,9 @@
 ---
 name: libra-api-and-interface-design
-description: Write the contract before the handler — shapes, errors, versioning, validation at the boundary. Use when adding an endpoint or changing an API, a response shape or an error format.
+description: 🟩 Write the contract before the handler — shapes, errors, versioning, validation at the boundary. Use when adding an endpoint or changing an API, a response shape or an error format.
 ---
 
-# libra-api-and-interface-design
+# 🟩 libra-api-and-interface-design
 
 Callers build on what they observe, not on what you meant. A contract written
 before the code is the only moment you get to choose what they can depend on.

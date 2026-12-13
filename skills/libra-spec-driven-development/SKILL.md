@@ -1,9 +1,9 @@
 ---
 name: libra-spec-driven-development
-description: Write the spec before the code — goal, structure, code style, test plan and scope limit. Use when the direction is chosen and the next action would be opening an editor.
+description: 🟦 Write the spec before the code — goal, structure, code style, test plan and scope limit. Use when the direction is chosen and the next action would be opening an editor.
 ---
 
-# libra-spec-driven-development
+# 🟦 libra-spec-driven-development
 
 The spec is the contract the code will be judged against, so it is written before
 the first line of code and it names the checks that will prove it. A spec that
