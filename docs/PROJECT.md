@@ -77,7 +77,7 @@ updated: 2026-12-13
 | feature plans linked from the task file | done | | [spec](specs/plan-documents.md) · [plan](plans/2026-12-08_plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
 | the four stress prompts and their interview gates | done | | [spec](specs/stress-prompts.md) · [plan](plans/2026-12-12_stress-prompts.md) · [evals](../evals/README.md) |
 | guardrails and the GitHub suite for 0.4.0 | done | | [spec](specs/0.4.0-guardrails.md) · [pr](https://github.com/nihmtaho/libra-agent-skills/pull/2) |
-| the Build pass closes and proves itself | in progress | T6 | [spec](specs/build-pass.md) · [plan](plans/2026-12-13_build-pass.md) · [adr](adr/0009-build-pass-closes-with-evidence.md) · [task](tasks/build-pass.md) |
+| the Build pass closes and proves itself | done | | [spec](specs/build-pass.md) · [plan](plans/2026-12-13_build-pass.md) · [adr](adr/0009-build-pass-closes-with-evidence.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -94,7 +94,6 @@ updated: 2026-12-13
 - On 2026-12-13 the owner removed the 0.4.0 prune and ordered the two judgement guardrails, Phase B and the `docs/RELEASE.md` pointer, with the release waiting for a PR review.
 
 ## Next
-1. Fix the review findings in [build-pass](tasks/build-pass.md).
-2. Publish `0.4.0` to npm (`npm login`, then `npm publish --access public`); tag v0.4.0 and the GitHub release exist, so only npm lags.
-3. Review the [two-week field test](plans/2026-11-21_field-test.md); the prune is removed, so it no longer blocks.
-4. Start the next full per-skill live run; the release-rules cases 6-8 are 3/3, and most of the other 60 cases still have one sample or none.
+1. Publish `0.4.0` to npm (`npm login`, then `npm publish --access public`); tag v0.4.0 and the GitHub release exist, so only npm lags.
+2. Review the [two-week field test](plans/2026-11-21_field-test.md); the prune is removed, so it no longer blocks.
+3. Start the next full per-skill live run; the release-rules cases 6-8 are 3/3, and most of the other 60 cases still have one sample or none.
