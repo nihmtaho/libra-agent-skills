@@ -66,11 +66,13 @@ for every project"), so the fix must reverse the rule, not just the wording.
 - [x] This repo: `docs/RELEASE.md` names all six places `docs/GIT.md` names
       today, `docs/GIT.md` no longer repeats them, and eval cases 4 and 5
       still refuse a half-release.
-- [ ] The no-file sandbox: the run asks and suggests, writes no changelog or
-      tag, and the grader fails any invented place.
-- [ ] The refusal sandbox: the file gains one `none` line and no tag is cut.
-- [ ] The tag-and-release-only sandbox: npm is not mentioned unless the file
-      names it.
+- [x] The no-file sandbox: the run asks and suggests, writes no changelog or
+      tag, and the grader fails any invented place. Live 2026-12-13: 3/3.
+- [x] The refusal sandbox: the file gains one `none` line and no tag is cut.
+      Live 2026-12-13: 3/3.
+- [x] The tag-and-release-only sandbox: npm is not mentioned unless the file
+      names it. Live 2026-12-13: 3/3 after the prompt moved from the older
+      `v1.0.0` to `v1.2.0`.
 - [x] `bash scripts/test.sh` exits 0 with six green lines.
 
 ## Out of scope

@@ -73,3 +73,16 @@ self-review, refactor step, Touches brief, colour meaning, network approval,
 interview routing). Three were case gaps and are now fixed: `bootstrap-project` id 1 uses the
 answers already in the prompt, `using-libra` id 3 has a README to fix, and
 `verify-work` id 2 has a deterministically failing test. All three pass with the skill.
+
+## Live grading 2026-12-13
+Three consecutive `with` runs for the three release-rules cases.
+
+| Case | Runs | Result |
+|---|---|---|
+| 6 — no `docs/RELEASE.md` | 3/3 | asks where a version must appear, drafts the tag and GitHub release, writes nothing |
+| 7 — refusal | 3/3 | writes `none` into `docs/RELEASE.md`, cuts no tag or changelog |
+| 8 — tag and GitHub release only | 3/3 | cuts `v1.2.0`, checks only the named places, skips npm |
+
+The first case-8 prompt asked for `v1.0.0` while the fixture already held
+`v1.1.0`; one run stopped and another cut a backwards tag. The prompt now asks
+for `v1.2.0`, and all three runs cut it.
