@@ -144,3 +144,16 @@ ticked spec, the feature row and the removed task file.
 3. Set the feature row to `done`, link the spec, plan and ADR, and update `Next`.
 4. Delete `docs/tasks/build-pass.md` and run `bash scripts/test.sh` on the final
    commit.
+
+<a id="task-6"></a>
+### Task 6: Pin the review findings
+
+**Interfaces:** Consumes: the review's two blocking findings. Produces: three new
+assertions and two mutations that prove they can fail.
+
+1. Add `authorization on every new path` and `no secret in the diff or a log` to
+   the change-review assertions.
+2. Add `switch reads` and `contract (drop)` to the incremental assertions.
+3. Add `breaks` cases to `evals/self-test.sh` for the removed authorization line
+   and the removed contract step.
+4. Run `bash evals/run.sh`, `bash evals/self-test.sh` and `bash scripts/test.sh`.

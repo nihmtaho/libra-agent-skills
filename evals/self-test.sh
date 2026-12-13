@@ -61,5 +61,11 @@ breaks "routing row loses its prefix" \
 breaks "routing table omits a skill" \
   "sed '/| libra-github |/d' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
 
+breaks "security lens removed" \
+  "sed 's/authorization on every new path, //' skills/libra-change-review/SKILL.md > x && mv x skills/libra-change-review/SKILL.md"
+
+breaks "migration contract removed" \
+  "sed 's/, then contract (drop) in a later slice//' skills/libra-incremental-implementation/SKILL.md > x && mv x skills/libra-incremental-implementation/SKILL.md"
+
 [ "$bad" -eq 0 ] && echo "self-test passed"
 exit "$bad"

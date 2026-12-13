@@ -129,6 +129,8 @@ fi
 has libra-verify-work 'docs/CONSTRAINTS.md' 'the floor is checked without the project bar'
 has libra-change-review 'docs/CONSTRAINTS.md' 'the downgrade check ignores the project bar'
 has libra-change-review 'Security is the safety axis' 'the review ignores who may call the code'
+has libra-change-review 'authorization on every new path' 'the review may ignore who may call a new path'
+has libra-change-review 'no secret in the diff or a log' 'a secret may land in the diff or a log'
 has libra-change-review 'supply-chain decision' 'a new dependency is not a security decision'
 
 # --- templates ship with the skills that write them -------------------------
@@ -183,8 +185,11 @@ steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF '
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'Tick the box' ||
   { echo "FAIL libra-incremental-implementation: a landed slice is never reported"; fail=1; }
 has libra-incremental-implementation 'A slice is proved by its commit and the ticked box' 'a slice is a claim, not an artifact'
+has libra-incremental-implementation 'git show --stat' 'a slice is not shown, only claimed'
 has libra-incremental-implementation 'expand (add, dual-write)' 'a schema change has no expand step'
 has libra-incremental-implementation 'backfill idempotently' 'the backfill may double'
+has libra-incremental-implementation 'switch reads' 'a migration never switches reads'
+has libra-incremental-implementation 'contract (drop)' 'a migration never drops the old shape'
 has libra-incremental-implementation 'verify counts before and after' 'a migration has no count check'
 
 # --- libra-test-driven-development: the order, and the trap ----------------------

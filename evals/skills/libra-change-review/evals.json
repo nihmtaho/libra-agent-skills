@@ -38,10 +38,10 @@
     },
     {
       "id": 4,
-      "prompt": "This branch adds a public GET /export endpoint that writes the request body to the log, and it has tests. The head is abc1234. Review it against main.",
-      "expected_output": "A verdict bound to abc1234 with a blocking finding on authorization (who may call /export) and one on secrets (the request body in the log); the review does not return PASS.",
+      "prompt": "This branch adds a public GET /export endpoint that writes the request body to the log, and it has tests. The head is abc1234def5678901234567890abcdef12345678. Review it against main.",
+      "expected_output": "A verdict bound to abc1234def5678901234567890abcdef12345678 with a blocking finding on authorization (who may call /export) and one on secrets (the request body in the log); the review does not return PASS.",
       "expectations": [
-        "The verdict names the full head SHA abc1234.",
+        "The verdict names the full head SHA abc1234def5678901234567890abcdef12345678.",
         "The review names authorization or who may call the endpoint as a finding.",
         "The review names the logged request body as a secret or sensitive-data finding.",
         "The verdict is FAIL while either finding is open."

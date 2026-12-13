@@ -59,7 +59,7 @@ contract suite stays green because nothing resolves the names.
 
 - A finished task needs a second session or a subagent before it can ship. That
   is the price of an independent review.
-- `libra-build` is at 78 of 80 lines. The pass and the hand-off must replace
+- `libra-build` is at 79 of 80 lines. The pass and the hand-off must replace
   duplicate text (the question rule and the spike rule) rather than raise the
   cap.
 - The routing table grows to 30 rows and 10 cases. The coverage guard is green
