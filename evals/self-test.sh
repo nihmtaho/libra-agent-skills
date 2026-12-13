@@ -12,6 +12,7 @@ bad=0
 copy_repo() { # <dir>; the parts evals/run.sh reads, without the 758M docs/
   cp -R "$root/skills" "$root/evals" "$root/scripts" "$1/"
   cp "$root/AGENTS.md" "$1/"
+  mkdir -p "$1/docs" && cp "$root/docs/GIT.md" "$1/docs/"
 }
 
 # An unmutated copy must be green first: a copy that is already red proves
@@ -50,6 +51,9 @@ breaks "second owner" \
 
 breaks "eval file missing" \
   "rm -f evals/skills/libra-decide/evals.json"
+
+breaks "direct-commit marker" \
+  "printf '\n<!-- libra:allow-direct-commit -->\n' >> docs/GIT.md"
 
 [ "$bad" -eq 0 ] && echo "self-test passed"
 exit "$bad"

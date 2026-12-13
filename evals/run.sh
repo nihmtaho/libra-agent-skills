@@ -117,6 +117,14 @@ for artifact in 'docs/specs/' 'docs/ideas/' 'docs/CONSTRAINTS.md' 'docs/GIT.md';
     { echo "FAIL ownership: $artifact has $count owners: $(printf '%s' "$names" | tr '\n' ' ')"; fail=1; }
 done
 
+# --- this repository forbids the direct-commit marker ----------------------
+# The marker exists for other projects. In this repository every change goes
+# through a PR, so its presence would silently reopen direct commits.
+if [ -f "$root/docs/GIT.md" ] && grep -qF '<!-- libra:allow-direct-commit -->' "$root/docs/GIT.md"; then
+  echo "FAIL docs/GIT.md: the direct-commit marker defeats the PR-only policy"
+  fail=1
+fi
+
 # --- the bar is read where it is enforced -----------------------------------
 has libra-verify-work 'docs/CONSTRAINTS.md' 'the floor is checked without the project bar'
 has libra-change-review 'docs/CONSTRAINTS.md' 'the downgrade check ignores the project bar'
