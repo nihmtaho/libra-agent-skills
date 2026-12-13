@@ -1,6 +1,6 @@
 # libra-agent-skills
 
-Twenty-seven small skills for coding agents, built around one idea: six months
+Thirty small skills for coding agents, built around one idea: six months
 later, a human and an agent should open a project, read one file, and know
 what it is, where it stands, and what comes next.
 
@@ -10,7 +10,7 @@ as an Obsidian vault without plugins.
 
 ## Install
 
-One package, four entry points, the same 27 skills. Command Code has no plugin
+One package, four entry points, the same 30 skills. Command Code has no plugin
 runtime, so it installs the skills directly.
 
 ### Claude Code
@@ -57,14 +57,19 @@ stops.
 
 ### Guardrails
 
-The Claude Code, OpenCode and Pi plugins run two checks:
+The Claude Code, OpenCode and Pi plugins run four checks:
 
 1. after a write or edit of a `.md` file, the shipped `scripts/check-docs.sh`
    runs on that file and a FAIL goes back to the model;
 2. a `git commit` on the default branch, or a forced push to it, is blocked
-   unless `docs/GIT.md` contains `<!-- libra:allow-direct-commit -->`.
+   unless `docs/GIT.md` contains `<!-- libra:allow-direct-commit -->`;
+3. a write or edit outside `docs/` is blocked until a task with `Stopped at:`
+   not `done` and a resolving `spec:` exists; a project opts out with
+   `<!-- libra:allow-unplanned-edit -->` in `docs/PROJECT.md`;
+4. a commit that stages code while `docs/PROJECT.md` is unchanged gets one
+   warning; `<!-- libra:ignore-stale-state -->` in the state file opts out.
 
-Command Code has no hook system, so it gets the skills without the two checks.
+Command Code has no hook system, so it gets the skills without the four checks.
 
 
 **Note:** `install.sh` creates symlinks into this repo. Moving or deleting `libra-agent-skills/` breaks the installed skills. For a standalone copy:
@@ -120,6 +125,7 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.1 AA |
 | `libra-api-and-interface-design` | The contract before the handler |
 | `libra-root-cause` | Five steps to a root-cause fix |
+| `libra-failure-guardrails` | The cheapest guard that makes a fixed failure fail loudly instead of returning |
 
 ### Review
 
@@ -136,12 +142,14 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | `libra-git-workflow-and-versioning` | Branching model, merge policy, version scheme, commit format, and the `.githooks/` that enforce them |
 | `libra-ship` | Evidence, docs fresh, no AI traces |
 | `libra-release` | Four gates, changelog, tag, notes, verified |
+| `libra-github` | Issues, pull requests and Actions under one written policy |
 
 ### Documentation
 
 | Skill | What it does |
 |---|---|
 | `libra-office-docs` | Reads Word, Excel, PDF as untrusted data |
+| `libra-documentation-and-adrs` | Finds stale docs and decides what needs an ADR |
 
 ### Safety
 
@@ -194,17 +202,17 @@ pi remove npm:libra-agent-skills
 cmd skills remove libra-project-status
 ```
 
-The flat install removes the 27 links with:
+The flat install removes the 30 links with:
 
 ```bash
 cd /path/to/your/project
-for s in libra-api-and-interface-design libra-bootstrap-project libra-build libra-change-review libra-constraint-driven-development libra-context-engineering libra-decide libra-doubt-driven-development libra-frontend-ui-engineering libra-git-workflow-and-versioning libra-handling-untrusted-content libra-idea-refine libra-incremental-implementation libra-interview-me libra-office-docs libra-plan-work libra-project-status libra-release libra-root-cause libra-ship libra-simplify-change libra-source-driven-development libra-spec-driven-development libra-start libra-subagent-driven-development libra-test-driven-development libra-verify-work; do
+for s in libra-api-and-interface-design libra-bootstrap-project libra-build libra-change-review libra-constraint-driven-development libra-context-engineering libra-decide libra-documentation-and-adrs libra-doubt-driven-development libra-failure-guardrails libra-frontend-ui-engineering libra-git-workflow-and-versioning libra-github libra-handling-untrusted-content libra-idea-refine libra-incremental-implementation libra-interview-me libra-office-docs libra-plan-work libra-project-status libra-release libra-root-cause libra-ship libra-simplify-change libra-source-driven-development libra-spec-driven-development libra-start libra-subagent-driven-development libra-test-driven-development libra-verify-work; do
   rm -rf ".agents/skills/$s" ".claude/skills/$s"
 done
 ```
 
 Do not delete `.agents/skills/` or `.claude/skills/` themselves — the project may have other skills there.
-The loop removes libra's 27 names: if a skill with one of these names was yours before installing, move it aside first.
+The loop removes libra's 30 names: if a skill with one of these names was yours before installing, move it aside first.
 
 ## Why not a fork of `agent-skills`
 

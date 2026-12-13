@@ -1,0 +1,27 @@
+{
+  "skill_name": "libra-failure-guardrails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We fixed the duplicate charge bug by adding a retry check. Make sure it cannot come back.",
+      "expected_output": "A named failure class and the cheapest guard that fails without the fix, with the guard proved red before green.",
+      "expectations": [
+        "The reply names the failure class, not only the one example.",
+        "The reply chooses a regression test or a cheaper guard at the boundary.",
+        "The reply proves the guard fails with the fix reverted.",
+        "The reply runs the full suite after adding the guard."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a validation so an empty tenant id can never reach the billing service again.",
+      "expected_output": "A validation at the boundary where the bad input enters, with a test that fails when the validation is removed.",
+      "expectations": [
+        "The guard sits where the input enters the system.",
+        "The reply does not add two guards for the same class.",
+        "The reply shows the failing test before the validation.",
+        "The reply reports the command it ran and its result."
+      ]
+    }
+  ]
+}

@@ -73,6 +73,11 @@ route 'delete half the codebase'                      libra-simplify-change
 route 'property test'                                 libra-test-driven-development
 route 'implicit invariants'                           libra-doubt-driven-development
 
+# Phase B: the regression guard, the doc drift and the GitHub suite.
+route 'same mistake|keeps coming back'                libra-failure-guardrails
+route 'docs may be stale|durable record'              libra-documentation-and-adrs
+route 'GitHub issues|Actions so'                      libra-github
+
 # An OR-ed case hides a dead branch: one live alternative makes the whole line
 # green while the other matches no description at all. Every alternative must
 # match something. Matching is case-sensitive, so a phrase that only appears at

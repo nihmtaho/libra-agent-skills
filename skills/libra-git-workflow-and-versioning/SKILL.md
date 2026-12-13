@@ -49,8 +49,8 @@ change that passed review: that is `libra-ship`.
    branch that lived too long is a slice problem, back to
    `libra-incremental-implementation`. Count days since it landed, and red commits.
 5. Version scheme. `semver` or `none`, and where the version lives. SemVer is the
-   default; `none` is honest for a project that ships continuously and never tags.
-   `libra-release` reads this and never infers it.
+   default; `none` fits continuous shipping. `libra-release` never infers it; point
+   `docs/GIT.md` at `docs/RELEASE.md` when that file exists.
 6. Commit format. Conventional Commits: `feat`, `fix`, `docs`, `style`, `refactor`,
    `perf`, `test`, `build`, `ci`, `chore`, `revert`; an optional `(scope)`; `!` or
    a `BREAKING CHANGE:` footer; an imperative, lower-case subject with no trailing
@@ -63,9 +63,9 @@ change that passed review: that is `libra-ship`.
    step 6; `pre-commit` runs `scripts/test.sh`, else `scripts/check.sh`, else
    `npm test`. Record the path in `docs/GIT.md`.
 8. Write `docs/GIT.md`, one page. `libra-bootstrap-project` records one line in
-   `## Decisions`; a project past bootstrap lets `libra-decide` do it. For the
-   GitHub side follow `references/branch-protection.md`: checks, reviews,
-   rulesets, auto-merge. Apply it only after the human approves, never `--admin`.
+   `## Decisions`; past bootstrap, `libra-decide` does. For GitHub follow
+   `references/branch-protection.md`: checks, reviews, rulesets, auto-merge;
+   apply it only after the human approves, never `--admin`.
 
 ## Write
 

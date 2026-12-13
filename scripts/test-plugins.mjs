@@ -5,7 +5,16 @@ import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { GROUP_OF } from "../lib/groups.mjs"
-import { defaultBranch, isDirectCommit, isMarkdownPath, MARKER } from "../lib/guardrails.mjs"
+import {
+  MARKER,
+  STALE_MARKER,
+  UNPLANNED_MARKER,
+  defaultBranch,
+  isDirectCommit,
+  isMarkdownPath,
+  isPlannedEdit,
+  stagedStateWarning,
+} from "../lib/guardrails.mjs"
 import { loadSkills } from "../lib/skills.mjs"
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
@@ -18,7 +27,7 @@ function check(name, condition, detail = "") {
 }
 
 const skills = loadSkills(root)
-check("27 skills", skills.length === 27, String(skills.length))
+check("30 skills", skills.length === 30, String(skills.length))
 check("unique ids", new Set(skills.map((s) => s.id)).size === skills.length)
 
 for (const skill of skills) {
@@ -102,6 +111,80 @@ try {
   rmSync(hookTemp, { recursive: true, force: true })
 }
 
+const planTemp = mkdtempSync(join(tmpdir(), "libra-plan-"))
+try {
+  execFileSync("git", ["init", "-q", "-b", "main"], { cwd: planTemp, stdio: "ignore" })
+  mkdirSync(join(planTemp, "docs/specs"), { recursive: true })
+  mkdirSync(join(planTemp, "docs/tasks"), { recursive: true })
+  mkdirSync(join(planTemp, "src"), { recursive: true })
+  writeFileSync(join(planTemp, "docs/specs/x.md"), "---\ntitle: x\n---\n# x\n")
+  writeFileSync(join(planTemp, "docs/PROJECT.md"), "---\ntitle: x\n---\n# x\n")
+  const projectDoc = "---\ntitle: x\n---\n# x\n"
+  const taskPath = join(planTemp, "docs/tasks/x.md")
+  const task = (text) => [{ path: taskPath, text }]
+  const code = join(planTemp, "src/app.js")
+  const openTask = "---\nspec: ../specs/x.md\n---\n# x\n\nStopped at: in progress\n"
+
+  check("planned edit: no state file passes", isPlannedEdit({ root: planTemp, file: code, projectDoc: "", tasks: [] }))
+  check("planned edit: no task blocks", !isPlannedEdit({ root: planTemp, file: code, projectDoc, tasks: [] }))
+  check("planned edit: done task blocks", !isPlannedEdit({ root: planTemp, file: code, projectDoc, tasks: task("---\nspec: ../specs/x.md\n---\nStopped at: done 2026-12-01\n") }))
+  check("planned edit: open task passes", isPlannedEdit({ root: planTemp, file: code, projectDoc, tasks: task(openTask) }))
+  check("planned edit: missing spec blocks", !isPlannedEdit({ root: planTemp, file: code, projectDoc, tasks: task("---\nspec: ../specs/missing.md\n---\nStopped at: in progress\n") }))
+  check("planned edit: docs pass", isPlannedEdit({ root: planTemp, file: join(planTemp, "docs/notes.md"), projectDoc, tasks: [] }))
+  check("planned edit: checker copy passes", isPlannedEdit({ root: planTemp, file: join(planTemp, "scripts/check-docs.sh"), projectDoc, tasks: [] }))
+  check("planned edit: marker passes", isPlannedEdit({ root: planTemp, file: code, projectDoc: `${projectDoc}${UNPLANNED_MARKER}\n`, tasks: [] }))
+
+  check("state warning: code commit warns", stagedStateWarning({ command: "git commit -m x", projectDoc, staged: ["src/app.js"] }) !== "")
+  check("state warning: PROJECT.md silences", stagedStateWarning({ command: "git commit -m x", projectDoc, staged: ["src/app.js", "docs/PROJECT.md"] }) === "")
+  check("state warning: docs only silences", stagedStateWarning({ command: "git commit -m x", projectDoc, staged: ["docs/specs/x.md"] }) === "")
+  check("state warning: marker silences", stagedStateWarning({ command: "git commit -m x", projectDoc: `${projectDoc}${STALE_MARKER}\n`, staged: ["src/app.js"] }) === "")
+  check("state warning: non-commit silences", stagedStateWarning({ command: "git status", projectDoc, staged: ["src/app.js"] }) === "")
+  check("state warning: a commit word in a log silences", stagedStateWarning({ command: "git log --grep commit", projectDoc, staged: ["src/app.js"] }) === "")
+  check("planned edit: root docs pass", isPlannedEdit({ root: planTemp, file: join(planTemp, "AGENTS.md"), projectDoc, tasks: [] }))
+  check("planned edit: githooks pass", isPlannedEdit({ root: planTemp, file: join(planTemp, ".githooks/commit-msg"), projectDoc, tasks: [] }))
+  check("planned edit: package.json blocks", !isPlannedEdit({ root: planTemp, file: join(planTemp, "package.json"), projectDoc, tasks: [] }))
+
+  const editGuard = join(root, "hooks/guardrails/edit-guard.mjs")
+  const runEditGuard = () => {
+    try {
+      execFileSync("node", [editGuard], {
+        cwd: planTemp,
+        encoding: "utf8",
+        stdio: ["pipe", "pipe", "pipe"],
+        input: JSON.stringify({ tool_name: "Write", cwd: planTemp, tool_input: { file_path: "src/app.js" } }),
+      })
+      return true
+    } catch {
+      return false
+    }
+  }
+  check("edit-guard hook blocks an unplanned write", !runEditGuard())
+  writeFileSync(taskPath, openTask)
+  check("edit-guard hook passes an open task", runEditGuard())
+  writeFileSync(join(planTemp, "docs/PROJECT.md"), `${projectDoc}${UNPLANNED_MARKER}\n`)
+  rmSync(taskPath)
+  check("edit-guard hook passes the marker", runEditGuard())
+
+  writeFileSync(join(planTemp, "docs/PROJECT.md"), projectDoc)
+  writeFileSync(join(planTemp, "src/app.js"), "export const x = 1\n")
+  execFileSync("git", ["add", "src/app.js"], { cwd: planTemp, stdio: "ignore" })
+  execFileSync("git", ["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"], { cwd: planTemp, stdio: "ignore" })
+  execFileSync("git", ["switch", "-q", "-c", "feat/x"], { cwd: planTemp, stdio: "ignore" })
+  const gitGuard = join(root, "hooks/guardrails/git-guard.mjs")
+  const runGitGuard = () =>
+    execFileSync("node", [gitGuard], {
+      cwd: planTemp,
+      encoding: "utf8",
+      stdio: ["pipe", "pipe", "pipe"],
+      input: JSON.stringify({ cwd: planTemp, tool_input: { command: "git commit -m x" } }),
+    })
+  check("git-guard warns at commit", runGitGuard().includes("docs/PROJECT.md is unchanged"))
+  execFileSync("git", ["add", "docs/PROJECT.md"], { cwd: planTemp, stdio: "ignore" })
+  check("git-guard is silent with PROJECT.md staged", runGitGuard() === "")
+} finally {
+  rmSync(planTemp, { recursive: true, force: true })
+}
+
 const packed = JSON.parse(
   execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }),
 )
@@ -114,6 +197,7 @@ for (const file of [
   "hooks/hooks.json",
   "hooks/guardrails/md-check.mjs",
   "hooks/guardrails/git-guard.mjs",
+  "hooks/guardrails/edit-guard.mjs",
   "lib/skills.mjs",
   "lib/guardrails.mjs",
   "lib/groups.mjs",

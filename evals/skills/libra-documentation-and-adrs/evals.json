@@ -1,0 +1,27 @@
+{
+  "skill_name": "libra-documentation-and-adrs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The release changed how retries work. Are the docs still true?",
+      "expected_output": "A list of stale claims with file and line, each fixed or handed to an ADR, and an explicit unknown where the evidence is missing.",
+      "expectations": [
+        "The reply compares each doc's last change with the code it describes.",
+        "The reply quotes the stale sentence with its line.",
+        "The reply fixes the doc or hands the decision to libra-decide.",
+        "The reply says unknown instead of guessing."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We chose a queue over a direct call six months ago and nobody wrote down why. Find what the docs need.",
+      "expected_output": "The decision is recorded through libra-decide, the docs that claim the old behaviour are corrected, and a third copy of the fact is not created.",
+      "expectations": [
+        "The reply checks docs/adr before recording anything.",
+        "The reply hands the decision to libra-decide.",
+        "The reply updates only the docs the change made false.",
+        "The reply does not restate the same fact in a third place."
+      ]
+    }
+  ]
+}

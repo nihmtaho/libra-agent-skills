@@ -1,8 +1,8 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-12
+updated: 2026-12-13
 ---
-# 27 skills for coding agents, built around one state file so a project can be reopened six months later
+# 30 skills for coding agents, built around one state file so a project can be reopened six months later
 
 ## Run & verify
 - `bash scripts/test.sh` — the skill contract, the markdown fixtures, the routing fixtures, the skill evals, the plugin package tests, then the install tests.
@@ -13,24 +13,24 @@ updated: 2026-12-12
 - `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one.
 - `bash evals/behavior/run.sh <case>` — prepares a sandbox and prints the prompt; `--verify <dir>` grades it, `--self-test` proves the grader can fail.
 - `bash evals/routing/run.sh` — the requests a model must route to the right skill; `--verify <dir>` grades the answers, `--self-test` proves the grader can fail.
-- `bash scripts/test-plugins.sh` — the plugin package: 27 skills parsed, the commit table, the marker, and the `npm pack` contents.
+- `bash scripts/test-plugins.sh` — the plugin package: 30 skills parsed, the commit and edit matrices, and the `npm pack` contents.
 - Sign of success: exit 0, and six lines `all checks passed`, `fixtures passed`, `routing passed`, `evals passed`, `plugin tests passed`, `install tests passed`.
 
 ## Module map
 - `skills/<name>/SKILL.md` — the single source of the skill set; ≤80 lines, five fixed sections; renaming the file means renaming `name`.
 - `package.json` — the package manifest: `exports` for OpenCode, `pi.skills` and `pi.extensions` for Pi, `files` for the tarball; changing it changes every install path.
-- `adapters/opencode/index.ts` — registers the 27 skills, the `groups` filter and the two guardrails.
-- `adapters/pi/index.ts` — the Pi extension: the commit block and the markdown feedback; skills come from `pi.skills`.
-- `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the two scripts.
+- `adapters/opencode/index.ts` — registers the 30 skills, the `groups` filter and the four guards.
+- `adapters/pi/index.ts` — the Pi extension: the commit block, the edit block, the two warnings; skills come from `pi.skills`.
+- `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the four scripts. `edit-guard.mjs` blocks an unplanned edit; `git-guard.mjs` blocks a direct commit and warns on a stale state file.
 - `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share.
-- `scripts/test-plugins.sh` — parses 27 skills, table-tests the commit rule, and checks `npm pack`; wired into `test.sh`.
-- `.claude-plugin/marketplace.json` — groups the 27 skills for `npx skills add`; every skill appears exactly once.
+- `scripts/test-plugins.sh` — parses 30 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
+- `.claude-plugin/marketplace.json` — groups the 30 skills for `npx skills add`; every skill appears exactly once.
 - `skills/libra-bootstrap-project/references/` — the `AGENTS.md` template and the old-repo rebuild steps.
 - `skills/libra-start/references/routing.md` — the full routing table behind the classifier.
 - `skills/libra-git-workflow-and-versioning/references/branch-protection.md` — checks, reviews, rulesets and auto-merge.
 - `skills/libra-git-workflow-and-versioning/templates/githooks/` — the two hooks copied into `.githooks/`; `commit-msg` enforces the format, `pre-commit` runs the project's check.
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
-- `scripts/check.sh` — the skill contract (frontmatter, length, headings, forbidden tokens, empty sections); changing a rule here changes it for all 27 skills.
+- `scripts/check.sh` — the skill contract (frontmatter, length, headings, forbidden tokens, empty sections); changing a rule here changes it for all 30 skills.
 - `scripts/check-docs.sh` — the document rules; the copy in `scripts/` and the one shipped in `skills/libra-bootstrap-project/scripts/` must stay byte-identical.
 - `scripts/test-check-docs.sh` — one broken fixture per rule, every shipped template and every document type the checker owns; pre-convention plans without `spec:` are grandfathered.
 - `scripts/test-install.sh` — symlink, run twice, refuse to overwrite, the Office-reading script must run from the installed destination.
@@ -74,6 +74,7 @@ updated: 2026-12-12
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
 | feature plans linked from the task file | done | | [spec](specs/plan-documents.md) · [plan](plans/2026-12-08_plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
 | the four stress prompts and their interview gates | done | | [spec](specs/stress-prompts.md) · [plan](plans/2026-12-12_stress-prompts.md) · [evals](../evals/README.md) |
+| guardrails and the GitHub suite for 0.4.0 | in progress | PR review before any release decision | [spec](specs/0.4.0-guardrails.md) · [task](tasks/0.4.0-guardrails.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -85,8 +86,9 @@ updated: 2026-12-12
 - [ADR-0007](adr/0007-plan-discovery-through-the-task-file.md) — a plan is reached through its task file, never by scanning `docs/plans/`; explicit task anchors; the task file stays the only entry.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
+- On 2026-12-13 the owner removed the 0.4.0 prune and ordered the two judgement guardrails, Phase B and the `docs/RELEASE.md` pointer, with the release waiting for a PR review.
 
 ## Next
 1. Publish `0.3.5` to npm (`npm login`, then `npm publish --access public`); the tag and GitHub release exist, so only the npm place lags.
 2. Grade the three new `libra-release` eval cases live; the suite proves they build, not that they pass.
-3. Review the [two-week field test](plans/2026-11-21_field-test.md), overdue since 2026-12-05; then `0.4.0` holds the prune, the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite), the deferred `git-workflow-and-versioning` pointer and the `0.3.2` upgrade reports; it needs its own spec.
+3. Review the [two-week field test](plans/2026-11-21_field-test.md), overdue since 2026-12-05; the prune is removed, so it no longer blocks `0.4.0`. `0.4.0` is the two judgement guardrails, Phase B (`failure-guardrails`, `documentation-and-adrs`, the GitHub suite) and the `git-workflow-and-versioning` pointer; the release waits for the PR review.

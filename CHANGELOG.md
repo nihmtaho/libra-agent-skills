@@ -11,6 +11,16 @@ The git policy is executable now, not only written down.
   into a git project as `.githooks/`: `commit-msg` enforces the Conventional
   Commits subject, `pre-commit` runs the project's own test or check command, and
   `core.hooksPath` points at the folder.
+- two judgement guardrails: a write or edit outside `docs/` waits for an open
+  task whose spec resolves, and a commit that stages code without
+  `docs/PROJECT.md` gets one warning. Each has an explicit opt-out marker.
+- `libra-failure-guardrails`, `libra-documentation-and-adrs` and `libra-github`:
+  the regression guard, the documentation-and-ADR drift pass, and the GitHub
+  issues, pull requests and Actions suite. The set is 30 skills.
+
+### Changed
+- `libra-git-workflow-and-versioning` points `docs/GIT.md` at `docs/RELEASE.md`
+  when the project has that file.
 
 ## [0.3.5] - 2026-12-12
 

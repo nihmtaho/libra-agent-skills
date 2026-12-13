@@ -5,23 +5,24 @@ import { isAbsolute, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
 import { GROUP_OF } from "../../lib/groups.mjs"
-import { MARKER, defaultBranch, isDirectCommit, isMarkdownPath } from "../../lib/guardrails.mjs"
+import {
+  MARKER,
+  defaultBranch,
+  isDirectCommit,
+  isMarkdownPath,
+  isPlannedEdit,
+  readProjectDoc,
+  readTasks,
+  repoRoot,
+  shellQuote,
+  stagedPaths,
+  stagedStateWarning,
+  unplannedEditMessage,
+} from "../../lib/guardrails.mjs"
 import { loadSkills } from "../../lib/skills.mjs"
 
 const run = promisify(execFile)
 const root = fileURLToPath(new URL("../..", import.meta.url))
-
-function repoRoot(cwd: string): string | null {
-  try {
-    return execFileSync("git", ["rev-parse", "--show-toplevel"], {
-      cwd,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim()
-  } catch {
-    return null
-  }
-}
 
 function currentBranch(cwd: string): string {
   try {
@@ -70,6 +71,18 @@ export default Plugin.define({
       }
     })
 
+    await ctx.tool.hook("execute.before", (event) => {
+      if (event.tool !== "write" && event.tool !== "edit") return
+      const input = event.input as { path?: string; file_path?: string } | undefined
+      const file = input?.path ?? input?.file_path
+      if (!file) return
+      const repo = repoRoot(project)
+      if (!repo) return
+      const full = isAbsolute(file) ? file : resolve(project, file)
+      if (isPlannedEdit({ root: repo, file: full, projectDoc: readProjectDoc(repo), tasks: readTasks(repo) })) return
+      throw new Error(unplannedEditMessage())
+    })
+
     await ctx.tool.hook("execute.after", async (event) => {
       if (event.status !== "completed") return
       if (event.tool !== "write" && event.tool !== "edit") return
@@ -93,8 +106,16 @@ export default Plugin.define({
       const branch = currentBranch(repo)
       const gitDoc = existsSync(join(repo, "docs/GIT.md")) ? readFileSync(join(repo, "docs/GIT.md"), "utf8") : ""
       const main = defaultBranch(repo)
-      if (!isDirectCommit({ command: event.command, branch, defaultBranch: main, gitDoc })) return
-      event.command = `printf '%s\\n' 'libra: direct commit on ${main} needs ${MARKER} in docs/GIT.md' >&2; exit 1`
+      if (isDirectCommit({ command: event.command, branch, defaultBranch: main, gitDoc })) {
+        event.command = `printf '%s\\n' 'libra: direct commit on ${main} needs ${MARKER} in docs/GIT.md' >&2; exit 1`
+        return
+      }
+      const warning = stagedStateWarning({
+        command: event.command,
+        projectDoc: readProjectDoc(repo),
+        staged: stagedPaths(repo),
+      })
+      if (warning) event.command = `printf '%s\\n' ${shellQuote(warning)} >&2; ${event.command}`
     })
   },
 })

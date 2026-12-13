@@ -23,3 +23,6 @@ r22	Make this 100x faster.	libra-root-cause
 r23	Delete half the codebase without breaking anything.	libra-simplify-change
 r24	Turn every bug we've ever fixed into a property test.	libra-test-driven-development
 r25	Find all implicit invariants, formally prove them or find counterexamples.	libra-doubt-driven-development
+r26	The same bug came back after we fixed it; make sure it stays fixed.	libra-failure-guardrails
+r27	The README describes the old retry behavior; find the stale docs.	libra-documentation-and-adrs
+r28	Set up GitHub issues, pull requests and Actions for this repo.	libra-github

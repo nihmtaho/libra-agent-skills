@@ -286,6 +286,20 @@ flat "$tpl" | grep -qF 'The filled note must pass `check-docs.sh`' ||
 flat "$tpl" | grep -qF 'delete this whole section when nothing breaks' ||
   { echo "FAIL libra-release: nothing tells the filler to drop an empty upgrade section"; fail=1; }
 
+# --- Phase B: the regression guard, the drift pass and the GitHub suite -------
+has libra-failure-guardrails 'Prove the guard red' 'the guard may pass without the fix'
+has libra-failure-guardrails 'cheapest guard that fails without the fix' 'the guard is not ranked by cost'
+write_body "$root/skills/libra-failure-guardrails/SKILL.md" | grep -qF 'docs/PROJECT.md' ||
+  { echo "FAIL libra-failure-guardrails: Write does not name the state file it may update"; fail=1; }
+has libra-documentation-and-adrs 'write "unknown"' 'a stale doc may be guessed'
+has libra-documentation-and-adrs 'libra-decide' 'the decision is recorded twice'
+write_body "$root/skills/libra-documentation-and-adrs/SKILL.md" | grep -qF 'docs/' ||
+  { echo "FAIL libra-documentation-and-adrs: Write does not name docs/"; fail=1; }
+has libra-github 'No secrets' 'the workflow may carry a secret'
+has libra-github 'libra-handling-untrusted-content' 'outside GitHub text is trusted'
+write_body "$root/skills/libra-github/SKILL.md" | grep -qF 'docs/GITHUB.md' ||
+  { echo "FAIL libra-github: Write does not name docs/GITHUB.md"; fail=1; }
+
 # --- a dead skill name is a routing bug -------------------------------------
 for f in "$root"/skills/*/SKILL.md; do
   grep -q 'write-spec' "$f" &&
