@@ -55,5 +55,11 @@ breaks "eval file missing" \
 breaks "direct-commit marker" \
   "printf '\n<!-- libra:allow-direct-commit -->\n' >> docs/GIT.md"
 
+breaks "routing row loses its prefix" \
+  "sed 's/| libra-ship |/| ship |/' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
+
+breaks "routing table omits a skill" \
+  "sed '/| libra-github |/d' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
+
 [ "$bad" -eq 0 ] && echo "self-test passed"
 exit "$bad"

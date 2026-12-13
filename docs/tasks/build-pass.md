@@ -6,14 +6,14 @@ plan: ../plans/2026-12-13_build-pass.md
 ---
 # The Build pass closes and proves itself
 
-Stopped at: not started
+Stopped at: T1 done; T2 not started
 
 ## Checkpoint — after T1
 
 `bash scripts/test.sh` prints the six green lines, and `bash evals/run.sh` proves
 every routing row resolves and every skill appears once.
 
-- [ ] **T1 — Make the routing menu true and covered**
+- [x] **T1 — Make the routing menu true and covered**
       Done means: `bash scripts/test.sh` exits 0 and `evals/run.sh` fails when a
       routing row loses its `libra-` prefix
       Touches: `skills/libra-start/references/routing.md`,

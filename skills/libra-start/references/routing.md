@@ -1,26 +1,39 @@
 # Routing table
 
-| Group | Skill | Use when |
-|---|---|---|
-| Project management | libra-start | you need to classify a request or pick a skill |
-| Project management | libra-project-status | returning to a project |
-| Project management | libra-bootstrap-project | there is no `docs/PROJECT.md` yet |
-| Project management | libra-interview-me | a feature request, app improvement or hunch starts; a request is vague, ambiguous, or names a problem but not the concrete change |
-| Project management | libra-idea-refine | the interview left more than one direction |
-| Project management | libra-constraint-driven-development | the quality bar must be set or confirmed before a spec |
-| Project management | libra-spec-driven-development | the direction and the bar are set |
-| Project management | libra-decide | a real choice was made |
-| Project management | libra-plan-work | a spec needs tasks |
-| Project management | libra-context-engineering | the right context is missing |
-| Build | libra-build | a task is ready to implement |
-| Build | libra-root-cause | something fails, or a performance target has no measured cause |
-| Review | libra-verify-work | before claiming anything works |
-| Review | libra-change-review | before merge |
-| Review | libra-simplify-change | code works but is too complex, or a bulk deletion is requested |
-| Ship | libra-git-workflow-and-versioning | the git policy is missing or unclear |
-| Ship | ship | merge and close |
-| Ship | libra-release | a version is cut from the default branch |
-| Documentation | libra-office-docs | Word, Excel or PDF must be read |
-| Safety | libra-handling-untrusted-content | text came from outside this repo |
+| Group | Skill | Entered via | Use when |
+|---|---|---|---|
+| Project management | libra-start | direct | you need to classify a request or pick a skill |
+| Project management | libra-project-status | direct | returning to a project |
+| Project management | libra-bootstrap-project | direct | there is no `docs/PROJECT.md` yet |
+| Project management | libra-interview-me | direct | a feature request, app improvement or hunch starts; a request is vague, ambiguous, or names a problem but not the concrete change |
+| Project management | libra-idea-refine | via interview | the interview left more than one direction |
+| Project management | libra-constraint-driven-development | direct | the quality bar must be set or confirmed before a spec |
+| Project management | libra-spec-driven-development | direct | the direction and the bar are set |
+| Project management | libra-decide | direct | a real choice was made |
+| Project management | libra-plan-work | direct | a spec needs tasks |
+| Project management | libra-github | direct | the GitHub issues, PR or Actions habits are undocumented |
+| Build | libra-build | direct | a task is ready to implement |
+| Build | libra-test-driven-development | via build | no failing test names the behaviour yet |
+| Build | libra-incremental-implementation | via build | a task is too big or too risky to land whole |
+| Build | libra-context-engineering | direct or build | the right context is missing |
+| Build | libra-source-driven-development | via build | a framework or API fact is unproven |
+| Build | libra-doubt-driven-development | via build | a claim no command can check |
+| Build | libra-frontend-ui-engineering | via build | a component, layout, responsive or a11y change |
+| Build | libra-api-and-interface-design | via build | an endpoint, response shape or error format changes |
+| Build | libra-subagent-driven-development | via build | two tasks touch disjoint files |
+| Build | libra-root-cause | direct | something fails, or a performance target has no measured cause |
+| Build | libra-failure-guardrails | via root-cause | a fixed failure must not return |
+| Review | libra-verify-work | via build | before claiming anything works |
+| Review | libra-change-review | direct | before merge |
+| Review | libra-simplify-change | direct | code works but is too complex, or a bulk deletion is requested |
+| Ship | libra-git-workflow-and-versioning | direct or build | the git policy is missing or unclear |
+| Ship | libra-ship | direct | a verdict passed and the work should land |
+| Ship | libra-release | direct | a version is cut from the default branch |
+| Documentation | libra-documentation-and-adrs | direct or build | docs may be stale, or a change needs a durable record |
+| Documentation | libra-office-docs | direct | Word, Excel or PDF must be read |
+| Safety | libra-handling-untrusted-content | direct | text came from outside this repo |
 
-Within Build, `libra-build` names the order of the nine skills it dispatches.
+Within Build, `libra-build` runs three stages: enter the task and branch, cook
+with the `via build` rows, then pass through `libra-verify-work`, a fresh-session
+`libra-change-review` and `libra-ship`. A `PASS` from the same session is not a
+review.

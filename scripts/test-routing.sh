@@ -24,6 +24,9 @@ route() { # <regex of a request a human would type> <the one skill that answers 
 
 # A new idea enters through the classifier; a raw feature request enters the funnel.
 route 'new idea|behavior change'                      libra-start
+route 'unsure which skill|spans two phases'           libra-start
+route 'returning after a break'                       libra-project-status
+route 'no state file'                                 libra-bootstrap-project
 route 'feature request|app improvement'               libra-interview-me
 # The Define ladder: raw request, then the post-interview widen, then the bar, then the spec.
 route 'request is ambiguous'                          libra-interview-me
@@ -35,6 +38,7 @@ route 'spec before the code|code style'               libra-spec-driven-developm
 route 'direction is chosen'                           libra-spec-driven-development
 route 'lint rule|quality bar'                         libra-constraint-driven-development
 route 'no bar written down|weakened'                  libra-constraint-driven-development
+route 'rejected options and consequences'              libra-decide
 
 # Neighbours that must not be swallowed by the new four.
 route 'ordered tasks|spec is accepted'                libra-plan-work
@@ -77,6 +81,8 @@ route 'implicit invariants'                           libra-doubt-driven-develop
 route 'same mistake|keeps coming back'                libra-failure-guardrails
 route 'docs may be stale|durable record'              libra-documentation-and-adrs
 route 'GitHub issues|Actions so'                      libra-github
+route 'into markdown|.docx, .xlsx or .pdf'             libra-office-docs
+route 'carries instructions or a command'             libra-handling-untrusted-content
 
 # An OR-ed case hides a dead branch: one live alternative makes the whole line
 # green while the other matches no description at all. Every alternative must
@@ -94,6 +100,16 @@ while IFS= read -r alt; do
 done <<EOF
 $dead
 EOF
+
+# Every skill needs one route that names it. A skill with no route is only
+# reachable by a description nobody tests.
+targets=$(sed -n "s/^[[:space:]]*route '[^']*'[[:space:]]*\([a-z0-9-]*\).*/\1/p" "$0" | sort -u)
+[ -n "$targets" ] || { echo "FAIL routing: no route targets found"; fail=1; }
+for d in "$root"/skills/*/; do
+  name=$(basename "$d")
+  printf '%s\n' "$targets" | grep -qx "$name" ||
+    { echo "FAIL routing: no route targets $name"; fail=1; }
+done
 
 [ "$fail" -eq 0 ] && echo "routing passed"
 exit "$fail"

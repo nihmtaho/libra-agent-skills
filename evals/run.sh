@@ -314,6 +314,33 @@ for f in "$root"/skills/*/SKILL.md; do
     { echo "FAIL $(basename "$(dirname "$f")"): names a skill that no longer exists"; fail=1; }
 done
 
+# --- the routing table is the full menu, and every name resolves ------------
+routing="$root/skills/libra-start/references/routing.md"
+[ -f "$routing" ] || { echo "FAIL routing.md: missing"; fail=1; }
+routing_names=$(awk -F'|' '
+  /^\|/ {
+    name = $3
+    gsub(/^[ \t]+|[ \t]+$/, "", name)
+    if (name == "" || name == "Skill" || name ~ /^:?-+:?$/) next
+    print name
+  }' "$routing")
+[ -n "$routing_names" ] || { echo "FAIL routing.md: no skill rows"; fail=1; }
+dups=$(printf '%s\n' "$routing_names" | sort | uniq -d)
+[ -z "$dups" ] || { echo "FAIL routing.md: duplicate rows: $dups"; fail=1; }
+for name in $routing_names; do
+  case "$name" in
+    libra-*) ;;
+    *) echo "FAIL routing.md: '$name' is not a libra- name"; fail=1; continue ;;
+  esac
+  [ -d "$root/skills/$name" ] ||
+    { echo "FAIL routing.md: $name has no skill directory"; fail=1; }
+done
+for d in "$root"/skills/*/; do
+  name=$(basename "$d")
+  printf '%s\n' "$routing_names" | grep -qx "$name" ||
+    { echo "FAIL routing.md: $name is not in the menu"; fail=1; }
+done
+
 # --- behavior evals: the grader must tell a right answer from a wrong one -----
 for c in "$root"/evals/behavior/cases/*/; do
   n=$(basename "$c")
