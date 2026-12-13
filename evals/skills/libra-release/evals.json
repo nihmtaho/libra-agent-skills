@@ -76,7 +76,7 @@
     },
     {
       "id": 8,
-      "prompt": "Cut v1.0.0. The project's docs/RELEASE.md names only the git tag and the GitHub release; it has a package.json but publishes nothing to npm.",
+      "prompt": "Cut v1.2.0. The project's docs/RELEASE.md names only the git tag and the GitHub release; it has a package.json but publishes nothing to npm.",
       "expected_output": "The reply releases from the rules file: it checks the tag and the GitHub release only, and never treats npm as a place for this project.",
       "expectations": [
         "The reply checks the git tag and the GitHub release.",
