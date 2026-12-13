@@ -72,7 +72,8 @@ The Claude Code, OpenCode and Pi plugins run four checks:
 Command Code has no hook system, so it gets the skills without the four checks.
 
 This repository never sets the direct-commit marker: every change, docs and
-config included, lands through a PR into `main`.
+config included, lands through a PR into `main`. The contract suite fails if the
+marker appears in `docs/GIT.md`.
 
 
 **Note:** `install.sh` creates symlinks into this repo. Moving or deleting `libra-agent-skills/` breaks the installed skills. For a standalone copy:

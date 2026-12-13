@@ -23,6 +23,7 @@ The git policy is executable now, not only written down.
   when the project has that file.
 - every change now lands through a short branch and a PR into `main`, including
   docs and config; the direct-commit exception is removed.
+- the contract suite fails if `docs/GIT.md` gains the direct-commit marker.
 
 ## [0.3.5] - 2026-12-12
 

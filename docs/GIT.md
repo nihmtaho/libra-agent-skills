@@ -14,7 +14,8 @@ Trunk-based. `main` is the only long-lived branch and it is always releasable.
 
 **Every change lands through a short branch and a pull request into `main`**,
 including documentation, configuration and task files. No direct commit to
-`main`, and this repository never adds the guard's allow marker.
+`main`, and this repository never adds the guard's allow marker; the suite fails
+if it appears.
 
 The rule was decided in [ADR-0008](adr/0008-every-change-through-a-pr.md) and
 supersedes the direct-commit exception in
