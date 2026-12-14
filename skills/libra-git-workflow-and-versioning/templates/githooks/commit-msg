@@ -5,14 +5,16 @@ set -eu
 MSG_FILE=${1:?commit-msg: message file missing}
 
 # Git hands the hook the raw editor buffer: the verbose diff after the scissors
-# line, and the comments it will strip. Check only the message git will keep.
-clean=$(awk '/-+ >8 -+/ { exit } { print }' "$MSG_FILE" | grep -vE '^[[:space:]]*#' || true)
+# line, and the comments it will strip. Keep only what git will keep: cut at a
+# whole scissors line, then let git strip the comments, which honours
+# core.commentChar.
+clean=$(awk '/^[[:space:]]*[^[:alnum:][:space:]][[:space:]]*-+ >8 -+[[:space:]]*$/ { exit } { print }' "$MSG_FILE" | git stripspace -s)
 
 # 1) No co-author trailer and no AI attribution, whatever the vendor. A trailer
 #    starts the line, after spaces, a bullet or a quote, so prose and a subject
 #    may mention it. This runs before the merge escape, so a merge cannot carry
 #    one either; the robot line is anchored so a subject may still use the emoji.
-AI='^[[:space:]>*-]*co-authored-by[[:space:]]*:|(^|[^[:alnum:]])generated[[:space:]]*(with|by)[[:space:]:]|^[[:space:]>*-]*🤖'
+AI='^[[:space:]>*+|"-]*co-authored-by[[:space:]]*:|(^|[^[:alnum:]])generated[[:space:]]*(with|by)[[:space:]:]|^[[:space:]>*+|"-]*🤖'
 if printf '%s\n' "$clean" | grep -iqE "$AI"; then
   echo "commit-msg: a co-author or AI attribution line is not allowed:" >&2
   printf '%s\n' "$clean" | grep -inE "$AI" >&2
