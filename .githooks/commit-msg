@@ -4,17 +4,22 @@
 set -eu
 MSG_FILE=${1:?commit-msg: message file missing}
 
-# 1) No co-author trailer and no AI attribution, whatever the vendor. This runs
-#    before the merge escape below, so a merge message cannot carry one either.
-#    The robot line is anchored so a subject may still use the emoji.
-AI='(^|[^[:alnum:]_])co-authored-by[[:space:]]*:|(^|[^[:alnum:]_])generated[[:space:]]*(with|by)[[:space:]:]|^[[:space:]]*🤖'
-if grep -iqE "$AI" "$MSG_FILE"; then
+# Git hands the hook the raw editor buffer: the verbose diff after the scissors
+# line, and the comments it will strip. Check only the message git will keep.
+clean=$(awk '/-+ >8 -+/ { exit } { print }' "$MSG_FILE" | grep -vE '^[[:space:]]*#' || true)
+
+# 1) No co-author trailer and no AI attribution, whatever the vendor. A trailer
+#    starts the line, after spaces, a bullet or a quote, so prose and a subject
+#    may mention it. This runs before the merge escape, so a merge cannot carry
+#    one either; the robot line is anchored so a subject may still use the emoji.
+AI='^[[:space:]>*-]*co-authored-by[[:space:]]*:|(^|[^[:alnum:]])generated[[:space:]]*(with|by)[[:space:]:]|^[[:space:]>*-]*🤖'
+if printf '%s\n' "$clean" | grep -iqE "$AI"; then
   echo "commit-msg: a co-author or AI attribution line is not allowed:" >&2
-  grep -inE "$AI" "$MSG_FILE" >&2
+  printf '%s\n' "$clean" | grep -inE "$AI" >&2
   exit 1
 fi
 
-body=$(grep -vE '^[[:space:]]*#' "$MSG_FILE" | grep -vE '^[[:space:]]*$' || true)
+body=$(printf '%s\n' "$clean" | grep -vE '^[[:space:]]*$' || true)
 subject=$(printf '%s\n' "$body" | head -n 1)
 
 # 2) Merge, revert and autosquash messages pass untouched.
@@ -27,7 +32,7 @@ rest=$(printf '%s\n' "$body" | tail -n +2)
 extra=$(printf '%s' "$rest" | grep -cvE '^BREAKING[ -]CHANGE:' || true)
 footers=$(printf '%s' "$rest" | grep -cE '^BREAKING[ -]CHANGE:' || true)
 if [ "$extra" -gt 0 ] || [ "$footers" -gt 1 ]; then
-  echo "commit-msg: the message is the header plus one optional BREAKING CHANGE: footer, nothing else." >&2
+  echo "commit-msg: the message is the header plus at most one BREAKING CHANGE: footer, nothing else." >&2
   exit 1
 fi
 
