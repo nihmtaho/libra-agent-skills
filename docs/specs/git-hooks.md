@@ -49,9 +49,12 @@ human can forget; the repository should carry an executable copy.
 - `commit-msg` then enforces the format from `docs/GIT.md`. The header is the
   whole message: at most one `BREAKING CHANGE:` footer may follow it, and any
   other line is a body and is rejected. The footer carries the reason for the
-  break; one that starts with a co-author or robot line is refused, so
-  `BREAKING CHANGE: Co-Authored-By:` cannot hide a trailer, while
-  `BREAKING CHANGE: the co-author line is rejected` passes. The subject is a
+  break; one whose value starts with a co-author or robot form is refused, even
+  written as a bullet, so `BREAKING CHANGE: Co-Authored-By:` and
+  `BREAKING CHANGE: - Co-Authored-By:` cannot hide a trailer, while
+  `BREAKING CHANGE: this rejects the - Co-Authored-By: format` passes. The
+  footer rule runs before the merge escape too, so a merge message cannot hide
+  one. The subject is a
   known type, an optional lower-case scope, an optional `!`, `: `, a lower-case
   start with no trailing period, at 72 characters or fewer. A printable non-ASCII
   byte counts as a lower-case start, because the POSIX classes need a UTF-8
@@ -95,11 +98,14 @@ human can forget; the repository should carry an executable copy.
       `Co-Authored-By:`.
 - [x] The suite fails on a trailer after a scissors marker inside a footer, on a
       `+` bullet and a `|` quote, on a `#` body line when `core.commentChar` is
-      `;`, on a trailer hidden behind the `BREAKING CHANGE:` key, and on a bare
-      scissors marker with no comment string leading it.
+      `;`, on a trailer hidden behind the `BREAKING CHANGE:` key in a plain and in
+      a merge message, on a bulleted robot behind that key, on a bare scissors
+      marker with no comment string leading it, and on a marker inside a sentence
+      followed by a trailer.
 - [x] The suite passes on a `;` comment under that setting, on an `X` scissors
-      buffer with `core.commentChar=X`, and on a footer that only mentions the
-      trailer in prose.
+      buffer with `core.commentChar=X`, on a space scissors buffer with
+      `core.commentString=' '`, and on a footer that only mentions the trailer in
+      prose.
 - [x] `pre-commit` fails on `main` with a commit in the history, and passes with
       `ALLOW_MAIN=1` or on a feature branch.
 - [x] `npm pack` carries both hook templates and `templates/git.md`.

@@ -10,9 +10,8 @@ MSG_FILE=${1:?commit-msg: message file missing}
 cc=$(git config --get core.commentString || git config --get core.commentChar || true)
 case "$cc" in '' | auto) cc='#' ;; esac
 clean=$(awk -v cc="$cc" '
-  { line = $0; sub(/^[[:space:]]*/, "", line) }
-  index(line, cc) == 1 {
-    rest = substr(line, length(cc) + 1)
+  index($0, cc) == 1 {
+    rest = substr($0, length(cc) + 1)
     if (rest ~ /^[[:space:]]*-+ >8 -+[[:space:]]*$/) exit
   }
   { print }
@@ -20,8 +19,7 @@ clean=$(awk -v cc="$cc" '
 
 # 1) No co-author trailer and no AI attribution, whatever the vendor. A trailer
 #    starts the line, after spaces, a bullet or a quote, so prose and a subject
-#    may mention it. This runs before the merge escape, so a merge cannot carry
-#    one either; the robot line is anchored so a subject may still use the emoji.
+#    may mention it. The robot line is anchored so a subject may still use it.
 TRAILER='[[:space:]>*+|"-]*'
 AI="^$TRAILER(co-authored-by[[:space:]]*:|🤖)|(^|[^[:alnum:]])generated[[:space:]]*(with|by)[[:space:]:]"
 if printf '%s\n' "$clean" | grep -iqE "$AI"; then
@@ -32,24 +30,25 @@ fi
 
 body=$(printf '%s\n' "$clean" | grep -vE '^[[:space:]]*$' || true)
 subject=$(printf '%s\n' "$body" | head -n 1)
+rest=$(printf '%s\n' "$body" | tail -n +2)
 
-# 2) Merge, revert and autosquash messages pass untouched.
+# 2) A footer carries the reason for the break, not a hidden trailer. This runs
+#    before the merge escape, so a merge message cannot hide one either.
+if printf '%s' "$rest" | grep -qiE "^BREAKING[ -]CHANGE:[[:space:]]*($TRAILER(co-authored-by|🤖))"; then
+  echo "commit-msg: a co-author or AI attribution line is not allowed in a footer:" >&2
+  exit 1
+fi
+
+# 3) Merge, revert and autosquash messages pass untouched.
 case "$subject" in
   'Merge '* | 'Revert '* | 'Reapply '* | 'amend!'* | 'fixup!'* | 'squash!'*) exit 0 ;;
 esac
 
-# 3) The header is the whole message; at most one breaking-change footer follows.
-rest=$(printf '%s\n' "$body" | tail -n +2)
+# 4) The header is the whole message; at most one breaking-change footer follows.
 extra=$(printf '%s' "$rest" | grep -cvE '^BREAKING[ -]CHANGE:' || true)
 footers=$(printf '%s' "$rest" | grep -cE '^BREAKING[ -]CHANGE:' || true)
 if [ "$extra" -gt 0 ] || [ "$footers" -gt 1 ]; then
   echo "commit-msg: the message is the header plus at most one BREAKING CHANGE: footer, nothing else." >&2
-  exit 1
-fi
-
-# 4) The footer carries the reason for the break, not a hidden trailer.
-if printf '%s' "$rest" | grep -qiE "^BREAKING[ -]CHANGE:[[:space:]]*(${TRAILER}co-authored-by|🤖)"; then
-  echo "commit-msg: a co-author or AI attribution line is not allowed in a footer:" >&2
   exit 1
 fi
 
