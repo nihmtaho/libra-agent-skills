@@ -5,16 +5,25 @@ set -eu
 MSG_FILE=${1:?commit-msg: message file missing}
 
 # Git hands the hook the raw editor buffer: the verbose diff after the scissors
-# line, and the comments it will strip. Keep only what git will keep: cut at a
-# whole scissors line, then let git strip the comments, which honours
-# core.commentChar.
-clean=$(awk '/^[[:space:]]*[^[:alnum:][:space:]][[:space:]]*-+ >8 -+[[:space:]]*$/ { exit } { print }' "$MSG_FILE" | git stripspace -s)
+# line, and the comments it will strip. Keep only what git will keep: cut at the
+# scissors line of the configured comment string, then let git strip comments.
+cc=$(git config --get core.commentString || git config --get core.commentChar || true)
+case "$cc" in '' | auto) cc='#' ;; esac
+clean=$(awk -v cc="$cc" '
+  { line = $0; sub(/^[[:space:]]*/, "", line) }
+  index(line, cc) == 1 {
+    rest = substr(line, length(cc) + 1)
+    if (rest ~ /^[[:space:]]*-+ >8 -+[[:space:]]*$/) exit
+  }
+  { print }
+' "$MSG_FILE" | git stripspace -s)
 
 # 1) No co-author trailer and no AI attribution, whatever the vendor. A trailer
 #    starts the line, after spaces, a bullet or a quote, so prose and a subject
 #    may mention it. This runs before the merge escape, so a merge cannot carry
 #    one either; the robot line is anchored so a subject may still use the emoji.
-AI='^[[:space:]>*+|"-]*co-authored-by[[:space:]]*:|(^|[^[:alnum:]])generated[[:space:]]*(with|by)[[:space:]:]|^[[:space:]>*+|"-]*🤖'
+TRAILER='[[:space:]>*+|"-]*'
+AI="^$TRAILER(co-authored-by[[:space:]]*:|🤖)|(^|[^[:alnum:]])generated[[:space:]]*(with|by)[[:space:]:]"
 if printf '%s\n' "$clean" | grep -iqE "$AI"; then
   echo "commit-msg: a co-author or AI attribution line is not allowed:" >&2
   printf '%s\n' "$clean" | grep -inE "$AI" >&2
@@ -38,7 +47,13 @@ if [ "$extra" -gt 0 ] || [ "$footers" -gt 1 ]; then
   exit 1
 fi
 
-# 4) Require a Conventional Commit subject. A printable non-ASCII byte counts as
+# 4) The footer carries the reason for the break, not a hidden trailer.
+if printf '%s' "$rest" | grep -qiE "^BREAKING[ -]CHANGE:[[:space:]]*(${TRAILER}co-authored-by|🤖)"; then
+  echo "commit-msg: a co-author or AI attribution line is not allowed in a footer:" >&2
+  exit 1
+fi
+
+# 5) Require a Conventional Commit subject. A printable non-ASCII byte counts as
 #    a lower-case letter too, because the POSIX classes need a UTF-8 locale.
 TYPES='feat|fix|perf|refactor|docs|style|test|build|ci|chore|revert'
 if ! printf '%s' "$subject" | grep -qE "^($TYPES)(\([a-z0-9._/-]+\))?!?: ([a-z0-9]|[^ -~[:cntrl:]])"; then
@@ -54,7 +69,7 @@ if printf '%s' "$subject" | grep -qE '\.$'; then
   exit 1
 fi
 
-# 5) Subject length limit (72 characters). Under a C locale wc counts bytes, so
+# 6) Subject length limit (72 characters). Under a C locale wc counts bytes, so
 #    the limit only gets stricter, never looser.
 LEN=$(printf '%s' "$subject" | wc -m | tr -d ' ')
 if [ "$LEN" -gt 72 ]; then
