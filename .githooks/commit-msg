@@ -6,7 +6,8 @@ MSG_FILE=${1:?commit-msg: message file missing}
 
 # 1) No co-author trailer and no AI attribution, whatever the vendor. This runs
 #    before the merge escape below, so a merge message cannot carry one either.
-AI='^[[:space:]]*co-authored-by:|(^|[^[:alnum:]_-])generated (with|by) |🤖'
+#    The robot line is anchored so a subject may still use the emoji.
+AI='(^|[^[:alnum:]_])co-authored-by[[:space:]]*:|(^|[^[:alnum:]_])generated[[:space:]]*(with|by)[[:space:]:]|^[[:space:]]*🤖'
 if grep -iqE "$AI" "$MSG_FILE"; then
   echo "commit-msg: a co-author or AI attribution line is not allowed:" >&2
   grep -inE "$AI" "$MSG_FILE" >&2
@@ -21,17 +22,19 @@ case "$subject" in
   'Merge '* | 'Revert '* | 'Reapply '* | 'amend!'* | 'fixup!'* | 'squash!'*) exit 0 ;;
 esac
 
-# 3) The header is the whole message; only a one-line breaking-change footer may follow.
-extra=$(printf '%s\n' "$body" | tail -n +2 | grep -cvE '^BREAKING[ -]CHANGE:' || true)
-if [ "$extra" -gt 0 ]; then
+# 3) The header is the whole message; at most one breaking-change footer follows.
+rest=$(printf '%s\n' "$body" | tail -n +2)
+extra=$(printf '%s' "$rest" | grep -cvE '^BREAKING[ -]CHANGE:' || true)
+footers=$(printf '%s' "$rest" | grep -cE '^BREAKING[ -]CHANGE:' || true)
+if [ "$extra" -gt 0 ] || [ "$footers" -gt 1 ]; then
   echo "commit-msg: the message is the header plus one optional BREAKING CHANGE: footer, nothing else." >&2
   exit 1
 fi
 
-# 4) Require a Conventional Commit subject. A byte outside ASCII counts as a
-#    lower-case letter too, because the POSIX classes need a UTF-8 locale.
+# 4) Require a Conventional Commit subject. A printable non-ASCII byte counts as
+#    a lower-case letter too, because the POSIX classes need a UTF-8 locale.
 TYPES='feat|fix|perf|refactor|docs|style|test|build|ci|chore|revert'
-if ! printf '%s' "$subject" | grep -qE "^($TYPES)(\([a-z0-9._/-]+\))?!?: ([a-z0-9]|[^ -~])"; then
+if ! printf '%s' "$subject" | grep -qE "^($TYPES)(\([a-z0-9._/-]+\))?!?: ([a-z0-9]|[^ -~[:cntrl:]])"; then
   echo "commit-msg: subject must follow Conventional Commits." >&2
   echo "  got:      ${subject:-<empty>}" >&2
   echo "  expected: <type>(<scope>)?: <summary>" >&2
