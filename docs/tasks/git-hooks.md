@@ -53,8 +53,11 @@ whole policy.
       0 on one `BREAKING CHANGE:` footer, on a 72-character subject, on
       `fix: handle UTF-8 input`, on `feat: đổi tên trường`, on a subject holding
       the robot emoji, on a `git commit -v` buffer, on a commented trailer, on
-      `;` comments where `core.commentChar` is `;`, and on a subject or merge line
-      that mentions `Co-Authored-By:` in prose.
+      `;` comments where `core.commentChar` is `;`, on an `X` scissors buffer
+      where it is `X`, on a footer that mentions the trailer in prose, and on a
+      subject or merge line that mentions `Co-Authored-By:` in prose. It refuses
+      a trailer hidden behind the `BREAKING CHANGE:` key and a bare scissors
+      marker with no comment string leading it.
       `templates/githooks/pre-commit` exits 1 on `main` once it has a commit, and
       0 on an unborn `main`, a branch, or `ALLOW_MAIN=1`; both are executable.
       Touches: `skills/libra-git-workflow-and-versioning/templates/githooks/`
