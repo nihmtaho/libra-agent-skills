@@ -82,10 +82,10 @@ check(
 const hookTemp = mkdtempSync(join(tmpdir(), "libra-hooks-"))
 try {
   const message = join(hookTemp, "message")
-  const runCommitMsg = (text) => {
+  const runCommitMsg = (text, cwd = root) => {
     writeFileSync(message, text)
     try {
-      execFileSync(join(hooksDir, "commit-msg"), [message], { stdio: "ignore" })
+      execFileSync(join(hooksDir, "commit-msg"), [message], { stdio: "ignore", cwd })
       return true
     } catch {
       return false
@@ -118,7 +118,19 @@ try {
   check("commit-msg accepts a subject that mentions the trailer", runCommitMsg("feat: reject Co-Authored-By: lines\n"))
   check("commit-msg accepts merge prose mentioning the trailer", runCommitMsg("Merge branch 'side'\n\nThis change rejects Co-Authored-By: lines\n"))
   check("commit-msg rejects an indented co-author", !runCommitMsg("feat: add the thing\n\n   Co-Authored-By: Jane <jane@example.com>\n"))
+  check("commit-msg rejects a + bulleted co-author", !runCommitMsg("Merge branch 'side'\n\n+ Co-Authored-By: Jane <jane@example.com>\n"))
+  check("commit-msg rejects a quoted co-author", !runCommitMsg("Merge branch 'side'\n\n| Co-Authored-By: Jane <jane@example.com>\n"))
   check("commit-msg rejects an auto_generated line", !runCommitMsg("Merge branch 'side'\n\nThis was auto_generated with Claude\n"))
+  // A scissors marker inside a footer must not hide what follows it.
+  check("commit-msg rejects a trailer after a fake scissors line", !runCommitMsg("feat: add the thing\n\nBREAKING CHANGE: see ------------------------ >8 ------------------------\nCo-Authored-By: Claude <noreply@anthropic.com>\n"))
+  check("commit-msg rejects a body after a fake scissors line", !runCommitMsg("feat: add the thing\n\n--- >8 --- in a sentence\nmore body\n"))
+  // Git strips comments by its own core.commentChar, not by a hardcoded '#'.
+  const semiRepo = join(hookTemp, "semi")
+  mkdirSync(semiRepo, { recursive: true })
+  execFileSync("git", ["init", "-q"], { cwd: semiRepo, stdio: "ignore" })
+  execFileSync("git", ["config", "core.commentChar", ";"], { cwd: semiRepo, stdio: "ignore" })
+  check("commit-msg honours core.commentChar", runCommitMsg("feat: add the thing\n\n; Co-Authored-By: Claude <noreply@anthropic.com>\n", semiRepo))
+  check("commit-msg keeps a # line as a body under a ; comment char", !runCommitMsg("feat: add the thing\n\n# this is body\n", semiRepo))
   check("commit-msg rejects a body", !runCommitMsg("feat: add the thing\n\nbecause the old one was slow\n"))
   check("commit-msg rejects a tab before the summary", !runCommitMsg("feat: \tAdd the thing\n"))
   check("commit-msg rejects two footers", !runCommitMsg("feat: add the thing\n\nBREAKING CHANGE: a\nBREAKING CHANGE: b\n"))
