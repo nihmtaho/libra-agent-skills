@@ -44,11 +44,12 @@ never checked it, and one copy had dead variables. The hook now carries the
 whole policy.
 
 - [x] **R1 — the hooks**
-      Done means: `templates/githooks/commit-msg` exits 1 on a message carrying
-      `Co-Authored-By: Claude <noreply@anthropic.com>`, on a body line, on a task
-      ID and on a 73-character subject, and exits 0 on a `BREAKING CHANGE:`
-      footer and on a human co-author; `templates/githooks/pre-commit` exits 1 on
-      `main` and 0 on a branch or with `ALLOW_MAIN=1`; both are executable.
+      Done means: `templates/githooks/commit-msg` exits 1 on a co-author trailer
+      in a plain message and in a merge message, on a `generated with` line, on a
+      body and on a 73-character subject, and exits 0 on a `BREAKING CHANGE:`
+      footer, on `fix: handle UTF-8 input` and on `feat: đổi tên trường`;
+      `templates/githooks/pre-commit` exits 1 on `main` once it has a commit, and
+      0 on an unborn `main`, a branch, or `ALLOW_MAIN=1`; both are executable.
       Touches: `skills/libra-git-workflow-and-versioning/templates/githooks/`
       Depends on: none
 
@@ -64,10 +65,11 @@ whole policy.
 
 - [x] **R3 — the proof and the record**
       Done means: `bash scripts/test-plugins.sh` prints `plugin tests passed` and
-      goes red when the AI block, the body rule or the branch guard is removed;
-      `npm pack` lists all three templates; `bash scripts/test.sh` prints its six
-      green lines; `bash scripts/check-docs.sh` on every changed document prints
-      nothing.
+      goes red when the trailer block, the body rule or the branch guard is
+      removed; the trailer case is a merge message, so the block is proven on its
+      own and not through the body rule; `npm pack` lists all three templates;
+      `bash scripts/test.sh` prints its six green lines; `bash scripts/check-docs.sh`
+      on every changed document prints nothing.
       Touches: `scripts/test-plugins.mjs`, `CHANGELOG.md`, `docs/PROJECT.md`,
       `docs/tasks/git-hooks.md`
       Depends on: R2

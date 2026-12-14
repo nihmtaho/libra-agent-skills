@@ -29,10 +29,11 @@ skill.
 
 ### Fixed
 - `libra-git-workflow-and-versioning` shipped a `commit-msg` that never looked at
-  the trailer, so `Co-Authored-By:` landed in two projects. It now blocks AI
-  attribution, refuses a body, a task ID and a subject over 72 characters, and
-  `pre-commit` refuses `main`. The skill also ships `templates/git.md`, the shape
-  of `docs/GIT.md`, and this repository runs those hooks itself.
+  the trailer, so `Co-Authored-By:` landed in two projects. It now refuses every
+  co-author or AI trailer, whatever the vendor and even inside a merge, refuses a
+  body and a subject over 72 characters, and `pre-commit` refuses `main` once the
+  branch has a commit. The skill also ships `templates/git.md`, the shape of
+  `docs/GIT.md`, and this repository runs those hooks itself.
 
 ## [0.4.0] - 2026-12-13
 

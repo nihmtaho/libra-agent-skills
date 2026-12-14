@@ -18,8 +18,9 @@ updated: 2026-11-18
 - raise the 80-line limit, drop a forbidden token, or remove a rule without a line
   here saying why
 - add a co-author line or an AI signature to a commit, unless the project or the
-  platform requires a disclosure trailer. That exception is why the rule is a
-  format convention and not forced concealment; `docs/GIT.md` records it.
+  platform requires a disclosure trailer. That project edits its own
+  `.githooks/commit-msg` and says so in its `docs/GIT.md`; the shipped hook
+  refuses every one, so the exception is never silent.
 - copy `check-docs.sh` into a second place instead of keeping one rule set
 
 ## When a check is red

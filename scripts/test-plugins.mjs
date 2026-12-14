@@ -94,15 +94,20 @@ try {
   check("commit-msg accepts a conventional subject", runCommitMsg("feat(scope): add the thing\n"))
   check("commit-msg accepts a breaking marker", runCommitMsg("fix!: drop the old shape\n"))
   check("commit-msg accepts a version in the subject", runCommitMsg("chore(release): 0.5.0\n"))
+  check("commit-msg accepts a technical token", runCommitMsg("fix: handle UTF-8 input\n"))
+  check("commit-msg accepts a lower-case non-ASCII subject", runCommitMsg("feat: đổi tên trường\n"))
   check("commit-msg accepts a breaking footer", runCommitMsg("feat: add the thing\n\nBREAKING CHANGE: the old shape is gone\n"))
   check("commit-msg rejects a plain subject", !runCommitMsg("update stuff\n"))
   check("commit-msg rejects a trailing period", !runCommitMsg("feat: add the thing.\n"))
   check("commit-msg accepts a merge commit", runCommitMsg("Merge branch 'main'\n"))
   check("commit-msg accepts an amend marker", runCommitMsg("amend! feat: add the thing\n"))
-  check("commit-msg rejects an AI co-author trailer", !runCommitMsg("feat: add the thing\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"))
+  check("commit-msg rejects a co-author trailer", !runCommitMsg("feat: add the thing\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"))
+  // Isolating case: the merge escape returns before the body rule, so only the
+  // trailer block can refuse this message, and a vendor missing from a list too.
+  check("commit-msg rejects a co-author in a merge message", !runCommitMsg("Merge branch 'side'\n\nCo-Authored-By: DeepSeek <noreply@deepseek.com>\n"))
+  check("commit-msg rejects a case-varied co-author", !runCommitMsg("feat: add the thing\n\nco-authored-by: Mistral <noreply@mistral.ai>\n"))
   check("commit-msg rejects a generated-with line", !runCommitMsg("feat: add the thing\n\n🤖 Generated with Claude Code\n"))
   check("commit-msg rejects a body", !runCommitMsg("feat: add the thing\n\nbecause the old one was slow\n"))
-  check("commit-msg rejects a task id", !runCommitMsg("feat: add ABC-12\n"))
   check("commit-msg rejects a long subject", !runCommitMsg(`feat: ${"a".repeat(70)}\n`))
 
   const repo = join(hookTemp, "repo")

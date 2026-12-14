@@ -47,12 +47,14 @@ gate checks; this page keeps the git policy only.
 Conventional Commits: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
 `build`, `ci`, `chore`, `revert`; an optional lower-case `(scope)`; `!` or a
 `BREAKING CHANGE:` footer for a break. The subject is imperative, lower case, at
-72 characters or fewer, with no trailing period and no task ID. The header is the
-whole message: a `BREAKING CHANGE:` footer may follow it, and a body is refused.
+72 characters or fewer, with no trailing period. The header is the whole message:
+one `BREAKING CHANGE:` footer may follow it, and a body is refused.
 
 Never a co-author line or an AI signature. That is a format convention, not a
 claim about who wrote what, and the human who commits is the author of record:
-`.githooks/commit-msg` refuses the line, whatever its case.
+`.githooks/commit-msg` refuses the line, whatever its vendor or case. A project
+that must carry a disclosure trailer edits its own copy of the hook; this
+repository keeps none.
 
 ## Hooks
 
