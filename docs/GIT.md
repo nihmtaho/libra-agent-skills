@@ -47,8 +47,10 @@ gate checks; this page keeps the git policy only.
 Conventional Commits: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
 `build`, `ci`, `chore`, `revert`; an optional lower-case `(scope)`; `!` or a
 `BREAKING CHANGE:` footer for a break. The subject is imperative, lower case, at
-72 characters or fewer, with no trailing period. The header is the whole message:
-one `BREAKING CHANGE:` footer may follow it, and a body is refused.
+72 characters or fewer, with no trailing period. A non-ASCII start counts as
+lower case, because the hook cannot read its case without a UTF-8 locale. The
+header is the whole message: at most one `BREAKING CHANGE:` footer may follow it,
+and a body is refused.
 
 Never a co-author line or an AI signature. That is a format convention, not a
 claim about who wrote what, and the human who commits is the author of record:

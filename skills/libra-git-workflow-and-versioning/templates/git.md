@@ -27,9 +27,11 @@ branch and a pull request." or the recorded exception, with the date.>
 Conventional Commits: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
 `build`, `ci`, `chore`, `revert`; an optional lower-case `(scope)`; `!` or a
 `BREAKING CHANGE:` footer for a break. The subject is imperative, lower case, at
-72 characters or fewer, with no trailing period. The header is the whole message:
-one `BREAKING CHANGE:` footer may follow it and nothing else. Never a co-author
-line or an AI signature; a project that must carry one edits its own hook copy.
+72 characters or fewer, with no trailing period. A non-ASCII start counts as
+lower case, because the hook cannot read its case without a UTF-8 locale. The
+header is the whole message: at most one `BREAKING CHANGE:` footer may follow it
+and nothing else. Never a co-author line or an AI signature; a project that must
+carry one edits its own hook copy.
 
 ## Version scheme
 
