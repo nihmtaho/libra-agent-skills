@@ -51,15 +51,16 @@ change that passed review: that is `libra-ship`.
 6. Commit format, which the hook enforces: Conventional Commits — `feat`, `fix`,
    `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`; an
    optional lower-case `(scope)`; `!` or a `BREAKING CHANGE:` footer; an imperative,
-   lower-case subject of 72 characters or fewer, no trailing period, no task ID. The
-   header is the whole message: a body is refused. Never a co-author line or an AI
-   signature unless the project or the platform requires one — format, not concealment.
+   lower-case subject of 72 characters or fewer, no trailing period. The header is
+   the whole message: a body is refused. Never a co-author line or an AI signature
+   unless the project or the platform requires one — format, not concealment.
 7. Hooks. Copy `templates/githooks/` to `<project>/.githooks/`, keep a file the
    project already has, make the copies executable, and run
-   `git -C <project> config core.hooksPath .githooks`. `commit-msg` blocks an AI
-   attribution trailer and enforces step 6; `pre-commit` refuses `main`/`master`
-   until there is a commit or `ALLOW_MAIN=1`, then runs `scripts/test.sh`, else
-   `scripts/check.sh`, else `npm test`. Record the path in `docs/GIT.md`.
+   `git -C <project> config core.hooksPath .githooks`. `commit-msg` refuses a
+   co-author or AI line, even inside a merge, and enforces step 6; `pre-commit`
+   refuses `main`/`master` once the branch has a commit, unless `ALLOW_MAIN=1`,
+   then runs `scripts/test.sh`, else `scripts/check.sh`, else `npm test`. Record
+   the path in `docs/GIT.md`; a required trailer means editing a copy.
 8. Write `docs/GIT.md`, one page, from `templates/git.md` when the project has
    none. `libra-bootstrap-project` records one line in `## Decisions`; past
    bootstrap, `libra-decide` does. For GitHub follow
