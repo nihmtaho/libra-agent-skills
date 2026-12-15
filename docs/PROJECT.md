@@ -79,7 +79,7 @@ updated: 2026-12-16
 | the four stress prompts and their interview gates | done | | [spec](specs/stress-prompts.md) · [plan](plans/2026-12-12_stress-prompts.md) · [evals](../evals/README.md) |
 | guardrails and the GitHub suite for 0.4.0 | done | | [spec](specs/0.4.0-guardrails.md) · [pr](https://github.com/nihmtaho/libra-agent-skills/pull/2) |
 | the Build pass closes and proves itself | done | | [spec](specs/build-pass.md) · [plan](plans/2026-12-13_build-pass.md) · [adr](adr/0009-build-pass-closes-with-evidence.md) |
-| closed features delete their task file and keep links true | in progress | | [spec](specs/task-cleanup.md) · [plan](plans/2026-12-16_task-cleanup.md) · [task](tasks/task-cleanup.md) · [adr](adr/0010-closed-feature-deletes-its-task-file.md) |
+| closed features delete their task file and keep links true | done | | [spec](specs/task-cleanup.md) · [plan](plans/2026-12-16_task-cleanup.md) · task task-cleanup — done, file removed · [adr](adr/0010-closed-feature-deletes-its-task-file.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -101,4 +101,3 @@ updated: 2026-12-16
 1. Re-run `libra-git-workflow-and-versioning` in `washi-tasks` and `libra-kotoba` so both pick up the fixed hook; `washi-tasks/.githooks/commit-msg` is a broken merge with dead variables.
 2. Review the [two-week field test](plans/2026-11-21_field-test.md); the prune is removed, so it no longer blocks.
 3. Start the next full per-skill live run; the release-rules cases 6-8 are 3/3, and most of the other 60 cases still have one sample or none.
-4. Decide the `0.5.0` release: the Build pass is under `Unreleased`; bump the version, write the changelog section, tag, publish npm and the GitHub release.
