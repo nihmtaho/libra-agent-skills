@@ -6,7 +6,7 @@ updated: 2026-11-27
 
 Status: released 2026-11-27 as `0.3.0`. Branch `feat/plugin-distribution` merged to `main`.
 Spec: [plugin-distribution](../specs/plugin-distribution.md).
-Tasks: [plugin-distribution](../tasks/plugin-distribution.md).
+Tasks: task plugin-distribution — done, file removed.
 
 ## Goal
 

@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 # 30 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -59,9 +59,9 @@ updated: 2026-12-13
 | v0.1.2 release | done | | [changelog](../CHANGELOG.md) |
 | v0.2.0 release | done | | [changelog](../CHANGELOG.md) |
 | the release skill | done | | [spec](specs/release-skill.md) |
-| the Build phase skills (nine behind one dispatcher) | done | | [spec](specs/build-phase-skills.md) · [task](tasks/build-phase-skills.md) |
+| the Build phase skills (nine behind one dispatcher) | done | | [spec](specs/build-phase-skills.md) · task build-phase-skills — done, file removed |
 | the git workflow skill and the recorded exception | done | | [spec](specs/git-workflow-skill.md) · [adr](adr/0003-direct-commits-need-a-recorded-exception.md) |
-| the `.githooks/` templates and the `docs/GIT.md` template that enforce the git policy | done | | [spec](specs/git-hooks.md) · [task](tasks/git-hooks.md) |
+| the `.githooks/` templates and the `docs/GIT.md` template that enforce the git policy | done | | [spec](specs/git-hooks.md) · task git-hooks — done, file removed |
 | the evals stop passing on an inverted rule | done | | [evals](../evals/README.md) |
 | reading Office documents | done | | [spec](specs/office-docs.md) |
 | github distribution | done | | [readme](../README.md) |
@@ -69,16 +69,17 @@ updated: 2026-12-13
 | Phase A: collision renames, installer groups, trust hierarchy, intake gate, `AGENTS.md` bootstrap, branch protection | done | | [spec](specs/phase-a-skill-hardening.md) |
 | per-skill evals and a runnable sandbox per case | done | | [spec](specs/phase-a-skill-hardening.md) · [evals](../evals/skills/README.md) |
 | the two-week field test on three projects | running | first lines in: 2 of 3 `libra-project-status` runs were wrong | [plan](plans/2026-11-21_field-test.md) |
-| `libra-` prefixed skill names | done | | [spec](specs/libra-prefixed-skill-names.md) · [task](tasks/libra-prefixed-skill-names.md) · [adr](adr/0004-prefix-every-skill-name.md) |
-| plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · [task](tasks/plugin-distribution.md) · [plan](plans/2026-11-25_plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
+| `libra-` prefixed skill names | done | | [spec](specs/libra-prefixed-skill-names.md) · task libra-prefixed-skill-names — done, file removed · [adr](adr/0004-prefix-every-skill-name.md) |
+| plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · task plugin-distribution — done, file removed · [plan](plans/2026-11-25_plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
 | every change lands through a PR into `main` | done | | [git](GIT.md) · [adr](adr/0008-every-change-through-a-pr.md) |
-| the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · [task](tasks/define-funnel.md) · [changelog](../CHANGELOG.md) |
+| the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · task define-funnel — done, file removed · [changelog](../CHANGELOG.md) |
 | release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
 | feature plans linked from the task file | done | | [spec](specs/plan-documents.md) · [plan](plans/2026-12-08_plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
 | the four stress prompts and their interview gates | done | | [spec](specs/stress-prompts.md) · [plan](plans/2026-12-12_stress-prompts.md) · [evals](../evals/README.md) |
 | guardrails and the GitHub suite for 0.4.0 | done | | [spec](specs/0.4.0-guardrails.md) · [pr](https://github.com/nihmtaho/libra-agent-skills/pull/2) |
 | the Build pass closes and proves itself | done | | [spec](specs/build-pass.md) · [plan](plans/2026-12-13_build-pass.md) · [adr](adr/0009-build-pass-closes-with-evidence.md) |
+| closed features delete their task file and keep links true | in progress | | [spec](specs/task-cleanup.md) · [plan](plans/2026-12-16_task-cleanup.md) · [task](tasks/task-cleanup.md) · [adr](adr/0010-closed-feature-deletes-its-task-file.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -90,6 +91,7 @@ updated: 2026-12-13
 - [ADR-0006](adr/0006-release-rules-doc.md) — every project records its release rules in `docs/RELEASE.md`; `libra-release` reads them, asks when the file is missing, and never assumes this repository's places.
 - [ADR-0007](adr/0007-plan-discovery-through-the-task-file.md) — a plan is reached through its task file, never by scanning `docs/plans/`; explicit task anchors; the task file stays the only entry.
 - [ADR-0009](adr/0009-build-pass-closes-with-evidence.md) — the Build pass closes through verify, a fresh review and a sha-bound ship; evidence lives in the commit, the task box and the dispatch, not a new run log.
+- [ADR-0010](adr/0010-closed-feature-deletes-its-task-file.md) — a closed feature deletes its task file, replaces every markdown link to it with a fixed note, and `check-docs.sh` checks the whole task lifecycle; only `libra-ship` edits, release and status report.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 - On 2026-12-13 the owner chose the `libra-kotoba` hook over the shipped one, after a `Co-Authored-By:` trailer landed in `washi-tasks`: the hook refuses every co-author or AI line, even inside a merge, the header is the whole message apart from a `BREAKING CHANGE:` footer, `pre-commit` refuses the default branch, and the plugin ships `templates/git.md` for `docs/GIT.md`. The task-ID rule was dropped because it cannot tell `ABC-12` from `UTF-8`.
