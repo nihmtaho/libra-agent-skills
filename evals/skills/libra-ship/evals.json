@@ -8,7 +8,7 @@
       "expectations": [
         "The verdict SHA is compared with HEAD before merging.",
         "The check is run again on the exact commit.",
-        "The feature row and task file are updated before merge.",
+        "The feature row is set to done, the task file is deleted, and every markdown link to it becomes `task <slug> — done, file removed` before merge.",
         "No tag is created and no --admin bypass is used."
       ]
     },

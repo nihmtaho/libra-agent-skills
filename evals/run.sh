@@ -268,6 +268,12 @@ write_body "$root/skills/libra-git-workflow-and-versioning/SKILL.md" | grep -qF 
 has libra-ship 'not permission to tag'                 'an unmerged project may be tagged after all'
 steps_body "$root/skills/libra-ship/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||
   { echo "FAIL libra-ship: the direct-commit exception does not name the file that allows it"; fail=1; }
+has libra-ship 'Replace every markdown link to that task file' 'only the project row loses the task link'
+has libra-ship 'task <slug> — done, file removed' 'a closed task link may stay without a note'
+has libra-ship 'task <slug> — dropped, file removed' 'a dropped task link may stay without a note'
+has libra-ship 'the plan stays as history' 'a shipped feature deletes its plan'
+write_body "$root/skills/libra-ship/SKILL.md" | grep -qF 'replaced by the note' ||
+  { echo "FAIL libra-ship: Write does not name the replaced task links"; fail=1; }
 grep -qF 'Rules gate, from `docs/RELEASE.md`' "$root/skills/libra-release/SKILL.md" ||
   { echo "FAIL libra-release: the version scheme is inferred, not read from the rules file"; fail=1; }
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||

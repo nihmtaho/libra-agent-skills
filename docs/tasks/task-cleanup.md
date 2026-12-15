@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_task-cleanup.md
 ---
 # Clean task files and task links when a feature closes
 
-Stopped at: T2 done; T3 next
+Stopped at: T3 done; T4 next
 
 ## Checkpoint — after T1
 
@@ -31,7 +31,7 @@ contains the broken and clean fixtures for both rules, and `libra-ship`,
       Touches: `scripts/check-docs.sh`, `skills/libra-bootstrap-project/scripts/check-docs.sh`, `scripts/test-check-docs.sh`, `docs/specs/markdown-check.md`
       Depends on: T1
       Detail: [T2](../plans/2026-12-16_task-cleanup.md#task-2)
-- [ ] **T3 — Make libra-ship replace task links with the note**
+- [x] **T3 — Make libra-ship replace task links with the note**
       Done means: `evals/run.sh` asserts the note format and kept plan, and
       `bash scripts/test.sh` exits 0.
       Touches: `skills/libra-ship/SKILL.md`, `evals/run.sh`, `evals/skills/libra-ship/evals.json`
