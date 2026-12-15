@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_task-cleanup.md
 ---
 # Clean task files and task links when a feature closes
 
-Stopped at: all tasks done; ready to verify
+Stopped at: all tasks verified; ready for review
 
 ## Checkpoint — after T1
 

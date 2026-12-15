@@ -78,19 +78,19 @@ stale task or a dead link. The decision is recorded in
 
 ## Acceptance criteria
 
-- [ ] `bash scripts/test.sh` exits 0 and prints the six green lines.
-- [ ] `bash scripts/test-check-docs.sh` fails when a closed row links a task
+- [x] `bash scripts/test.sh` exits 0 and prints the six green lines.
+- [x] `bash scripts/test-check-docs.sh` fails when a closed row links a task
   file, when a `task <slug> — done, file removed` note's task file exists, or
   when any doc under `docs/` links a missing task file and `docs/PROJECT.md` is
   checked.
-- [ ] A closed row with the note and no task file, an `in progress` row with its
+- [x] A closed row with the note and no task file, an `in progress` row with its
   task file, and prose/backticked task mentions all pass.
-- [ ] `docs/tasks/` holds no file for a `done` row; `docs/PROJECT.md` and the
+- [x] `docs/tasks/` holds no file for a `done` row; `docs/PROJECT.md` and the
   plugin plan replace every removed task link with the note and keep every
   plan file.
-- [ ] `cmp -s scripts/check-docs.sh`
+- [x] `cmp -s scripts/check-docs.sh`
   `skills/libra-bootstrap-project/scripts/check-docs.sh` exits 0.
-- [ ] `libra-ship` names deletion, link replacement and the note; `libra-release`
+- [x] `libra-ship` names deletion, link replacement and the note; `libra-release`
   and `libra-project-status` name the report-only behavior and `libra-ship`.
 
 ## Out of scope
