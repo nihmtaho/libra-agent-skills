@@ -27,12 +27,10 @@ or a release with nothing to record.
 ## Steps
 
 1. Four gates, stop at the first that fails:
-   - `git rev-parse --abbrev-ref HEAD` prints the default branch, never a feature
-     branch.
+   - `git rev-parse --abbrev-ref HEAD` prints the default branch, never a feature branch.
    - `git status --short` prints nothing.
    - `git status -sb` says neither `ahead of` nor `behind`, and names an upstream.
-   - `git tag -l v<version>` and `git ls-remote --tags origin refs/tags/v<version>`
-     both exit 0 and print nothing.
+   - `git tag -l v<version>` and `git ls-remote --tags origin refs/tags/v<version>` both exit 0 and print nothing.
 
    A tag cut from a feature branch is public before review; moving it afterwards
    is a lie. Ahead means push, behind means pull, no upstream means set one.
@@ -47,7 +45,9 @@ or a release with nothing to record.
    Removed, one line per change, never per file. An empty section means there is
    no release: stop.
 4. Suite green on this exact commit, run as `## Run & verify` says. Green from
-   before the last merge is not green.
+   before the last merge is not green. Run `bash scripts/check-docs.sh
+   docs/PROJECT.md`: if a closed feature still has a task file or a dead task
+   link, report the FAIL and name `libra-ship`, never fix it.
 5. Tag annotated on the default branch tip, then push the branch, then the tag:
    `git tag -a v<version> -m "<one line>"`, `git push origin <branch>`,
    `git push origin v<version>`.
@@ -76,5 +76,5 @@ behind its upstream; when the tree is dirty; when the tag exists locally or on
 the remote; when `docs/RELEASE.md` is missing and the human has not said where
 a version must appear, or says no and the `none` line is written; when the
 changelog section is empty; when the scheme is `none` or a rule this skill does
-not know; when the suite is red; or when the release gate fails. Report which
-gate failed and the command output that shows it.
+not know; when the suite or task check is red; or when the release gate fails.
+Report which gate failed and the command output that shows it.

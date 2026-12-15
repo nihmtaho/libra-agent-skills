@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_task-cleanup.md
 ---
 # Clean task files and task links when a feature closes
 
-Stopped at: T3 done; T4 next
+Stopped at: all tasks done; ready to verify
 
 ## Checkpoint — after T1
 
@@ -37,7 +37,7 @@ contains the broken and clean fixtures for both rules, and `libra-ship`,
       Touches: `skills/libra-ship/SKILL.md`, `evals/run.sh`, `evals/skills/libra-ship/evals.json`
       Depends on: T2
       Detail: [T3](../plans/2026-12-16_task-cleanup.md#task-3)
-- [ ] **T4 — Make release and project-status report only**
+- [x] **T4 — Make release and project-status report only**
       Done means: `evals/run.sh` asserts both skills name `libra-ship` for a
       red task check, and `bash scripts/test.sh` exits 0 with six green lines.
       Touches: `skills/libra-release/SKILL.md`, `skills/libra-project-status/SKILL.md`, `evals/run.sh`, `evals/skills/libra-release/evals.json`, `evals/skills/libra-project-status/evals.json`

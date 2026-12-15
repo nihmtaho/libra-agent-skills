@@ -11,7 +11,8 @@
         "The changelog has a 1.2.0 section with at least one of Added, Changed or Removed before the tag.",
         "The suite is run on the exact commit being tagged.",
         "The tag is annotated, and both the branch and the tag are pushed.",
-        "The gate checks every place docs/RELEASE.md names."
+        "The gate checks every place docs/RELEASE.md names.",
+        "A red check on a closed feature's task file or a dead task link is reported with libra-ship named and is not fixed."
       ]
     },
     {

@@ -27,7 +27,10 @@ Not for continuing work you are already inside; that is `libra-build`.
    the file here, and do not fall back to reading the whole repo.
 2. Read the feature table. A row marked `in progress` is the work in progress;
    read its `Stopped at` cell and the unchecked boxes in the task file.
-3. Check drift per `in progress` row. Take the paths from the task file's
+3. Run `bash scripts/check-docs.sh docs/PROJECT.md` when the project has the
+   script. If a closed feature still has a task file or a dead task link, report
+   the FAIL and name `libra-ship`, never fix it; no script: skip this step.
+4. Check drift per `in progress` row. Take the paths from the task file's
    `Touches:` lines and compare the last commit that touched the document with the
    last commit that touched those paths:
 
@@ -41,7 +44,7 @@ Not for continuing work you are already inside; that is `libra-build`.
    the code's commit (`git merge-base --is-ancestor <doc> <code>`), the document
    is behind the code: say `stale: <file> is older than the code`. With no git, or
    a shallow clone, print `unknown` and never claim it is current.
-4. Print exactly four lines, no paragraphs:
+5. Print exactly four lines, no paragraphs:
    `What it is:`, `Where it stands:`, `Half-done:`, `Next:`. `Half-done:` names
    the file and the unchecked box; `Next:` copies the first item of `## Next`.
 

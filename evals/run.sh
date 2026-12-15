@@ -274,6 +274,8 @@ has libra-ship 'task <slug> — dropped, file removed' 'a dropped task link may 
 has libra-ship 'the plan stays as history' 'a shipped feature deletes its plan'
 write_body "$root/skills/libra-ship/SKILL.md" | grep -qF 'replaced by the note' ||
   { echo "FAIL libra-ship: Write does not name the replaced task links"; fail=1; }
+has libra-release 'report the FAIL and name `libra-ship`' 'a stale task check is fixed during a release'
+has libra-project-status 'report the FAIL and name `libra-ship`' 'a stale task check is fixed by status'
 grep -qF 'Rules gate, from `docs/RELEASE.md`' "$root/skills/libra-release/SKILL.md" ||
   { echo "FAIL libra-release: the version scheme is inferred, not read from the rules file"; fail=1; }
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||
