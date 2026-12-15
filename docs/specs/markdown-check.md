@@ -1,6 +1,6 @@
 ---
 title: Check a markdown file whenever a skill writes one
-updated: 2026-12-09
+updated: 2026-12-16
 ---
 # markdown check after every write
 
@@ -67,6 +67,18 @@ pre-convention plan keeps its content. A shipped template's `plan:` and `Detail:
 values carry `<placeholders>`; they are skipped, and every real task file is
 checked as written.
 
+Cross-file task rules, only when a real `docs/PROJECT.md` is checked (a
+template is skipped):
+
+1. A `## Features` row whose status is `done` or `dropped` must not contain a
+   markdown link resolving under `docs/tasks/`.
+2. A plain-text note `task <slug> — done, file removed` (or `dropped`) in any
+   `docs/**/*.md` outside fences and code spans must not have
+   `docs/tasks/<slug>.md` on disk.
+3. Every markdown link in `docs/**/*.md` outside fences and code spans that
+   resolves under `docs/tasks/` must exist, reported against the file and line
+   that holds it. Prose and backticked mentions are not links.
+
 Output: silence and exit 0 when clean; one `FAIL <path>:<line>: <rule>` per
 problem and exit 1 otherwise.
 
@@ -93,6 +105,10 @@ existing `scripts/check-docs.sh`: keep the project's file and say so in one line
 - [x] Observation: the `## Features` table in this repo's `docs/PROJECT.md` shipped
       without a separator row and rendered as text; rule 8 caught it on the next
       run (this repo, 2026-11-18).
+- [x] `test-check-docs.sh` fails a closed row linking a task file, a note whose
+      task file exists, and a missing task link in a plan, spec or ADR found
+      while checking `docs/PROJECT.md`; a clean closed note, a live task and
+      backticked mentions pass (this repo, 2026-12-16).
 
 ## Out of scope
 

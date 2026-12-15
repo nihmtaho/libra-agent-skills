@@ -3187,6 +3187,101 @@ for trigger in \
   fi
 done
 
+# Cross-file task rules run when a real docs/PROJECT.md is checked: a closed
+# feature must not keep or link its task file, and every task link in docs/ must
+# resolve. Backticked mentions and live tasks stay clean.
+project_head() {
+  cat <<'EOF'
+---
+title: t
+updated: 2026-12-16
+---
+# t
+
+## Run & verify
+x
+
+## Module map
+x
+
+## Features
+| Feature | Status | Stopped at | Docs |
+|---|---|---|---|
+EOF
+}
+project_tail() {
+  cat <<'EOF'
+
+## Decisions
+x
+
+## Next
+x
+EOF
+}
+
+mkdir -p "$tmp/taskclosed/docs/tasks"
+{ project_head; cat <<'EOF'
+| old thing | done | | [task](tasks/old.md) |
+EOF
+  project_tail; } > "$tmp/taskclosed/docs/PROJECT.md"
+printf '# old\n' > "$tmp/taskclosed/docs/tasks/old.md"
+expect_fail "closed row links a task file" "closed feature links a task file" \
+  "$tmp/taskclosed/docs/PROJECT.md"
+
+mkdir -p "$tmp/tasknote/docs/tasks"
+{ project_head; cat <<'EOF'
+| old thing | done | | task old — done, file removed |
+EOF
+  project_tail; } > "$tmp/tasknote/docs/PROJECT.md"
+printf '# old\n' > "$tmp/tasknote/docs/tasks/old.md"
+expect_fail "note names an existing task file" "removed task file still exists" \
+  "$tmp/tasknote/docs/PROJECT.md"
+
+i=0
+for kind in plan spec adr; do
+  i=$((i+1))
+  d="$tmp/tasklink$i/docs"
+  mkdir -p "$d/plans" "$d/specs" "$d/adr" "$d/tasks"
+  { project_head; cat <<'EOF'
+| live thing | in progress | | [task](tasks/live.md) |
+EOF
+    project_tail; } > "$d/PROJECT.md"
+  printf '# live\n' > "$d/tasks/live.md"
+  case "$kind" in
+    plan) printf 'plan [T1](../tasks/gone.md)\n' > "$d/plans/2026-12-16_x.md" ;;
+    spec) printf 'spec [task](../tasks/gone.md)\n' > "$d/specs/x.md" ;;
+    adr) printf 'adr [task](../tasks/gone.md)\n' > "$d/adr/0001-x.md" ;;
+  esac
+  expect_fail "missing task link in $kind" "task link target not found: ../tasks/gone.md" \
+    "$d/PROJECT.md"
+done
+
+mkdir -p "$tmp/taskgood1/docs"
+{ project_head; cat <<'EOF'
+| old thing | done | | task old — done, file removed |
+EOF
+  project_tail; } > "$tmp/taskgood1/docs/PROJECT.md"
+expect_clean "closed row with note and no task file" "$tmp/taskgood1/docs/PROJECT.md"
+
+mkdir -p "$tmp/taskgood2/docs/tasks"
+{ project_head; cat <<'EOF'
+| live thing | in progress | | [task](tasks/live.md) |
+EOF
+  project_tail; } > "$tmp/taskgood2/docs/PROJECT.md"
+printf '# live\n' > "$tmp/taskgood2/docs/tasks/live.md"
+expect_clean "in progress row with its task file" "$tmp/taskgood2/docs/PROJECT.md"
+
+mkdir -p "$tmp/taskgood3/docs/plans" "$tmp/taskgood3/docs/tasks"
+{ project_head; cat <<'EOF'
+| old thing | done | | task closed — done, file removed |
+EOF
+  project_tail; } > "$tmp/taskgood3/docs/PROJECT.md"
+printf 'Mention `../tasks/gone.md` and `task old — done, file removed` only.\n' \
+  > "$tmp/taskgood3/docs/plans/2026-12-16_x.md"
+printf '# old\n' > "$tmp/taskgood3/docs/tasks/old.md"
+expect_clean "backticked task mentions and clean note" "$tmp/taskgood3/docs/PROJECT.md"
+
 # The shipped templates and this repo's own documents must stay clean: a checker
 # that cries wolf is as wrong as one that misses a broken file. Feature plans
 # (those with spec:) are swept; pre-convention plans without spec: are history.

@@ -22,6 +22,22 @@ has_anchor() { # <file> <id>
     END { exit !found }' "$1"
 }
 
+normpath() { # <base dir> <target>; prints the collapsed path
+  awk -v b="$1" -v t="$2" 'BEGIN {
+    p = (b == "" ? t : b "/" t)
+    abs = (p ~ /^\//)
+    n = split(p, a, "/"); k = 0
+    for (i = 1; i <= n; i++) {
+      if (a[i] == "" || a[i] == ".") continue
+      if (a[i] == "..") { if (k > 0) k--; continue }
+      s[++k] = a[i]
+    }
+    out = ""
+    for (i = 1; i <= k; i++) out = out (i > 1 ? "/" : "") s[i]
+    print (abs ? "/" : "") out
+  }'
+}
+
 for f in "$@"; do
   if [ ! -f "$f" ]; then
     echo "FAIL $f:0: not a markdown file (pass file paths, not directories)"
@@ -211,6 +227,96 @@ for f in "$@"; do
       { echo "FAIL $f:1: missing heading '## $h'"; fail=1; }
   done <<< "$(printf '%s' "$need" | tr '|' '\n')"
   case "$type" in
+    project)
+      case "$fl" in
+        */docs/project.md|docs/project.md)
+          docsroot=$(dirname "$f")
+          tasksroot=$(normpath "$docsroot" tasks)
+          rows=$(prose "$fmend" "$f" | awk -F'\t' '
+            { n = $1; line = substr($0, index($0, "\t") + 1)
+              if (line ~ /^##[ \t]+Features([ \t]|$)/) { infeat = 1; next }
+              if (infeat && line ~ /^##[ \t]/) infeat = 0
+              if (!infeat || line !~ /^\|/) next
+              s = line; sub(/^\|/, "", s); sub(/\|[ \t]*$/, "", s)
+              c = split(s, a, "|")
+              if (c < 4) next
+              status = tolower(a[2]); gsub(/^[ \t]+|[ \t]+$/, "", status)
+              if (status != "done" && status != "dropped") next
+              t = a[4]
+              while (match(t, /\]\([^)]*\)/)) {
+                print n "\t" substr(t, RSTART + 2, RLENGTH - 3)
+                t = substr(t, RSTART + RLENGTH)
+              }
+            }')
+          while IFS=$'\t' read -r ln target; do
+            [ -n "${target:-}" ] || continue
+            target=${target%%\"*}; target=${target%" "}; target=${target%%#*}
+            case "$target" in ''|http://*|https://*|mailto:*|\#*) continue ;; esac
+            case "$target" in *'<'*) continue ;; esac
+            nt=$(normpath "$docsroot" "$target")
+            case "$nt" in
+              "$tasksroot"/*)
+                echo "FAIL $f:$ln: closed feature links a task file: $target"; fail=1 ;;
+            esac
+          done <<< "$rows"
+          while IFS= read -r df; do
+            [ -n "$df" ] || continue
+            same=0
+            [ "$(normpath "$(pwd)" "$df")" = "$(normpath "$(pwd)" "$f")" ] && same=1
+            hits=$(awk '
+              function emit(n, kind, val) { printf "%d\t%s\t%s\n", n, kind, val }
+              BEGIN { infm = 0; fence = ""; fw = 0 }
+              NR == 1 && $0 == "---" { infm = 1; next }
+              infm { if ($0 == "---") infm = 0; next }
+              { n = NR; line = $0; sub(/^ {0,3}/, "", line)
+                if (match(line, /^(`{3,}|~{3,})/)) {
+                  ch = substr(line, 1, 1); w = RLENGTH; rest = substr(line, RLENGTH + 1)
+                  if (fence == "") { fence = ch; fw = w }
+                  else if (ch == fence && w >= fw && rest ~ /^[ \t]*$/) fence = ""
+                  next }
+                if (fence != "") next
+                gsub(/`[^`]*`/, "", line)
+                t = line
+                while (match(t, /\]\([^)]*\)/)) {
+                  emit(n, "LINK", substr(t, RSTART + 2, RLENGTH - 3))
+                  t = substr(t, RSTART + RLENGTH)
+                }
+                u = line
+                while (match(u, /task [a-z0-9][a-z0-9-]* — (done|dropped), file removed/)) {
+                  s = substr(u, RSTART, RLENGTH)
+                  sub(/^task /, "", s); sub(/ — .*/, "", s)
+                  emit(n, "NOTE", s)
+                  u = substr(u, RSTART + RLENGTH)
+                }
+              }' "$df")
+            while IFS=$'\t' read -r ln kind val; do
+              [ -n "${val:-}" ] || continue
+              case "$kind" in
+                NOTE)
+                  [ -e "$docsroot/tasks/$val.md" ] && {
+                    echo "FAIL $df:$ln: removed task file still exists: docs/tasks/$val.md"
+                    fail=1; }
+                  ;;
+                LINK)
+                  [ "$same" = 1 ] && continue
+                  target=${val%%\"*}; target=${target%" "}; target=${target%%#*}
+                  case "$target" in ''|http://*|https://*|mailto:*|\#*) continue ;; esac
+                  case "$target" in *'<'*) continue ;; esac
+                  nt=$(normpath "$(dirname "$df")" "$target")
+                  case "$nt" in
+                    "$tasksroot"/*)
+                      [ -e "$(dirname "$df")/$target" ] ||
+                        { echo "FAIL $df:$ln: task link target not found: $target"
+                          fail=1; }
+                      ;;
+                  esac
+                  ;;
+              esac
+            done <<< "$hits"
+          done < <(find "$docsroot" -type f -name '*.md' | sort)
+          ;;
+      esac
+      ;;
     task)
       grep -qE '^Stopped at:' "$f" || { echo "FAIL $f:1: missing 'Stopped at:'"; fail=1; }
       grep -qE '^[[:space:]]*(>[[:space:]]*)*[-*+][[:space:]]+\[[ xX]\]' "$f" || { echo "FAIL $f:1: no task checkbox"; fail=1; }

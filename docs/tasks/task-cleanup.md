@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_task-cleanup.md
 ---
 # Clean task files and task links when a feature closes
 
-Stopped at: T1 done; T2 next
+Stopped at: T2 done; T3 next
 
 ## Checkpoint — after T1
 
@@ -24,7 +24,7 @@ contains the broken and clean fixtures for both rules, and `libra-ship`,
       no closed row or plan links a deleted task.
       Touches: `docs/tasks/`, `docs/PROJECT.md`, `docs/plans/2026-11-25_plugin-distribution.md`
       Detail: [T1](../plans/2026-12-16_task-cleanup.md#task-1)
-- [ ] **T2 — Add the cross-file task rules to the checker**
+- [x] **T2 — Add the cross-file task rules to the checker**
       Done means: `bash scripts/test-check-docs.sh` prints `fixtures passed`
       with red fixtures for a closed row linking a task, a note whose task
       exists, and a missing task link found from `docs/PROJECT.md`.
