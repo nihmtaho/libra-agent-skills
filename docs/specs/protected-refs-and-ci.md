@@ -13,7 +13,7 @@ word of a stale local run.
 
 ## Use cases
 1. A change on a short branch merges into `main` as a merge commit titled
-   `Merge #N: <short description>`, after the required check `check / test` is
+   `Merge #N: <short description>`, after the required check `test` is
    green.
 2. A docs-only PR — only `docs/**`, `README.md` or `CHANGELOG.md` — reports the
    check green without running the six suites.
@@ -25,12 +25,13 @@ word of a stale local run.
   template; one job `test` on `push` and `pull_request`. Its first step diffs
   the changed files against the PR base (or the push's `before`): if any file
   is outside docs, the suite step runs `bash scripts/test.sh`; otherwise it is
-  skipped. The job itself always runs, so the required check `check / test`
+  skipped. The job itself always runs, so the required check `test`
   always reports.
 - `.github/rulesets/default-branch.json` — requires a pull request and the
-  check `check / test`, blocks deletion and force push, requires resolved
-  conversations and a merge title matching `^Merge #[0-9]+: `. No
-  linear-history rule; no required approvals.
+  check `test`, blocks deletion and force push, and requires resolved
+  conversations. No linear-history rule and no required approvals; the merge
+  title is a convention, not a rule, because GitHub refuses
+  metadata-restriction rules on a user-owned repository.
 - `.github/rulesets/release-branch.json` — blocks deletion and force push on
   `refs/heads/release/**`.
 - `.github/rulesets/release-tags.json` — blocks deletion and force push on
@@ -56,13 +57,12 @@ word of a stale local run.
 - `bash scripts/test.sh` — the repo's own check still exits 0; the workflow
   runs this unchanged.
 - failure path: a PR touching only `docs/` reports green without the six
-  suites; a delete of `main` or a `v*` tag is refused; a merge title without
-  `Merge #N: ` is refused.
+  suites; a delete of `main` or a `v*` tag is refused.
 
 ## Acceptance criteria
 - [ ] `gh api repos/nihmtaho/libra-agent-skills/rulesets` lists the three
       rulesets as `active`, and the read-back matches the files.
-- [ ] The PR's `check / test` is green; a docs-only follow-up reports green
+- [ ] The PR's `test` check is green; a docs-only follow-up reports green
       with the suite step skipped.
 - [ ] `gh api repos/nihmtaho/libra-agent-skills` returns
       `allow_merge_commit: true`, `allow_squash_merge: false`,

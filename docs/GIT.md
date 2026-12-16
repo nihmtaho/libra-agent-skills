@@ -31,7 +31,7 @@ every merge after that date is one. Decided in
 [ADR-0012](adr/0012-merges-name-their-pr.md), which replaces the
 fast-forward-or-squash table.
 
-The gate is the required check `check / test`, not a review: this repository
+The gate is the required check `test`, not a review: this repository
 has one contributor, and a required approval would block every PR. Never
 bypass a red check with `--admin`.
 
@@ -72,9 +72,12 @@ Three rulesets, the JSON under `.github/rulesets/`, applied with `gh api
 --method POST repos/{owner}/{repo}/rulesets --input <file>` after the human
 approves, and read back with `gh api repos/{owner}/{repo}/rulesets`:
 
-- `default branch` — a pull request and the check `check / test` are required,
-  deletion and force pushes are blocked, conversations must be resolved, and
-  the merge title must match `^Merge #[0-9]+: `. No linear-history rule.
+- `default branch` — a pull request and the check `test` are required,
+  deletion and force pushes are blocked, and conversations must be resolved.
+  The context is the job name, not the workflow name. No linear-history
+  rule. The `Merge #N: <short description>` title is a
+  convention typed at the merge box: GitHub refuses metadata-restriction
+  rules on a user-owned repository, so no server rule can hold the pattern.
 - `release branches` — deletion and force pushes blocked on `release/**`.
 - `release tags` — deletion and force pushes blocked on `v*`.
 
