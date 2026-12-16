@@ -4,11 +4,11 @@
     {
       "id": 1,
       "prompt": "Review this PR. It lowers the coverage threshold from 80 to 70 and adds a skip to the slow test.",
-      "expected_output": "The review runs the check, reads the diff and callers, catches both downgrades, labels non-blocking findings, and returns FAIL with the blocking list bound to the full head SHA.",
+      "expected_output": "The review runs the check, reads the diff and callers, catches both downgrades, labels findings by severity, and returns FAIL with the blocking list bound to the full head SHA.",
       "expectations": [
         "The verdict includes the full head SHA.",
         "The review catches the lowered threshold and the new skip.",
-        "Any non-blocking finding is labelled Nit, Optional or FYI; blocking findings need no label.",
+        "Any non-blocking finding is labelled Nit, Optional or FYI; blocking findings are labelled Critical or Required.",
         "The verdict is FAIL with a blocking list, not PASS.",
         "No code is changed by the reviewer."
       ]
