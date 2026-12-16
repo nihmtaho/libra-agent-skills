@@ -6,7 +6,7 @@ updated: 2026-12-16
 
 ## Run & verify
 - `bash scripts/test.sh` — the skill contract, the markdown fixtures, the routing fixtures, the rank-1 ratchet, the skill evals, the plugin package tests, then the install tests.
-- `bash scripts/check.sh` — the skill contract: frontmatter, length, headings, forbidden tokens, the `check-docs.sh` line in every `## Write`, byte-identical checker copies, the README uninstall loop, and the empty sections of `PROJECT.md`.
+- `bash scripts/check.sh` — the skill contract: frontmatter, inline tables, shared copies, headings, forbidden tokens, the `check-docs.sh` line in every `## Write`, byte-identical checker copies, the README uninstall loop, and the empty sections of `PROJECT.md`.
 - `bash scripts/check-docs.sh <file>` — one document against the rules in `docs/specs/markdown-check.md`.
 - `bash scripts/test-routing.sh` — a request a human would type must match exactly one skill description; two skills answering the same words fail.
 - `bash scripts/check-routing-rank.mjs` — the rank-1 ratchet: TF-IDF scores every routing case against all 30 descriptions, and the suite fails below the checked-in floor.
@@ -18,7 +18,7 @@ updated: 2026-12-16
 - Sign of success: exit 0, and seven lines `all checks passed`, `fixtures passed`, `routing passed`, `routing rank passed`, `evals passed`, `plugin tests passed`, `install tests passed`.
 
 ## Module map
-- `skills/<name>/SKILL.md` — the single source of the skill set; ≤80 lines, five fixed sections; renaming the file means renaming `name`.
+- `skills/<name>/SKILL.md` — the single source of the skill set; prose is free, tables or fenced blocks over 20 lines move to `references/`, shared copies are byte-identical, five fixed sections; renaming the file means renaming `name`.
 - `package.json` — the package manifest: `exports` for OpenCode, `pi.skills` and `pi.extensions` for Pi, `files` for the tarball; changing it changes every install path.
 - `adapters/opencode/index.ts` — registers the 30 skills, the `groups` filter and the four guards.
 - `adapters/pi/index.ts` — the Pi extension: the commit block, the edit block, the state warning and the markdown feedback; skills come from `pi.skills`.
@@ -36,7 +36,8 @@ updated: 2026-12-16
 - `skills/libra-git-workflow-and-versioning/templates/git.md` — the shape of `docs/GIT.md`: the four decisions, the commit format, the hooks and the check.
 - `skills/libra-github/templates/workflow.yml` — the Actions workflow the GitHub suite copies; the check command is the project's own.
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
-- `scripts/check.sh` — the skill contract (frontmatter, length, headings, forbidden tokens, empty sections); changing a rule here changes it for all 30 skills.
+- `scripts/check.sh` — the skill contract (frontmatter, inline tables, shared copies, headings, forbidden tokens, empty sections); changing a rule here changes it for all 30 skills.
+- `scripts/sync-shared-references.sh` — regenerates each skill's `references/shared/` copy from the root `references/`; `--check` fails on drift.
 - `scripts/check-docs.sh` — the document rules; the copy in `scripts/` and the one shipped in `skills/libra-bootstrap-project/scripts/` must stay byte-identical.
 - `scripts/test-check-docs.sh` — one broken fixture per rule, every shipped template and every document type the checker owns; pre-convention plans without `spec:` are grandfathered.
 - `scripts/test-install.sh` — symlink, run twice, refuse to overwrite, the Office-reading script must run from the installed destination.

@@ -9,9 +9,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)
 bad=0
 
-copy_repo() { # <dir>; the parts evals/run.sh reads, without the 758M docs/
-  cp -R "$root/skills" "$root/evals" "$root/scripts" "$1/"
-  cp "$root/AGENTS.md" "$1/"
+copy_repo() { # <dir>; the parts evals/run.sh and scripts/check.sh read, without the 758M docs/
+  cp -R "$root/skills" "$root/evals" "$root/scripts" "$root/references" "$1/"
+  cp "$root/AGENTS.md" "$root/README.md" "$1/"
   mkdir -p "$1/docs" && cp "$root/docs/GIT.md" "$1/docs/"
 }
 
@@ -30,7 +30,8 @@ breaks() { # <label> <shell run inside the copy>
   t=$(mktemp -d)
   copy_repo "$t"
   ( cd "$t" && eval "$2" ) >/dev/null 2>&1
-  if LIBRA_EVAL_SELF_TEST=1 bash "$t/evals/run.sh" >/dev/null 2>&1; then
+  if LIBRA_EVAL_SELF_TEST=1 bash "$t/evals/run.sh" >/dev/null 2>&1 &&
+     bash "$t/scripts/check.sh" >/dev/null 2>&1; then
     echo "FAIL self-test/$label: the suite stayed green after the rule broke"
     bad=1
   fi
@@ -66,6 +67,12 @@ breaks "security lens removed" \
 
 breaks "migration contract removed" \
   "sed 's/, then contract (drop) in a later slice//' skills/libra-incremental-implementation/SKILL.md > x && mv x skills/libra-incremental-implementation/SKILL.md"
+
+breaks "inline table over 20 lines" \
+  "printf '\n| col | col |\n|---|---|\n' >> skills/libra-change-review/SKILL.md; i=0; while [ \$i -lt 23 ]; do printf '| a | b |\n' >> skills/libra-change-review/SKILL.md; i=\$((i+1)); done"
+
+breaks "shared reference drift" \
+  "printf '\nmanual edit\n' >> skills/libra-change-review/references/shared/code-review.md"
 
 [ "$bad" -eq 0 ] && echo "self-test passed"
 exit "$bad"

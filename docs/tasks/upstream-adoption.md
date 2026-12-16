@@ -6,13 +6,13 @@ plan: ../plans/2026-12-16_upstream-adoption.md
 ---
 # Upstream adoption
 
-Stopped at: not started
+Stopped at: T1 done; T2 rename and merge not started
 
 ## Checkpoint — after T1
 `bash scripts/test.sh` exits 0 with the six green lines, and a `SKILL.md` over 80 lines passes
 while one with a 25-line inline table fails.
 
-- [ ] **T1 — Free the prose, bound the tables, add shared references**
+- [x] **T1 — Free the prose, bound the tables, add shared references**
       Done means: `bash scripts/test.sh` exits 0 with the six green lines
       Touches: `scripts/check.sh`, `scripts/sync-shared-references.sh`, `references/`,
       `docs/CONSTRAINTS.md`, `docs/PROJECT.md`
