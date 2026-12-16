@@ -12,7 +12,7 @@ Stopped at: ready to build
 `bash scripts/test.sh` exits 0 with the six green lines on `feat/upstream-adoption`;
 the branch stays the current one by the owner's instruction.
 
-- [ ] **T1 — The done checklist becomes a gate with red flags**
+- [x] **T1 — The done checklist becomes a gate with red flags**
       Done means: the file has checkbox items, a red-flags section and the
       acceptance-criteria distinction, and `bash scripts/test.sh` exits 0
       Touches: `skills/libra-incremental-implementation/references/definition-of-done.md`
