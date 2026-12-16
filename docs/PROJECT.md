@@ -5,16 +5,17 @@ updated: 2026-12-16
 # 30 skills for coding agents, built around one state file so a project can be reopened six months later
 
 ## Run & verify
-- `bash scripts/test.sh` — the skill contract, the markdown fixtures, the routing fixtures, the skill evals, the plugin package tests, then the install tests.
+- `bash scripts/test.sh` — the skill contract, the markdown fixtures, the routing fixtures, the rank-1 ratchet, the skill evals, the plugin package tests, then the install tests.
 - `bash scripts/check.sh` — the skill contract: frontmatter, length, headings, forbidden tokens, the `check-docs.sh` line in every `## Write`, byte-identical checker copies, the README uninstall loop, and the empty sections of `PROJECT.md`.
 - `bash scripts/check-docs.sh <file>` — one document against the rules in `docs/specs/markdown-check.md`.
 - `bash scripts/test-routing.sh` — a request a human would type must match exactly one skill description; two skills answering the same words fail.
+- `bash scripts/check-routing-rank.mjs` — the rank-1 ratchet: TF-IDF scores every routing case against all 30 descriptions, and the suite fails below the checked-in floor.
 - `bash evals/run.sh` — contract evals for the Define and Build skills, one owner per artifact, and a mutation self-test that proves the suite can go red.
 - `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one.
 - `bash evals/behavior/run.sh <case>` — prepares a sandbox and prints the prompt; `--verify <dir>` grades it, `--self-test` proves the grader can fail.
 - `bash evals/routing/run.sh` — the requests a model must route to the right skill; `--verify <dir>` grades the answers, `--self-test` proves the grader can fail.
 - `bash scripts/test-plugins.sh` — the plugin package: 30 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
-- Sign of success: exit 0, and six lines `all checks passed`, `fixtures passed`, `routing passed`, `evals passed`, `plugin tests passed`, `install tests passed`.
+- Sign of success: exit 0, and seven lines `all checks passed`, `fixtures passed`, `routing passed`, `routing rank passed`, `evals passed`, `plugin tests passed`, `install tests passed`.
 
 ## Module map
 - `skills/<name>/SKILL.md` — the single source of the skill set; ≤80 lines, five fixed sections; renaming the file means renaming `name`.
@@ -25,7 +26,8 @@ updated: 2026-12-16
 - `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share.
 - `scripts/test-plugins.sh` — parses 30 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
 - `.claude-plugin/marketplace.json` — groups the 30 skills for `npx skills add`; every skill appears exactly once.
-- `.github/workflows/check.yml` — the one CI workflow, the required check `test`; it runs `bash scripts/test.sh` unless the change touched only `docs/`, `README.md` or `CHANGELOG.md`.
+- `.github/workflows/check.yml` — the one CI workflow, the required check `test`; it runs `bash scripts/test.sh` unless the change touched only `docs/`, `README.md` or `CHANGELOG.md`; `plugin-macos` runs the plugin suite on macOS and `smoke` installs the real plugin through the Claude marketplace, both non-required.
+- `scripts/check-routing-rank.mjs` — the rank-1 ratchet over the routing cases: the floor is the measured baseline and lives in the file; changing it changes the CI bar.
 - `.github/rulesets/` — the three protection files: the default branch (PR and check required, no deletion), `release/**` and `v*` (no deletion, no force push); applied with `gh api` after approval.
 - `skills/libra-bootstrap-project/references/` — the `AGENTS.md` template and the old-repo rebuild steps.
 - `skills/libra-start/references/routing.md` — the full routing table behind the classifier.
@@ -83,6 +85,7 @@ updated: 2026-12-16
 | the Build pass closes and proves itself | done | | [spec](specs/build-pass.md) · [plan](plans/2026-12-13_build-pass.md) · [adr](adr/0009-build-pass-closes-with-evidence.md) |
 | closed features delete their task file and keep links true | done | | [spec](specs/task-cleanup.md) · [plan](plans/2026-12-16_task-cleanup.md) · task task-cleanup — done, file removed · [adr](adr/0010-closed-feature-deletes-its-task-file.md) |
 | libra-ship records every merge in the target project's changelog | done | | [spec](specs/ship-changelog.md) · [plan](plans/2026-12-16_ship-changelog.md) · [adr](adr/0011-ship-writes-the-changelog-line.md) · task ship-changelog — done, file removed |
+| upstream ci adoption: rank-1 ratchet, macOS plugin job, install smoke, branch squash rule | in progress | | [spec](specs/upstream-ci-adoption.md) · [plan](plans/2026-12-16_upstream-ci-adoption.md) · task upstream-ci-adoption |
 | branch, release and tag rulesets plus the docs-aware CI check | done | | [spec](specs/protected-refs-and-ci.md) · [plan](plans/2026-12-16_protected-refs-and-ci.md) · [adr](adr/0012-merges-name-their-pr.md) · task protected-refs-and-ci — done, file removed |
 
 ## Decisions
