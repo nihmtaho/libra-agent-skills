@@ -2,7 +2,8 @@
 
 A test earns its place by the failure it can report, not by the coverage it
 adds. Prefer the smallest double that still tells the truth, and keep the test
-at the level where the behavior lives.
+at the level where the behavior lives. Use alongside
+`libra-test-driven-development`.
 
 ## Doubles ladder
 

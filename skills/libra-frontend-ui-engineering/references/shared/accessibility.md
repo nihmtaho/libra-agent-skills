@@ -2,7 +2,8 @@
 
 Accessible means operable without a mouse and understandable by a screen
 reader. A clean axe run is necessary, not sufficient: axe pass is not
-conformance.
+conformance. Use alongside `libra-frontend-ui-engineering`.
+Last reviewed: 2026-12-16
 
 ## Keyboard
 

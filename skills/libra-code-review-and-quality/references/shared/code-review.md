@@ -3,7 +3,8 @@
 Judge the diff on the five axes; every finding names its axis. Security is the
 safety axis: authorization on every new path, no secret in the diff or a log,
 untrusted input validated at the boundary, and a new dependency is a
-supply-chain decision.
+supply-chain decision. Use alongside `libra-code-review-and-quality`, and
+`libra-pr-review` at the gate.
 
 ## The five axes
 

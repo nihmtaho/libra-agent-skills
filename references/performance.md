@@ -2,7 +2,10 @@
 
 Measure before changing code, and keep only changes that beat run-to-run noise.
 A request to make something faster starts from a baseline command, a workload
-and a machine; without all three it is a guess.
+and a machine; without all three it is a guess. Use alongside
+`libra-debugging-and-error-recovery` for a target and
+`libra-frontend-ui-engineering` for budgets.
+Last reviewed: 2026-12-16
 
 ## Core Web Vitals
 

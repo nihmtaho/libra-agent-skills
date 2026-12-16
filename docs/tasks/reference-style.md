@@ -6,11 +6,15 @@ plan: ../plans/2026-12-16_reference-style.md
 ---
 # Gate checklists, review dates and the done checklist's red flags
 
-Stopped at: ready to build
+Stopped at: T3 done; ready for the record
 
 ## Checkpoint — before T1
 `bash scripts/test.sh` exits 0 with the six green lines on `feat/upstream-adoption`;
 the branch stays the current one by the owner's instruction.
+
+## Checkpoint — after T3
+Six green lines after each sync; the two walked gates carry checkboxes, every
+reference names its readers, and the two threshold bearers are stamped.
 
 - [x] **T1 — The done checklist becomes a gate with red flags**
       Done means: the file has checkbox items, a red-flags section and the
@@ -24,7 +28,7 @@ the branch stays the current one by the owner's instruction.
       `skills/*/references/shared/security.md` copies
       Depends on: T1
       Detail: [T2](../plans/2026-12-16_reference-style.md#task-2)
-- [ ] **T3 — Owner lines, review dates and the record**
+- [x] **T3 — Owner lines, review dates and the record**
       Done means: `bash scripts/test.sh` exits 0 with the six pass lines and
       the record is true
       Touches: `references/code-review.md`, `references/testing.md`,
