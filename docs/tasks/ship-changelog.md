@@ -12,7 +12,7 @@ Stopped at: not started
 `bash scripts/check.sh` exits 0 with the changelog step in
 `skills/libra-ship/SKILL.md` and the file at or under 80 lines.
 
-- [ ] **T1 — The changelog rule in the skill**
+- [x] **T1 — The changelog rule in the skill**
       Done means: `bash scripts/check.sh` exits 0 and
       `grep -c 'Unreleased' skills/libra-ship/SKILL.md` is at least 1.
       Touches: `skills/libra-ship/SKILL.md`
