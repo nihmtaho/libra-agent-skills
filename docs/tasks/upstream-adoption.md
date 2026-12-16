@@ -25,7 +25,7 @@ while one with a 25-line inline table fails.
       Depends on: T1
       Detail: [T2](../plans/2026-12-16_upstream-adoption.md#task-2)
 - [ ] **T3 — One review skill, one gate skill**
-      Done means: `bash scripts/test.sh` exits 0 with the six green lines over 28 skills
+      Done means: `bash scripts/test.sh` exits 0 with the six green lines over 29 skills
       Touches: `skills/libra-code-review-and-quality/`, `skills/libra-pr-review/`, `evals/`,
       `skills/libra-start/references/routing.md`, the registries
       Depends on: T2

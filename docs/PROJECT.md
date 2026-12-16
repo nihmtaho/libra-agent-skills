@@ -86,7 +86,7 @@ updated: 2026-12-16
 | closed features delete their task file and keep links true | done | | [spec](specs/task-cleanup.md) · [plan](plans/2026-12-16_task-cleanup.md) · task task-cleanup — done, file removed · [adr](adr/0010-closed-feature-deletes-its-task-file.md) |
 | libra-ship records every merge in the target project's changelog | done | | [spec](specs/ship-changelog.md) · [plan](plans/2026-12-16_ship-changelog.md) · [adr](adr/0011-ship-writes-the-changelog-line.md) · task ship-changelog — done, file removed |
 | upstream ci adoption: rank-1 ratchet, macOS plugin job, install smoke, branch squash rule | in progress | | [spec](specs/upstream-ci-adoption.md) · [plan](plans/2026-12-16_upstream-ci-adoption.md) · task upstream-ci-adoption |
-| upstream adoption: no line cap, shared references, the 28-skill restructure, routing truth, measurement, the upstream laws | in progress | task upstream-adoption | [spec](specs/upstream-adoption.md) · [adr 0012](adr/0012-no-line-cap-shared-references.md) · [adr 0013](adr/0013-align-names-with-upstream.md) |
+| upstream adoption: no line cap, shared references, the 29-skill restructure, routing truth, measurement, the upstream laws | in progress | task upstream-adoption | [spec](specs/upstream-adoption.md) · [adr 0012](adr/0012-no-line-cap-shared-references.md) · [adr 0013](adr/0013-align-names-with-upstream.md) |
 | branch, release and tag rulesets plus the docs-aware CI check | done | | [spec](specs/protected-refs-and-ci.md) · [plan](plans/2026-12-16_protected-refs-and-ci.md) · [adr](adr/0012-merges-name-their-pr.md) · task protected-refs-and-ci — done, file removed |
 
 ## Decisions

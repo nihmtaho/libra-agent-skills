@@ -7,7 +7,7 @@ spec: ../specs/upstream-adoption.md
 
 ## Goal
 
-The set becomes 28 skills named for how the work is asked, the contract frees prose length but
+The set becomes 29 skills named for how the work is asked, the contract frees prose length but
 keeps tables in `references/`, shared checklists travel with each skill, the routing table tells
 the truth about the seven out-of-set domains, and the suite measures what the set adds. Every
 task leaves `bash scripts/test.sh` green and lands as one commit.
@@ -34,7 +34,7 @@ with generated per-skill copies.
 
 ## Global Constraints
 
-- The set is 28 skills when the plan is done; no task leaves the suite red or lands more than one
+- The set is 29 skills when the plan is done; no task leaves the suite red or lands more than one
   commit.
 - Prose length is free; a table or fenced block longer than 20 lines lives in `references/` or
   `references/shared/`.
@@ -114,18 +114,19 @@ every registry updated from 30 to 29.
 ### Task 3: One review skill, one gate skill
 
 **Interfaces:** Consumes: the renamed set from Task 2. Produces: `libra-code-review-and-quality`
-holding the judgment, `libra-pr-review` holding the gate, and the set at 28.
+holding the judgment, `libra-pr-review` holding the gate, and the set at 29.
 
-1. Merge `libra-change-review`, `libra-verify-work` and `libra-simplify-change` into
-   `libra-code-review-and-quality`: the five axes, the five bar-lowering moves, the
-   prove-with-a-command discipline and the simplification signals; merge their evals files into
-   its directory.
+1. Merge `libra-change-review` and `libra-verify-work` into
+   `libra-code-review-and-quality`: the five axes, the five bar-lowering moves and the
+   prove-with-a-command discipline; merge their evals files into its directory.
+   `libra-simplify-change` stays its own skill.
 2. Split `libra-pr-review` from the process half: read-only, a fresh session or subagent, the
    verdict bound to the head sha, and PR text read through `libra-handling-untrusted-content`;
    give it its own evals file.
-3. Rewrite the routing rows: the quality, simplification and verify moments point at
-   `libra-code-review-and-quality`, the before-merge moment at `libra-pr-review`; the build pass
-   names the two new skills; the coverage guard covers 28.
+3. Rewrite the routing rows: the quality and verify moments point at
+   `libra-code-review-and-quality`, the simplification moment stays with `libra-simplify-change`,
+   the before-merge moment at `libra-pr-review`; the build pass names the two new skills; the
+   coverage guard covers 29.
 4. Update every cross-reference and registry that still names the three old skills.
 5. Run `bash scripts/test.sh` and land one commit.
 
