@@ -289,9 +289,13 @@ steps_body "$root/skills/libra-git-workflow-and-versioning/SKILL.md" | grep -qF 
 has libra-git-workflow-and-versioning 'may go straight to the default branch only when this file says so' 'a direct commit is allowed without a recorded exception'
 write_body "$root/skills/libra-git-workflow-and-versioning/SKILL.md" | grep -qF 'docs/GIT.md' ||
   { echo "FAIL libra-git-workflow-and-versioning: Write does not name docs/GIT.md"; fail=1; }
-grep -qF "git diff --cached -i -G'password|secret|api_key|token' --name-only" \
-  "$root/skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit" ||
-  { echo "FAIL libra-git-workflow-and-versioning: the pre-commit template does not grep staged text for secrets"; fail=1; }
+pre_hook="$root/skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit"
+grep -qF 'AKIA[0-9A-Z]{16}' "$pre_hook" ||
+  { echo "FAIL libra-git-workflow-and-versioning: the pre-commit template lost the known secret forms"; fail=1; }
+grep -qF 'staged value-shaped secret' "$pre_hook" ||
+  { echo "FAIL libra-git-workflow-and-versioning: the pre-commit template does not refuse value-shaped secrets"; fail=1; }
+grep -qF 'prose about secrets the pattern is wrong' "$pre_hook" ||
+  { echo "FAIL libra-git-workflow-and-versioning: the pre-commit template does not warn on secret words without refusing"; fail=1; }
 
 # --- the pointers: each skill keeps its own rule and names the policy file ---
 has libra-ship-and-release 'not permission to tag'                 'an unmerged project may be tagged after all'
@@ -302,7 +306,7 @@ has libra-ship-and-release 'task <slug> — done, file removed' 'a closed task l
 has libra-ship-and-release 'task <slug> — dropped, file removed' 'a dropped task link may stay without a note'
 has libra-ship-and-release 'the plan stays as history' 'a shipped feature deletes its plan'
 has libra-ship-and-release 'with Added, Fixed, Changed, Deprecated, Removed and Security' 'the changelog lost the Deprecated, Removed or Security group'
-has libra-ship-and-release 'a `!` or `BREAKING CHANGE:` removal to `Removed`, a deprecation to `Deprecated`, a vulnerability fix to `Security`' 'commit types do not map to the changelog groups'
+has libra-ship-and-release 'a `!` or `BREAKING CHANGE:` removal to `Removed`. A `fix:` that closes a vulnerability goes to `Security`, and a change that only deprecates goes to `Deprecated`; both override the type map' 'commit types do not map to the changelog groups'
 write_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF 'replaced by the note' ||
   { echo "FAIL libra-ship-and-release: Write does not name the replaced task links"; fail=1; }
 has libra-ship-and-release 'report the FAIL and name `libra-ship-and-release`' 'a stale task check is fixed during a release'

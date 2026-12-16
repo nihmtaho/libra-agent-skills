@@ -19,12 +19,34 @@ if git rev-parse --verify --quiet HEAD >/dev/null; then
   esac
 fi
 
-secret_files=$(git diff --cached -i -G'password|secret|api_key|token' --name-only || true)
-if [ -n "$secret_files" ]; then
-  echo "pre-commit: refusing commit; staged files look like secrets:" >&2
-  printf '%s\n' "$secret_files" >&2
-  echo "Remove the secret from the staged change, or use git commit --no-verify for a false positive." >&2
+value_re="(password|secret|api_key|token)[[:space:]]*[:=][[:space:]]*[\"'][^\"']{8,}[\"']"
+known_re='AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+word_re='password|secret|api_key|token'
+value_files=""
+word_files=""
+staged=$(git diff --cached --name-only 2>/dev/null || true)
+if [ -n "$staged" ]; then
+  while IFS= read -r file; do
+    [ -n "$file" ] || continue
+    added=$(git diff --cached --no-color -U0 -- "$file" | awk '/^\+\+\+ /{next} /^\+/{print}' || true)
+    [ -n "$added" ] || continue
+    if printf '%s\n' "$added" | grep -Eiq "$value_re" ||
+       printf '%s\n' "$added" | grep -Eq "$known_re"; then
+      value_files="${value_files}${value_files:+; }$file"
+    elif printf '%s\n' "$added" | grep -Eiq "$word_re"; then
+      word_files="${word_files}${word_files:+; }$file"
+    fi
+  done <<EOF
+$staged
+EOF
+fi
+
+if [ -n "$value_files" ]; then
+  echo "pre-commit: refusing commit; staged value-shaped secret in: $value_files" >&2
   exit 1
+fi
+if [ -n "$word_files" ]; then
+  echo "pre-commit: warning: matched $word_files; if this is prose about secrets the pattern is wrong — fix it here and record why" >&2
 fi
 
 if [ -f scripts/test.sh ]; then

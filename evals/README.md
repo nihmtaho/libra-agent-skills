@@ -28,7 +28,7 @@ tag`).
 
 The remaining weakness is structural, not a list of known cases: every check is
 a contiguous run of text, so a rule can be softened by **appending a qualifier
-after** the fragment — `Accessibility, WCAG 2.1 AA: every control that matters`,
+after** the fragment — `Accessibility, WCAG 2.2 AA: every control that matters`,
 `Keep the pyramid 80/15/5 in spirit`, `Validate at the boundary, once per layer`.
 Nothing anchors the end of the sentence, so the qualifier is invisible. Closing
 that needs a different mechanism (an end-of-sentence anchor, or a semantic eval),

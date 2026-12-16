@@ -50,8 +50,9 @@ Merge and close when a verdict passed:
    the plan stays as history; a lying state file means it is not shipped.
    Append one line under the target `CHANGELOG.md`'s `## [Unreleased]`: map each
    commit type from `docs/GIT.md` — `feat:` to `Added`, `fix:` to `Fixed`, the
-   rest to `Changed`, a `!` or `BREAKING CHANGE:` removal to `Removed`, a
-   deprecation to `Deprecated`, a vulnerability fix to `Security`; create the file
+   rest to `Changed`, and a `!` or `BREAKING CHANGE:` removal to `Removed`. A
+   `fix:` that closes a vulnerability goes to `Security`, and a change that only
+   deprecates goes to `Deprecated`; both override the type map. Create the file
    when missing.
 4. Set `## Next` to three items, the first one small.
 5. Work abandoned instead of landed: set the row to `dropped`, delete the task

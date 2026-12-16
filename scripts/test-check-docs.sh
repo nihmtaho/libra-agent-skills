@@ -3001,6 +3001,7 @@ expect_clean "root readme without frontmatter" "$tmp/README.md"
 tree="$tmp/tree"
 mkdir -p "$tree" "$tree/docs"
 cp -R "$root/skills" "$root/scripts" "$root/references" "$tree/"
+cp -R "$root/.githooks" "$tree/"
 cp "$root/docs/PROJECT.md" "$tree/docs/"
 cp "$root/README.md" "$tree/"
 if ! bash "$tree/scripts/check.sh" >/dev/null 2>&1; then
