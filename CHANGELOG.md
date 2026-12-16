@@ -25,6 +25,10 @@ their task file, and the menu resolves every skill.
   `check-docs.sh` fails on a closed feature that still has or links a task file
   and on any docs link to a missing task, and `libra-release` and
   `libra-project-status` report that check without fixing it.
+- a merge through `libra-ship` appends one line to the target project's
+  `CHANGELOG.md` under `## [Unreleased]` — `Added` for `feat:`, `Fixed` for
+  `fix:`, else `Changed` — creating the file when missing, written before the
+  merge so it lands with it; `libra-release` still owns the version section.
 
 ### Changed
 - `libra-build` is three stages: enter, cook, pass. The duplicate question and
