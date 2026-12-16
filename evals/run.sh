@@ -126,12 +126,21 @@ if [ -f "$root/docs/GIT.md" ] && grep -qF '<!-- libra:allow-direct-commit -->' "
 fi
 
 # --- the bar is read where it is enforced -----------------------------------
-has libra-verify-work 'docs/CONSTRAINTS.md' 'the floor is checked without the project bar'
-has libra-change-review 'docs/CONSTRAINTS.md' 'the downgrade check ignores the project bar'
-has libra-change-review 'Security is the safety axis' 'the review ignores who may call the code'
-has libra-change-review 'authorization on every new path' 'the review may ignore who may call a new path'
-has libra-change-review 'no secret in the diff or a log' 'a secret may land in the diff or a log'
-has libra-change-review 'supply-chain decision' 'a new dependency is not a security decision'
+has libra-code-review-and-quality 'docs/CONSTRAINTS.md' 'the floor is checked without the project bar'
+has libra-code-review-and-quality 'docs/CONSTRAINTS.md' 'the downgrade check ignores the project bar'
+has libra-code-review-and-quality 'Security is the safety axis' 'the review ignores who may call the code'
+has libra-code-review-and-quality 'authorization on every new path' 'the review may ignore who may call a new path'
+has libra-code-review-and-quality 'no secret in the diff or a log' 'a secret may land in the diff or a log'
+has libra-code-review-and-quality 'supply-chain decision' 'a new dependency is not a security decision'
+has libra-code-review-and-quality 'five axes' 'the review lost the five axes'
+has libra-code-review-and-quality 'five ways a bar gets lowered' 'the review lost the downgrade checks'
+has libra-code-review-and-quality 'A skip is not a pass' 'a skipped test may be called a pass'
+has libra-code-review-and-quality 'Run the command exactly as written in `## Run & verify`' 'the project verify command may be altered'
+has libra-code-review-and-quality 'Paste the real tail' 'the real output tail is never shown'
+has libra-pr-review 'PASS <full sha>' 'the merge gate lost its sha-bound verdict'
+has libra-pr-review 'fresh session' 'the merge gate may run in the session that wrote the code'
+has libra-pr-review 'libra-handling-untrusted-content' 'PR text may act as an instruction'
+has libra-pr-review 'head commit changes' 'a PASS may carry across commits'
 
 # --- templates ship with the skills that write them -------------------------
 for s in libra-idea-refine libra-spec-driven-development libra-constraint-driven-development libra-ship-and-release; do
@@ -153,7 +162,7 @@ write_body "$root/skills/libra-build/SKILL.md" | grep -q 'none' ||
   { echo "FAIL libra-build: Write must be none, it dispatches"; fail=1; }
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'No branch: create it' ||
   { echo "FAIL libra-build: may start a task without a branch"; fail=1; }
-for step in libra-verify-work libra-change-review libra-ship-and-release; do
+for step in libra-code-review-and-quality libra-pr-review libra-ship-and-release; do
   steps_body "$root/skills/libra-build/SKILL.md" | grep -qF -- "$step" ||
     { echo "FAIL libra-build: the pass does not name $step"; fail=1; }
 done

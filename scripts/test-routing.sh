@@ -67,8 +67,8 @@ route '[Cc]ut a version'                              libra-ship-and-release
 route 'verdict passed'                                libra-ship-and-release
 
 # Two pairs that name nearly the same moment, and must stay apart.
-route 'claim a pass'                                  libra-verify-work
-route 'bound to one commit'                           libra-change-review
+route 'claim a pass'                                  libra-code-review-and-quality
+route 'bound to one commit'                           libra-pr-review
 
 # Four stress prompts: each is ambiguous enough to interview first, but its
 # domain skill still owns the words.

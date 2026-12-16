@@ -135,8 +135,8 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 
 | Skill | What it does |
 |---|---|
-| `libra-verify-work` | Real output, no lowered bar |
-| `libra-change-review` | SHA-bound verdict, five downgrade checks |
+| `libra-code-review-and-quality` | Five review axes, the downgrade checks, real output as proof |
+| `libra-pr-review` | Fresh-session merge gate, read-only verdict bound to the head sha |
 | `libra-simplify-change` | Less complexity, same behavior |
 
 ### Ship
@@ -209,7 +209,7 @@ The flat install removes the 29 links with:
 
 ```bash
 cd /path/to/your/project
-for s in libra-api-and-interface-design libra-bootstrap-project libra-build libra-change-review libra-ci-cd-and-automation libra-constraint-driven-development libra-context-engineering libra-decide libra-debugging-and-error-recovery libra-documentation-and-adrs libra-doubt-driven-development libra-failure-guardrails libra-frontend-ui-engineering libra-git-workflow-and-versioning libra-handling-untrusted-content libra-idea-refine libra-incremental-implementation libra-interview-me libra-office-docs libra-planning-and-task-breakdown libra-project-status libra-ship-and-release libra-simplify-change libra-source-driven-development libra-spec-driven-development libra-start libra-subagent-driven-development libra-test-driven-development libra-verify-work; do
+for s in libra-api-and-interface-design libra-bootstrap-project libra-build libra-ci-cd-and-automation libra-code-review-and-quality libra-constraint-driven-development libra-context-engineering libra-debugging-and-error-recovery libra-decide libra-documentation-and-adrs libra-doubt-driven-development libra-failure-guardrails libra-frontend-ui-engineering libra-git-workflow-and-versioning libra-handling-untrusted-content libra-idea-refine libra-incremental-implementation libra-interview-me libra-office-docs libra-planning-and-task-breakdown libra-pr-review libra-project-status libra-ship-and-release libra-simplify-change libra-source-driven-development libra-spec-driven-development libra-start libra-subagent-driven-development libra-test-driven-development; do
   rm -rf ".agents/skills/$s" ".claude/skills/$s"
 done
 ```

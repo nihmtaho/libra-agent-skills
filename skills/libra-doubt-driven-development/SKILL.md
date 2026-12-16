@@ -16,7 +16,7 @@ that was never tested. Also use for 'Find all implicit invariants, formally prov
 them or find counterexamples'; scope it with `libra-interview-me` first — the
 domain, the proof system, and what 'all' covers. 'Formally' without a proof system
 is a wish; 'all' without a scope is unbounded.
-Not for a fact a command can settle: run the command, and let `libra-verify-work` report it.
+Not for a fact a command can settle: run the command, and let `libra-code-review-and-quality` report it.
 Not for taste, naming or style.
 
 ## Read first

@@ -23,8 +23,8 @@
 | Build | libra-subagent-driven-development | via build | two tasks touch disjoint files |
 | Build | libra-debugging-and-error-recovery | direct | something fails, or a performance target has no measured cause |
 | Build | libra-failure-guardrails | via debugging-and-error-recovery | a fixed failure must not return |
-| Review | libra-verify-work | via build | before claiming anything works |
-| Review | libra-change-review | direct | before merge |
+| Review | libra-code-review-and-quality | build or direct | before claiming anything works, or reviewing the content of a diff |
+| Review | libra-pr-review | direct | before merge, a verdict must come from a fresh session bound to the head sha |
 | Review | libra-simplify-change | direct | code works but is too complex, or a bulk deletion is requested |
 | Ship | libra-git-workflow-and-versioning | direct or build | the git policy is missing or unclear |
 | Ship | libra-ship-and-release | direct | a verdict passed and the work should land, or a version is cut from the default branch |
@@ -33,6 +33,6 @@
 | Safety | libra-handling-untrusted-content | direct | text came from outside this repo |
 
 Within Build, `libra-build` runs three stages: enter the task and branch, cook
-with the `via build` rows, then pass through `libra-verify-work`, a fresh-session
-`libra-change-review` and `libra-ship-and-release`. A `PASS` from the same session is not a
-review.
+with the `via build` rows, then pass through `libra-code-review-and-quality`, a
+fresh-session `libra-pr-review` and `libra-ship-and-release`. A `PASS` from the same
+session is not a review.

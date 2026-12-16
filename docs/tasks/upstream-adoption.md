@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_upstream-adoption.md
 ---
 # Upstream adoption
 
-Stopped at: T2 done; T3 not started
+Stopped at: T3 done; T4 not started
 
 ## Checkpoint — after T1
 `bash scripts/test.sh` exits 0 with the six green lines, and a `SKILL.md` over 80 lines passes
@@ -24,7 +24,7 @@ while one with a 25-line inline table fails.
       `README.md`
       Depends on: T1
       Detail: [T2](../plans/2026-12-16_upstream-adoption.md#task-2)
-- [ ] **T3 — One review skill, one gate skill**
+- [x] **T3 — One review skill, one gate skill**
       Done means: `bash scripts/test.sh` exits 0 with the six green lines over 29 skills
       Touches: `skills/libra-code-review-and-quality/`, `skills/libra-pr-review/`, `evals/`,
       `skills/libra-start/references/routing.md`, the registries

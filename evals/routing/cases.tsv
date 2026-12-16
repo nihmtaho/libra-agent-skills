@@ -30,8 +30,8 @@ r29	I am not sure which skill applies; this request spans two phases.	libra-star
 r30	I am back after a month; where does this project stand?	libra-project-status
 r31	This brand-new repo has no docs/PROJECT.md yet; set up the state file.	libra-bootstrap-project
 r32	Record the database choice as an ADR with the rejected options and consequences.	libra-decide
-r33	I am about to claim this works; prove it before I call it done.	libra-verify-work
-r34	This branch is ready to merge; judge the diff against the base.	libra-change-review
+r33	I am about to claim this works; prove it before I call it done.	libra-code-review-and-quality
+r34	This branch is ready to merge; judge the diff against the base.	libra-pr-review
 r35	The review passed on this sha; land it and close the task.	libra-ship-and-release
 r36	The work is merged; cut 0.5.0 with a changelog and tag.	libra-ship-and-release
 r37	Turn this .docx into markdown so I can read it.	libra-office-docs

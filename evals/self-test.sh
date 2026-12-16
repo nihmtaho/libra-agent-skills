@@ -64,16 +64,16 @@ breaks "routing table omits a skill" \
   "sed '/| libra-ci-cd-and-automation |/d' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
 
 breaks "security lens removed" \
-  "sed 's/authorization on every new path, //' skills/libra-change-review/SKILL.md > x && mv x skills/libra-change-review/SKILL.md"
+  "sed 's/authorization on every new path, //' skills/libra-code-review-and-quality/SKILL.md > x && mv x skills/libra-code-review-and-quality/SKILL.md"
 
 breaks "migration contract removed" \
   "sed 's/, then contract (drop) in a later slice//' skills/libra-incremental-implementation/SKILL.md > x && mv x skills/libra-incremental-implementation/SKILL.md"
 
 breaks "inline table over 20 lines" \
-  "printf '\n| col | col |\n|---|---|\n' >> skills/libra-change-review/SKILL.md; i=0; while [ \$i -lt 23 ]; do printf '| a | b |\n' >> skills/libra-change-review/SKILL.md; i=\$((i+1)); done"
+  "printf '\n| col | col |\n|---|---|\n' >> skills/libra-code-review-and-quality/SKILL.md; i=0; while [ \$i -lt 23 ]; do printf '| a | b |\n' >> skills/libra-code-review-and-quality/SKILL.md; i=\$((i+1)); done"
 
 breaks "shared reference drift" \
-  "printf '\nmanual edit\n' >> skills/libra-change-review/references/shared/code-review.md"
+  "printf '\nmanual edit\n' >> skills/libra-code-review-and-quality/references/shared/code-review.md"
 
 [ "$bad" -eq 0 ] && echo "self-test passed"
 exit "$bad"

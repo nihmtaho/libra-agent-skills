@@ -24,5 +24,6 @@ A green suite proves nothing if the bar moved. Check each move:
 - A new exception nobody discussed.
 
 The project's own bar is `docs/CONSTRAINTS.md` when it exists; a number that
-moved without a line there is a finding. Label every finding `Nit`, `Optional`
-or `FYI`; a blocking finding is a FAIL, and `PASS` carries the full sha.
+moved without a line there is a finding. Label every finding `Critical`,
+`Required`, `Nit`, `Optional` or `FYI`; `Critical` and `Required` are blocking
+and make a FAIL, and `PASS` carries the full sha.

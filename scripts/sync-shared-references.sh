@@ -11,7 +11,7 @@ esac
 [ $# -le 1 ] || { echo "usage: sync-shared-references.sh [--check]" >&2; exit 2; }
 
 # Checklist -> skills that read it.
-code_review_skills=(libra-change-review)
+code_review_skills=(libra-code-review-and-quality libra-pr-review)
 
 check=0
 [ "$mode" = "--check" ] && check=1

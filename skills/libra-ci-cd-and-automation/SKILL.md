@@ -14,7 +14,8 @@ policy once and copies the workflow.
 Use when a GitHub repository has no `docs/GITHUB.md`, when issues and pull
 requests follow a habit nobody wrote down, or when CI is missing or has drifted
 from the project's check command. Not for merging a reviewed change or cutting
-a release (`libra-ship-and-release`), or reviewing it (`libra-change-review`).
+a release (`libra-ship-and-release`), or reviewing its content
+(`libra-code-review-and-quality`).
 
 ## Read first
 
