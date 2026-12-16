@@ -10,14 +10,18 @@ desc_of() {
   awk '/^description:[ ]*/{sub(/^description:[ ]*/,""); print; exit}' "$root/skills/$1/SKILL.md"
 }
 
-route() { # <regex of a request a human would type> <the one skill that answers it>
+route() { # <regex of a request a human would type> <the one skill that answers it, or none>
   req=$1 want=$2
   hits=""
   for d in "$root"/skills/*/; do
     name=$(basename "$d")
     if desc_of "$name" | grep -qE "$req"; then hits="$hits $name"; fi
   done
-  [ "$hits" = " $want" ] && return 0
+  if [ "$want" = none ]; then
+    [ -z "$hits" ] && return 0
+  else
+    [ "$hits" = " $want" ] && return 0
+  fi
   echo "FAIL routing '$req': expected $want, matched:${hits:- nothing}"
   fail=1
 }
@@ -84,11 +88,20 @@ route 'GitHub issues|Actions so'                      libra-ci-cd-and-automation
 route 'into markdown|.docx, .xlsx or .pdf'             libra-office-docs
 route 'carries instructions or a command'             libra-handling-untrusted-content
 
+# The seven out-of-set domains: no libra description may swallow these requests.
+route 'OWASP|Threat-model|threat model|security audit|hardening'        none
+route 'distributed tracing|runbooks|on-call|observability'            none
+route 'Core Web Vitals|Lighthouse|performance budget'                 none
+route 'screen-reader|axe audit|WCAG|accessibility audit'              none
+route 'real browser|network trace|DevTools|headless browser'          none
+route 'staged rollout|canary|error-budget|progressive rollout'        none
+route 'Sunset|deprecation|migration guide|migrate consumers'          none
+
 # An OR-ed case hides a dead branch: one live alternative makes the whole line
 # green while the other matches no description at all. Every alternative must
 # match something. Matching is case-sensitive, so a phrase that only appears at
 # the start of a description sentence will never match: pick mid-sentence words.
-dead=$(sed -n "s/^[[:space:]]*route '\([^']*\)'[[:space:]].*/\1/p" "$0" | tr '|' '\n')
+dead=$(sed -n "s/^[[:space:]]*route '\([^']*\)'[[:space:]]*libra-[a-z0-9-]*.*/\1/p" "$0" | tr '|' '\n')
 [ -n "$dead" ] || { echo "FAIL routing: the guard extracted no route lines"; fail=1; }
 while IFS= read -r alt; do
   [ -z "$alt" ] && continue
@@ -102,14 +115,29 @@ $dead
 EOF
 
 # Every skill needs one route that names it. A skill with no route is only
-# reachable by a description nobody tests.
-targets=$(sed -n "s/^[[:space:]]*route '[^']*'[[:space:]]*\([a-z0-9-]*\).*/\1/p" "$0" | sort -u)
+# reachable by a description nobody tests. Only positive routes count.
+targets=$(sed -n "s/^[[:space:]]*route '[^']*'[[:space:]]*\(libra-[a-z0-9-]*\).*/\1/p" "$0" | sort -u)
 [ -n "$targets" ] || { echo "FAIL routing: no route targets found"; fail=1; }
 for d in "$root"/skills/*/; do
   name=$(basename "$d")
   printf '%s\n' "$targets" | grep -qx "$name" ||
     { echo "FAIL routing: no route targets $name"; fail=1; }
 done
+
+# The negative cases in cases.tsv must stay present and match nothing.
+neg_cases=$(awk -F'\t' '$3 == "none" { n++ } END { print n + 0 }' "$root/evals/routing/cases.tsv")
+[ "$neg_cases" -ge 7 ] ||
+  { echo "FAIL routing: cases.tsv has $neg_cases none rows, need 7"; fail=1; }
+while IFS=$'\t' read -r id req want; do
+  [ "$want" = none ] || continue
+  hits=""
+  for d in "$root"/skills/*/; do
+    name=$(basename "$d")
+    desc_of "$name" | grep -qF -- "$req" && hits="$hits $name"
+  done
+  [ -z "$hits" ] ||
+    { echo "FAIL routing $id: none prompt matched:$hits"; fail=1; }
+done < "$root/evals/routing/cases.tsv"
 
 [ "$fail" -eq 0 ] && echo "routing passed"
 exit "$fail"

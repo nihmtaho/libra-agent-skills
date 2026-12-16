@@ -36,3 +36,15 @@ Within Build, `libra-build` runs three stages: enter the task and branch, cook
 with the `via build` rows, then pass through `libra-code-review-and-quality`, a
 fresh-session `libra-pr-review` and `libra-ship-and-release`. A `PASS` from the same
 session is not a review.
+
+## Beyond the set
+
+These seven domains have no libra skill; install the upstream skill ad hoc when a project needs it:
+
+- Security — `npx skills add addyosmani/agent-skills --skill security-and-hardening`
+- Observability — `npx skills add addyosmani/agent-skills --skill observability-and-instrumentation`
+- Performance audit or optimization — `npx skills add addyosmani/agent-skills --skill performance-optimization`
+- Accessibility audit — `npx skills add addyosmani/agent-skills --skill accessibility-engineering`
+- Browser testing — `npx skills add addyosmani/agent-skills --skill browser-testing-with-devtools`
+- CI/CD depth (deploy, staged rollout, canary) — `npx skills add addyosmani/agent-skills --skill ci-cd-and-automation`
+- Deprecation and migration — `npx skills add addyosmani/agent-skills --skill deprecation-and-migration`

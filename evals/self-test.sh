@@ -63,6 +63,9 @@ breaks "routing row loses its prefix" \
 breaks "routing table omits a skill" \
   "sed '/| libra-ci-cd-and-automation |/d' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
 
+breaks "negative case retargeted to a skill" \
+  "awk -F'\t' -v OFS='\t' '\$1 == \"r39\" { \$3 = \"libra-build\" } { print }' evals/routing/cases.tsv > x && mv x evals/routing/cases.tsv"
+
 breaks "security lens removed" \
   "sed 's/authorization on every new path, //' skills/libra-code-review-and-quality/SKILL.md > x && mv x skills/libra-code-review-and-quality/SKILL.md"
 

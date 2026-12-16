@@ -222,7 +222,9 @@ The loop removes libra's 29 names: if a skill with one of these names was yours 
 That set is 25 technique skills with no state artifact: it makes a clean session
 better, it does not answer "where does this project stand". Six ideas were taken
 from it, none copied; the rest install straight from upstream, MIT, when a
-project needs them. Reasons and the name-by-name mapping are in the design doc.
+project needs them. The routing table's `Beyond the set` section says which
+domains the set does not own and names the upstream skill to install for each.
+Reasons and the name-by-name mapping are in the design doc.
 
 ## License
 

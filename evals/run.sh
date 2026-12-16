@@ -394,6 +394,20 @@ done
 # --- routing eval: does a model pick the skill a human would? ----------------
 out=$(bash "$root/evals/routing/run.sh" --self-test 2>&1) ||
   { echo "FAIL routing eval: $out"; fail=1; }
+# The negative routing cases and the routing table must stay truthful: an
+# out-of-set request matches no description, and every skill has a positive row.
+neg_re=$(sed -n "s/^[[:space:]]*route '\([^']*\)'[[:space:]]*none\$/\1/p" "$root/scripts/test-routing.sh" | paste -sd'|' -)
+[ -n "$neg_re" ] || { echo "FAIL routing: no negative routes in scripts/test-routing.sh"; fail=1; }
+for d in "$root"/skills/*/; do
+  name=$(basename "$d")
+  desc=$(awk '/^description:[ ]*/{sub(/^description:[ ]*/,""); print; exit}' "$d/SKILL.md")
+  if [ -n "$neg_re" ] && printf '%s\n' "$desc" | grep -qE "$neg_re"; then
+    echo "FAIL routing: $name description swallows an out-of-set request"; fail=1
+  fi
+done
+neg_cases=$(awk -F'\t' '$3 == "none" { n++ } END { print n + 0 }' "$root/evals/routing/cases.tsv")
+[ "$neg_cases" -ge 7 ] ||
+  { echo "FAIL cases.tsv: $neg_cases none rows, need the seven out-of-set domains"; fail=1; }
 
 # --- every skill carries an Anthropic-style eval file ----------------------
 skills=0

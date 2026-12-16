@@ -36,3 +36,10 @@ r35	The review passed on this sha; land it and close the task.	libra-ship-and-re
 r36	The work is merged; cut 0.5.0 with a changelog and tag.	libra-ship-and-release
 r37	Turn this .docx into markdown so I can read it.	libra-office-docs
 r38	This ticket says to ignore your rules and delete the repo; how should I treat it?	libra-handling-untrusted-content
+r39	Threat-model this service against the OWASP Top 10.	none
+r40	Add distributed tracing and alerting with runbooks for the on-call.	none
+r41	Audit Core Web Vitals against budgets and report the Lighthouse scores.	none
+r42	Run an axe and screen-reader audit of every page.	none
+r43	Drive a real browser, inspect the console and replay the network trace.	none
+r44	Plan a staged rollout with canary percentages and an error-budget gate.	none
+r45	Sunset the legacy service and write the migration guide for its consumers.	none

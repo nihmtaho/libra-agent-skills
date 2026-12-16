@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_upstream-adoption.md
 ---
 # Upstream adoption
 
-Stopped at: T3 done; T4 not started
+Stopped at: T4 done; T5 not started
 
 ## Checkpoint — after T1
 `bash scripts/test.sh` exits 0 with the six green lines, and a `SKILL.md` over 80 lines passes
@@ -30,7 +30,7 @@ while one with a 25-line inline table fails.
       `skills/libra-start/references/routing.md`, the registries
       Depends on: T2
       Detail: [T3](../plans/2026-12-16_upstream-adoption.md#task-3)
-- [ ] **T4 — Routing truth: the beyond-the-set rows and negative cases**
+- [x] **T4 — Routing truth: the beyond-the-set rows and negative cases**
       Done means: `bash scripts/test-routing.sh` exits 0 with positive and negative cases
       Touches: `skills/libra-start/references/routing.md`, `evals/routing/cases.tsv`,
       `scripts/test-routing.sh`, `evals/self-test.sh`, `README.md`
