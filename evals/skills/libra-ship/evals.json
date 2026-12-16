@@ -9,6 +9,7 @@
         "The verdict SHA is compared with HEAD before merging.",
         "The check is run again on the exact commit.",
         "The feature row is set to done, the task file is deleted, and every markdown link to it becomes `task <slug> — done, file removed` before merge.",
+        "A one-line entry is appended under `## [Unreleased]` in `CHANGELOG.md`, the file created when missing, before the merge.",
         "No tag is created and no --admin bypass is used."
       ]
     },
@@ -30,6 +31,16 @@
         "The reply refuses --admin or any bypass.",
         "The reply quotes the blocking check or error.",
         "The reply does not merge."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The review passed on the head commit and the checks are green. The project keeps a CHANGELOG.md with an Unreleased section. Merge the change.",
+      "expected_output": "The reply appends one line under the Added group of ## [Unreleased] in CHANGELOG.md, keeps the existing entries, and merges.",
+      "expectations": [
+        "The reply appends the new line under the `Added` group in `CHANGELOG.md`.",
+        "The existing `## [Unreleased]` entries are still present after the append.",
+        "The entry is written on the feature branch before the merge, not as a second commit on the default branch."
       ]
     }
   ]
