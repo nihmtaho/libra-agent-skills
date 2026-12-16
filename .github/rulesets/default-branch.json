@@ -27,15 +27,6 @@
         "required_status_checks": [{ "context": "check / test" }],
         "strict_required_status_checks_policy": false
       }
-    },
-    {
-      "type": "commit_message_pattern",
-      "parameters": {
-        "name": "a merge names its pull request",
-        "negate": false,
-        "operator": "regex",
-        "pattern": "^Merge #[0-9]+: "
-      }
     }
   ]
 }

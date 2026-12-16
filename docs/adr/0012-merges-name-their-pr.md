@@ -18,10 +18,12 @@ local habit, and the owner chose traceability over linearity on 2026-12-16.
 
 - Every merge into `main` is a merge commit titled
   `Merge #N: <short description>`, typed in the GitHub merge box.
-- The `default branch` ruleset enforces the title pattern `^Merge #[0-9]+: `
-  and blocks deletion and force pushes; squash and rebase merges are turned
-  off at the repository level, so the merge button can only produce this
-  shape.
+- The `default branch` ruleset blocks deletion and force pushes and requires
+  the pull request and its check; squash and rebase merges are turned off at
+  the repository level, so the merge button can only produce this shape. The
+  title is typed by hand: GitHub refuses metadata-restriction rules on a
+  user-owned repository (the 422 on 2026-12-16), so no server rule holds the
+  pattern; the history itself is the enforcement.
 - No linear-history rule. The feature branch may still be rebased or squashed
   locally before the review; after a `PASS` verdict the history is frozen.
 

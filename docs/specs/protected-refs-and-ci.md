@@ -28,9 +28,10 @@ word of a stale local run.
   skipped. The job itself always runs, so the required check `check / test`
   always reports.
 - `.github/rulesets/default-branch.json` — requires a pull request and the
-  check `check / test`, blocks deletion and force push, requires resolved
-  conversations and a merge title matching `^Merge #[0-9]+: `. No
-  linear-history rule; no required approvals.
+  check `check / test`, blocks deletion and force push, and requires resolved
+  conversations. No linear-history rule and no required approvals; the merge
+  title is a convention, not a rule, because GitHub refuses
+  metadata-restriction rules on a user-owned repository.
 - `.github/rulesets/release-branch.json` — blocks deletion and force push on
   `refs/heads/release/**`.
 - `.github/rulesets/release-tags.json` — blocks deletion and force push on
@@ -56,8 +57,7 @@ word of a stale local run.
 - `bash scripts/test.sh` — the repo's own check still exits 0; the workflow
   runs this unchanged.
 - failure path: a PR touching only `docs/` reports green without the six
-  suites; a delete of `main` or a `v*` tag is refused; a merge title without
-  `Merge #N: ` is refused.
+  suites; a delete of `main` or a `v*` tag is refused.
 
 ## Acceptance criteria
 - [ ] `gh api repos/nihmtaho/libra-agent-skills/rulesets` lists the three

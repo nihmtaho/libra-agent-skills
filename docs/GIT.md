@@ -73,8 +73,10 @@ Three rulesets, the JSON under `.github/rulesets/`, applied with `gh api
 approves, and read back with `gh api repos/{owner}/{repo}/rulesets`:
 
 - `default branch` — a pull request and the check `check / test` are required,
-  deletion and force pushes are blocked, conversations must be resolved, and
-  the merge title must match `^Merge #[0-9]+: `. No linear-history rule.
+  deletion and force pushes are blocked, and conversations must be resolved.
+  No linear-history rule. The `Merge #N: <short description>` title is a
+  convention typed at the merge box: GitHub refuses metadata-restriction
+  rules on a user-owned repository, so no server rule can hold the pattern.
 - `release branches` — deletion and force pushes blocked on `release/**`.
 - `release tags` — deletion and force pushes blocked on `v*`.
 
