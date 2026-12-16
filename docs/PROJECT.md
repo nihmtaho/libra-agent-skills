@@ -40,7 +40,7 @@ updated: 2026-12-16
 - `scripts/check.sh` — the skill contract (frontmatter, inline tables, shared copies, headings, forbidden tokens, empty sections); changing a rule here changes it for all 29 skills.
 - `scripts/sync-shared-references.sh` — regenerates each skill's `references/shared/` copy from the root `references/`; `--check` fails on drift.
 - `references/` — the shared checklists (code review, testing, security,
-  performance, accessibility); copied byte-identically into each owning skill's
+  performance, accessibility, command use); copied byte-identically into each owning skill's
   `references/shared/` and checked by `sync-shared-references.sh --check`.
 - `skills/*/references/` and `skills/*/templates/` — each skill's own
   decision tables, checklists and document templates.
@@ -96,6 +96,7 @@ updated: 2026-12-16
 | upstream ci adoption: rank-1 ratchet, macOS plugin job, install smoke, branch squash rule | in progress | | [spec](specs/upstream-ci-adoption.md) · [plan](plans/2026-12-16_upstream-ci-adoption.md) · task upstream-ci-adoption |
 | upstream adoption: no line cap, shared references, the 29-skill restructure, routing truth, measurement, the upstream laws | done | | [spec](specs/upstream-adoption.md) · [adr 0012](adr/0012-no-line-cap-shared-references.md) · [adr 0013](adr/0013-align-names-with-upstream.md) · task upstream-adoption — done, file removed |
 | branch, release and tag rulesets plus the docs-aware CI check | done | | [spec](specs/protected-refs-and-ci.md) · [plan](plans/2026-12-16_protected-refs-and-ci.md) · [adr](adr/0012-merges-name-their-pr.md) · task protected-refs-and-ci — done, file removed |
+| the two upstream references with no libra counterpart: agent-first and orchestration | done | | [spec](specs/reference-gaps.md) · [plan](plans/2026-12-16_reference-gaps.md) · task reference-gaps — done, file removed |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.

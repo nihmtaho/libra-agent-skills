@@ -45,6 +45,13 @@ their task file, and the menu resolves every skill.
   `CHANGELOG.md` under `## [Unreleased]` — `Added` for `feat:`, `Fixed` for
   `fix:`, else `Changed` — creating the file when missing, written before the
   merge so it lands with it; `libra-release` still owns the version section.
+- `references/agent-first.md` — the six gates a recommended command must pass
+  (non-interactive, parseable, explicit exits, deterministic, safe to probe,
+  maintained), the `rg`, git, `gh` and analyzer patterns and the preflight,
+  shared byte-identically by the four skills that recommend or read commands;
+  and the orchestration patterns behind `libra-subagent-driven-development`:
+  five patterns, four anti-patterns and one decision flow, with no
+  host-only mechanics.
 
 ### Changed
 - the set is 29 skills: `libra-plan-work` becomes
@@ -67,6 +74,10 @@ their task file, and the menu resolves every skill.
   document false; `libra-failure-guardrails` follows a class that returned twice.
 
 ### Fixed
+- the upstream adoption spec still named observability among the adopted
+  shared checklists; the file was never shipped, the routing table already
+  sends that domain to the upstream skill, and the spec now lists exactly the
+  five files in `references/`.
 - `libra-git-workflow-and-versioning` shipped a `commit-msg` that never looked at
   the trailer, so `Co-Authored-By:` landed in two projects. It now refuses every
   co-author or AI trailer, whatever the vendor and even inside a merge, refuses a
