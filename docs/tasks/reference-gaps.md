@@ -17,7 +17,7 @@ the branch stays the current one by the owner's instruction.
       shipped checklists and `bash scripts/test.sh` exits 0
       Touches: `docs/specs/upstream-adoption.md`
       Detail: [T1](../plans/2026-12-16_reference-gaps.md#task-1)
-- [ ] **T2 — The agent-first checklist, shared by four skills**
+- [x] **T2 — The agent-first checklist, shared by four skills**
       Done means: `bash scripts/test.sh` exits 0 with the owner row and the
       anchor pair green, and the four copies are byte-identical
       Touches: `references/agent-first.md`, `scripts/sync-shared-references.sh`,

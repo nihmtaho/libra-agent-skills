@@ -16,6 +16,7 @@ testing_skills=(libra-test-driven-development)
 security_skills=(libra-code-review-and-quality)
 performance_skills=(libra-debugging-and-error-recovery libra-frontend-ui-engineering)
 accessibility_skills=(libra-frontend-ui-engineering)
+agent_first_skills=(libra-code-review-and-quality libra-context-engineering libra-debugging-and-error-recovery libra-git-workflow-and-versioning)
 
 check=0
 [ "$mode" = "--check" ] && check=1
@@ -60,6 +61,7 @@ sync_one testing.md "${testing_skills[@]}"
 sync_one security.md "${security_skills[@]}"
 sync_one performance.md "${performance_skills[@]}"
 sync_one accessibility.md "${accessibility_skills[@]}"
+sync_one agent-first.md "${agent_first_skills[@]}"
 
 if [ "$check" = 1 ]; then
   while IFS= read -r dest; do

@@ -27,6 +27,8 @@ Not when the behavior is merely undesigned; that is `libra-spec-driven-developme
 4. For a performance target, the baseline: the exact command, workload, machine
    and number before any change.
 5. `references/shared/performance.md` for a performance target; `references/triage.md` and `references/fallback-instrumentation.md` when a failure will not reproduce.
+6. `references/shared/agent-first.md` when a tool's exit code or output shape
+   is part of the evidence.
 
 ## Steps
 

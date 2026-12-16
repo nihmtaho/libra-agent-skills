@@ -477,6 +477,7 @@ references/testing.md|libra-test-driven-development
 references/security.md|libra-code-review-and-quality
 references/performance.md|libra-debugging-and-error-recovery libra-frontend-ui-engineering
 references/accessibility.md|libra-frontend-ui-engineering
+references/agent-first.md|libra-code-review-and-quality libra-context-engineering libra-debugging-and-error-recovery libra-git-workflow-and-versioning
 skills/libra-incremental-implementation/references/definition-of-done.md|libra-incremental-implementation
 skills/libra-debugging-and-error-recovery/references/triage.md|libra-debugging-and-error-recovery
 skills/libra-debugging-and-error-recovery/references/fallback-instrumentation.md|libra-debugging-and-error-recovery
@@ -496,7 +497,8 @@ for pair in \
   'references/testing.md|Real > Fake > Stub > Mock' \
   'references/security.md|rotate' \
   'references/performance.md|neutral' \
-  'references/accessibility.md|24x24'; do
+  'references/accessibility.md|24x24' \
+  'references/agent-first.md|Never invent a binary'; do
   f=${pair%%|*}; needle=${pair#*|}
   grep -qF -- "$needle" "$root/$f" ||
     { echo "FAIL $f: missing anchor '$needle'"; fail=1; }

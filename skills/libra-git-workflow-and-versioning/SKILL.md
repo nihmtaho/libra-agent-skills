@@ -22,6 +22,8 @@ change that passed review, or cut a release: that is `libra-ship-and-release`.
    project actually does, which beats what its README claims.
 2. `docs/PROJECT.md` `## Module map` and `## Decisions`.
 3. `docs/adr/`, for a decision that already covers part of this.
+4. `references/shared/agent-first.md` when git or `gh` output feeds another
+   command.
 
 ## Steps
 
