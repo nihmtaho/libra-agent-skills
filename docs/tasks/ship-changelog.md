@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_ship-changelog.md
 ---
 # libra-ship records every merge in the changelog
 
-Stopped at: not started
+Stopped at: all tasks done; awaiting review and ship
 
 ## Checkpoint — after T1
 `bash scripts/check.sh` exits 0 with the changelog step in
@@ -24,7 +24,7 @@ Stopped at: not started
       Touches: `evals/skills/libra-ship/evals.json`, `evals/skills/fixtures.sh`
       Depends on: T1
       Detail: [T2](../plans/2026-12-16_ship-changelog.md#task-2)
-- [ ] **T3 — Prove the expectations have teeth**
+- [x] **T3 — Prove the expectations have teeth**
       Done means: a reply that merges with no changelog entry fails
       `evals/skills/verify.sh` naming the changelog expectation, and
       `bash scripts/test.sh` exits 0 with the six pass lines.
