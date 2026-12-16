@@ -80,6 +80,7 @@ updated: 2026-12-16
 | guardrails and the GitHub suite for 0.4.0 | done | | [spec](specs/0.4.0-guardrails.md) · [pr](https://github.com/nihmtaho/libra-agent-skills/pull/2) |
 | the Build pass closes and proves itself | done | | [spec](specs/build-pass.md) · [plan](plans/2026-12-13_build-pass.md) · [adr](adr/0009-build-pass-closes-with-evidence.md) |
 | closed features delete their task file and keep links true | done | | [spec](specs/task-cleanup.md) · [plan](plans/2026-12-16_task-cleanup.md) · task task-cleanup — done, file removed · [adr](adr/0010-closed-feature-deletes-its-task-file.md) |
+| libra-ship records every merge in the target project's changelog | in progress | | [spec](specs/ship-changelog.md) · [task](tasks/ship-changelog.md) |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
@@ -92,6 +93,7 @@ updated: 2026-12-16
 - [ADR-0007](adr/0007-plan-discovery-through-the-task-file.md) — a plan is reached through its task file, never by scanning `docs/plans/`; explicit task anchors; the task file stays the only entry.
 - [ADR-0009](adr/0009-build-pass-closes-with-evidence.md) — the Build pass closes through verify, a fresh review and a sha-bound ship; evidence lives in the commit, the task box and the dispatch, not a new run log.
 - [ADR-0010](adr/0010-closed-feature-deletes-its-task-file.md) — a closed feature deletes its task file, replaces every markdown link to it with a fixed note, and `check-docs.sh` checks the whole task lifecycle; only `libra-ship` edits, release and status report.
+- [ADR-0011](adr/0011-ship-writes-the-changelog-line.md) — a merge through `libra-ship` appends one line to the target project's `CHANGELOG.md` `## [Unreleased]` on the feature branch, so the merge carries it; the file is created when missing and `libra-release` is unchanged.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 - On 2026-12-13 the owner chose the `libra-kotoba` hook over the shipped one, after a `Co-Authored-By:` trailer landed in `washi-tasks`: the hook refuses every co-author or AI line, even inside a merge, the header is the whole message apart from a `BREAKING CHANGE:` footer, `pre-commit` refuses the default branch, and the plugin ships `templates/git.md` for `docs/GIT.md`. The task-ID rule was dropped because it cannot tell `ABC-12` from `UTF-8`.
