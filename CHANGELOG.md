@@ -31,6 +31,10 @@ their task file, and the menu resolves every skill.
   merge so it lands with it; `libra-release` still owns the version section.
 
 ### Changed
+- the `check` workflow runs `bash scripts/test.sh` in CI unless only the docs
+  changed; three rulesets protect the default branch, `release/**` branches and
+  `v*` tags from deletion and force pushes, and every merge into `main` is a
+  merge commit titled `Merge #N: <short description>`.
 - `libra-build` is three stages: enter, cook, pass. The duplicate question and
   spike rules were removed to stay within 80 lines.
 - `libra-documentation-and-adrs` is named before the review when a change makes a
