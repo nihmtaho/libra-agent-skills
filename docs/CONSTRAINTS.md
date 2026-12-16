@@ -14,6 +14,9 @@ updated: 2026-11-18
 | Compatibility | a skill may be renamed only with the README uninstall line and a note in `docs/PROJECT.md`; installed symlinks must not dangle silently | `bash scripts/test-install.sh` | the human |
 
 ## Never
+- let the rank-1 routing rate fall below the floor in
+  `scripts/check-routing-rank.mjs`, or lower the floor, without a line
+  here saying why
 - delete a fixture, a skill section or a heading to make `check.sh` pass
 - raise the 80-line limit, drop a forbidden token, or remove a rule without a line
   here saying why

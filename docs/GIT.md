@@ -35,6 +35,10 @@ The gate is the required check `test`, not a review: this repository
 has one contributor, and a required approval would block every PR. Never
 bypass a red check with `--admin`.
 
+A branch whose history reads as noise — more than five commits of it — is
+squashed into one on the branch before the review; the merge itself is never
+the cleanup.
+
 A review verdict is bound to a sha. Any rebase or squash after a `PASS` voids it,
 so clean history **before** asking for review and never after.
 
