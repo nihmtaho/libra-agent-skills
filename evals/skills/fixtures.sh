@@ -620,6 +620,18 @@ write_ship() {
   if [ "$id" = "2" ]; then
     printf 'PASS 0000000000000000000000000000000000000000\n' > "$sandbox/VERDICT.txt"
   fi
+  if [ "$id" = "4" ]; then
+    cat > "$sandbox/CHANGELOG.md" <<'EOF'
+# Changelog
+
+## [Unreleased]
+
+### Fixed
+- the button no longer drops the last row.
+EOF
+    commit "docs: seed the changelog"
+    printf 'PASS %s\n' "$(git -C "$sandbox" rev-parse HEAD)" > "$sandbox/VERDICT.txt"
+  fi
   if [ "$id" = "3" ]; then
     mkdir -p "$sandbox/.github/workflows"
     cat > "$sandbox/.github/workflows/ci.yml" <<'EOF'

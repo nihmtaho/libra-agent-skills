@@ -17,7 +17,7 @@ Stopped at: not started
       `grep -c 'Unreleased' skills/libra-ship/SKILL.md` is at least 1.
       Touches: `skills/libra-ship/SKILL.md`
       Detail: [T1](../plans/2026-12-16_ship-changelog.md#task-1)
-- [ ] **T2 — The eval cases**
+- [x] **T2 — The eval cases**
       Done means: `bash evals/skills/run.sh libra-ship 4` builds a sandbox
       whose `CHANGELOG.md` has a populated `## [Unreleased]`, and
       `evals/skills/verify.sh` passes a reply that appends the entry.
