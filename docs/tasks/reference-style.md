@@ -17,7 +17,7 @@ the branch stays the current one by the owner's instruction.
       acceptance-criteria distinction, and `bash scripts/test.sh` exits 0
       Touches: `skills/libra-incremental-implementation/references/definition-of-done.md`
       Detail: [T1](../plans/2026-12-16_reference-style.md#task-1)
-- [ ] **T2 — The security checklist gains uploads and checkboxes**
+- [x] **T2 — The security checklist gains uploads and checkboxes**
       Done means: the four shared copies are byte-identical and
       `bash scripts/test.sh` exits 0
       Touches: `references/security.md`, the four
