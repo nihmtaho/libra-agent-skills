@@ -52,6 +52,17 @@ their task file, and the menu resolves every skill.
   and the orchestration patterns behind `libra-subagent-driven-development`:
   five patterns, four anti-patterns and one decision flow, with no
   host-only mechanics.
+- the done checklist becomes a gate: checkbox items walked at every task
+  close, a red-flags section quoting the rationalizations that end runs
+  early, and the acceptance-criteria distinction in its opening; the
+  security checklist gains upload laws (allowlist extension and content type,
+  size limit before store, random name outside the web root, serve by id)
+  and checkbox items of its own.
+- every reference ends its opening with one line naming the skills that
+  read it, and the two threshold bearers (performance, accessibility) carry
+  a `Last reviewed:` date recording when a human last verified their numbers
+  — provenance, not a dated claim, decided in
+  [ADR-0014](docs/adr/0014-reference-presentation-conventions.md).
 
 ### Changed
 - the set is 29 skills: `libra-plan-work` becomes

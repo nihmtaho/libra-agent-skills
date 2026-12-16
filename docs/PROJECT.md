@@ -97,6 +97,7 @@ updated: 2026-12-16
 | upstream adoption: no line cap, shared references, the 29-skill restructure, routing truth, measurement, the upstream laws | done | | [spec](specs/upstream-adoption.md) · [adr 0012](adr/0012-no-line-cap-shared-references.md) · [adr 0013](adr/0013-align-names-with-upstream.md) · task upstream-adoption — done, file removed |
 | branch, release and tag rulesets plus the docs-aware CI check | done | | [spec](specs/protected-refs-and-ci.md) · [plan](plans/2026-12-16_protected-refs-and-ci.md) · [adr](adr/0012-merges-name-their-pr.md) · task protected-refs-and-ci — done, file removed |
 | the two upstream references with no libra counterpart: agent-first and orchestration | done | | [spec](specs/reference-gaps.md) · [plan](plans/2026-12-16_reference-gaps.md) · task reference-gaps — done, file removed |
+| gate checklists, review dates and the done checklist's red flags | done | | [spec](specs/reference-style.md) · [plan](plans/2026-12-16_reference-style.md) · [adr](adr/0014-reference-presentation-conventions.md) · task reference-style — done, file removed |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.
