@@ -1,6 +1,6 @@
 ---
 title: How this repository uses git
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 # How this repository uses git
 
@@ -23,16 +23,17 @@ supersedes the direct-commit exception in
 
 ## Merge policy
 
-The decision follows the branch's commits, not preference:
+Every merge into `main` is a merge commit that names its pull request:
+`Merge #N: <short description>`, typed in the GitHub merge box. Squash and
+rebase merges are off at the repository level, so a commit on `main` always
+shows the PR it came from. `main` carries no merge commits before 2026-12-16;
+every merge after that date is one. Decided in
+[ADR-0012](adr/0012-merges-name-their-pr.md), which replaces the
+fast-forward-or-squash table.
 
-| The branch's commits | Merge as |
-|---|---|
-| each one passes `bash scripts/test.sh` | fast-forward after the PR passes, so `main` stays a straight line |
-| any of them is a work in progress or does not pass | squash before review, then fast-forward |
-
-A PR is the only door to `main`. A required check or review is the gate; never
-bypass it with `--admin`. This repository has no merge commits before 2026-11-18
-and keeps it that way.
+The gate is the required check `check / test`, not a review: this repository
+has one contributor, and a required approval would block every PR. Never
+bypass a red check with `--admin`.
 
 A review verdict is bound to a sha. Any rebase or squash after a `PASS` voids it,
 so clean history **before** asking for review and never after.
@@ -64,3 +65,19 @@ repository keeps none.
 `git config core.hooksPath .githooks` once. `pre-commit` refuses `main`, then
 runs `bash scripts/test.sh`. An emergency keeps `git commit --no-verify`, and it
 is recorded in the PR rather than used quietly.
+
+## Branch protection
+
+Three rulesets, the JSON under `.github/rulesets/`, applied with `gh api
+--method POST repos/{owner}/{repo}/rulesets --input <file>` after the human
+approves, and read back with `gh api repos/{owner}/{repo}/rulesets`:
+
+- `default branch` — a pull request and the check `check / test` are required,
+  deletion and force pushes are blocked, conversations must be resolved, and
+  the merge title must match `^Merge #[0-9]+: `. No linear-history rule.
+- `release branches` — deletion and force pushes blocked on `release/**`.
+- `release tags` — deletion and force pushes blocked on `v*`.
+
+No bypass actors, not even the owner. The rulesets are applied only after the
+`check` workflow has landed, or every PR would wait for a check that does not
+report.
