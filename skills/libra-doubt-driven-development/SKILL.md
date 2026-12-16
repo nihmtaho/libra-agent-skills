@@ -24,6 +24,7 @@ Not for taste, naming or style.
 1. The claim, written in one sentence you could be wrong about.
 2. What depends on it: which decision, which code, which person.
 3. The evidence you actually have, quoted, not remembered.
+4. `templates/doubt-prompt.md` for the adversarial prompt; `references/cross-model.md` when a second model is offered or objections return.
 
 ## Steps
 

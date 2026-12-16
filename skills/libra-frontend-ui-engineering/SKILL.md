@@ -23,6 +23,7 @@ Not for a copy change or a colour tweak that the design system already names.
 2. The component the change replaces or sits beside, to follow its shape.
 3. The state conventions already in the app: query library, store, or props only.
    A second pattern is a second bug surface.
+4. `references/shared/accessibility.md` for a control or keyboard path; `references/shared/performance.md` when a screen is slow or images and fonts change.
 
 ## Steps
 

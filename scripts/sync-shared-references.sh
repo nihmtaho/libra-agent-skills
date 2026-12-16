@@ -12,6 +12,10 @@ esac
 
 # Checklist -> skills that read it.
 code_review_skills=(libra-code-review-and-quality libra-pr-review)
+testing_skills=(libra-test-driven-development)
+security_skills=(libra-code-review-and-quality)
+performance_skills=(libra-debugging-and-error-recovery libra-frontend-ui-engineering)
+accessibility_skills=(libra-frontend-ui-engineering)
 
 check=0
 [ "$mode" = "--check" ] && check=1
@@ -52,6 +56,10 @@ sync_one() { # <file> <skill>...
 }
 
 sync_one code-review.md "${code_review_skills[@]}"
+sync_one testing.md "${testing_skills[@]}"
+sync_one security.md "${security_skills[@]}"
+sync_one performance.md "${performance_skills[@]}"
+sync_one accessibility.md "${accessibility_skills[@]}"
 
 if [ "$check" = 1 ]; then
   while IFS= read -r dest; do

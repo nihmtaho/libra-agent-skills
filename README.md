@@ -196,6 +196,29 @@ done
 Then install again. `using-libra` is `libra-start`; every other new name is the
 old one with the prefix.
 
+## Upgrading from 0.4
+
+Seven 0.4 names changed or merged into the 29 skills. Remove the old links
+before installing again, or both sets sit in the same flat directory.
+
+```bash
+cd /path/to/your/project
+for name in libra-plan-work libra-root-cause libra-ship libra-release libra-github libra-change-review libra-verify-work; do
+  rm -rf ".agents/skills/$name" ".claude/skills/$name"
+done
+```
+
+| Old name | New name |
+|---|---|
+| `libra-plan-work` | `libra-planning-and-task-breakdown` |
+| `libra-root-cause` | `libra-debugging-and-error-recovery` |
+| `libra-ship`, `libra-release` | `libra-ship-and-release` |
+| `libra-github` | `libra-ci-cd-and-automation` |
+| `libra-change-review`, `libra-verify-work` | `libra-code-review-and-quality` |
+| — | `libra-pr-review` (new skill) |
+
+Then install again.
+
 ## Uninstall
 
 ```bash

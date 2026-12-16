@@ -21,6 +21,7 @@ Not for a change no caller outside the file can see: that is ordinary code.
 2. The callers in this repository. What they read today is the contract, whatever
    the document says.
 3. `docs/adr/` for a decision already made about this interface.
+4. `references/deprecation.md` before removing or replacing any public interface.
 
 ## Steps
 

@@ -15,6 +15,15 @@ their task file, and the menu resolves every skill.
   skill descriptions with TF-IDF and fails the suite when the rank-1 rate
   drops below the checked-in floor of 89%; a flipped case proves the scorer
   can go red on every run.
+- the 80-line skill cap is replaced by a 20-line inline table bound: longer
+  tables and fences move to `references/`, and shared checklists in the root
+  `references/` are copied byte-identically into every skill that reads them.
+- `evals/impact/run.sh` prints a with-skill versus without-skill delta, and
+  `evals/skills/run.sh` records a graded sandbox once with `--record` and
+  regrades it against a new rubric with `--regrade` without a second run.
+- the upstream laws one to three lines each in the skills that own them, plus
+  per-skill references and templates; `libra-idea-refine/templates/idea.md`
+  gains a required `## Not doing` section.
 - `libra-build` closes a task through `libra-verify-work`, an independent
   `libra-change-review` bound to the head sha, and `libra-ship` on that sha; a
   stale `PASS` does not ship.
@@ -38,6 +47,16 @@ their task file, and the menu resolves every skill.
   merge so it lands with it; `libra-release` still owns the version section.
 
 ### Changed
+- the set is 29 skills: `libra-plan-work` becomes
+  `libra-planning-and-task-breakdown`, `libra-root-cause` becomes
+  `libra-debugging-and-error-recovery`, `libra-ship` and `libra-release` merge
+  into `libra-ship-and-release`, `libra-github` becomes
+  `libra-ci-cd-and-automation`, and `libra-change-review` and
+  `libra-verify-work` merge into `libra-code-review-and-quality`, with
+  `libra-pr-review` added as the fresh-session merge gate (ADR-0013).
+- the routing table's `Beyond the set` section names the seven out-of-set
+  domains, and routing cases now include negative requests no description may
+  swallow.
 - the `check` workflow runs `bash scripts/test.sh` in CI unless only the docs
   changed; three rulesets protect the default branch, `release/**` branches and
   `v*` tags from deletion and force pushes, and every merge into `main` is a

@@ -25,6 +25,7 @@ it.
    to it.
 3. Existing flags in the code. Reuse the mechanism the project already has; a
    second flag system is a second thing to delete.
+4. `references/definition-of-done.md` when deciding whether a slice, the feature or the release is done.
 
 ## Steps
 

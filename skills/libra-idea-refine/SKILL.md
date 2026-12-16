@@ -24,6 +24,7 @@ restates it first) or a direction already chosen (`libra-spec-driven-development
    a second one for the same idea.
 3. The four-line summary from `libra-interview-me` — required; without it, go
    back to the interview first.
+4. `references/criteria.md` when comparing options or checking the riskiest assumption.
 
 ## Steps
 

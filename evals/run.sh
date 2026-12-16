@@ -462,6 +462,46 @@ done
 # cannot leave the total stale.
 [ "$cases" -ge $((skills * 2)) ] ||
   { echo "FAIL evals: $cases cases for $skills skills (need two each)"; fail=1; }
+# --- the reference layer ships with its owner and keeps its main rule --------
+while IFS='|' read -r path owners; do
+  [ -n "$path" ] || continue
+  [ -f "$root/$path" ] ||
+    { echo "FAIL $path: missing reference file"; fail=1; continue; }
+  name=$(basename "$path")
+  for owner in $owners; do
+    grep -qF -- "$name" "$root/skills/$owner/SKILL.md" ||
+      { echo "FAIL $owner: does not name $name"; fail=1; }
+  done
+done <<'EOF'
+references/testing.md|libra-test-driven-development
+references/security.md|libra-code-review-and-quality
+references/performance.md|libra-debugging-and-error-recovery libra-frontend-ui-engineering
+references/accessibility.md|libra-frontend-ui-engineering
+skills/libra-incremental-implementation/references/definition-of-done.md|libra-incremental-implementation
+skills/libra-debugging-and-error-recovery/references/triage.md|libra-debugging-and-error-recovery
+skills/libra-debugging-and-error-recovery/references/fallback-instrumentation.md|libra-debugging-and-error-recovery
+skills/libra-api-and-interface-design/references/deprecation.md|libra-api-and-interface-design
+skills/libra-ship-and-release/references/rollout.md|libra-ship-and-release
+skills/libra-ci-cd-and-automation/references/ci-checks.md|libra-ci-cd-and-automation
+skills/libra-spec-driven-development/references/capability-map.md|libra-spec-driven-development
+skills/libra-spec-driven-development/templates/spec-delta.md|libra-spec-driven-development
+skills/libra-idea-refine/references/criteria.md|libra-idea-refine
+skills/libra-constraint-driven-development/references/floor-guard.md|libra-constraint-driven-development
+skills/libra-constraint-driven-development/references/tool-table.md|libra-constraint-driven-development
+skills/libra-start/references/behaviors.md|libra-start
+skills/libra-doubt-driven-development/templates/doubt-prompt.md|libra-doubt-driven-development
+skills/libra-doubt-driven-development/references/cross-model.md|libra-doubt-driven-development
+EOF
+for pair in \
+  'references/testing.md|Real > Fake > Stub > Mock' \
+  'references/security.md|rotate' \
+  'references/performance.md|neutral' \
+  'references/accessibility.md|24x24'; do
+  f=${pair%%|*}; needle=${pair#*|}
+  grep -qF -- "$needle" "$root/$f" ||
+    { echo "FAIL $f: missing anchor '$needle'"; fail=1; }
+done
+
 # --- the contract suite must be able to fail --------------------------------
 if [ -z "${LIBRA_EVAL_SELF_TEST:-}" ]; then
   out=$(LIBRA_EVAL_SELF_TEST=1 bash "$root/evals/self-test.sh" 2>&1) ||

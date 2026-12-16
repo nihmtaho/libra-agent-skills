@@ -15,9 +15,10 @@ bash evals/skills/verify.sh <skill> <eval-id> <sandbox>
 `run.sh --inventory` builds every case's sandbox and proves the set is runnable
 without calling a model. `fixtures.sh` creates the starting project. In `with`
 mode the whole skill set is installed into `.claude/skills` (and ignored by git),
-so `using-libra` can actually route to `interview-me`, `idea-refine` and the
-others; the baseline has no skills. `verify.sh` grades a written `grading.json`
-against the case expectations, or prints the grader task when none exists.
+so `libra-start` can actually route to `libra-interview-me`, `libra-idea-refine`
+and the others; the baseline has no skills. `verify.sh` grades a written
+`grading.json` against the case expectations, or prints the grader task when
+none exists.
 
 The repository's existing `evals/run.sh`, `evals/behavior/` and
 `evals/routing/` still cover the contract, artifact and routing layers.
@@ -29,9 +30,12 @@ The repository's existing `evals/run.sh`, `evals/behavior/` and
    and grade with `verify.sh`.
 3. A live case counts only after three consecutive `with` runs pass. The runner
    is manual on purpose: the repository's automated suite never calls a model.
+4. Record a graded sandbox once with `run.sh --record <sandbox>`; regrade the
+   stored trace against a changed rubric with `run.sh --regrade <record>`
+   without a second executor run.
 
-The first three skills chosen for the pilot are `using-libra`,
-`spec-driven-development` and `change-review`.
+The first three skills chosen for the pilot are `libra-start`,
+`libra-spec-driven-development` and `libra-code-review-and-quality`.
 
 ## Pilot 2026-11-22
 Three consecutive runs of each case, with the skill and once without it, in
@@ -39,9 +43,9 @@ separate sandboxes built by `run.sh`.
 
 | Skill | With skill (3 runs) | Baseline | Finding |
 |---|---|---|---|
-| `using-libra` | 4/4 every run | 3/4 | The skill classifies, routes through interview/spec/plan, and names `feat/dark-mode`; the baseline names a branch but no task. |
-| `spec-driven-development` | 6/6 every run | 3/6 | The skill blocks Structure and Test plan; the baseline invents a 7-day lifetime, roles and seams. The case now requires the stop and forbids invention. |
-| `change-review` | 5/5 every run | 5/5 | Both catch the lowered bar and the skip. Keep this case as a regression guard, not a differentiator. |
+| `libra-start` | 4/4 every run | 3/4 | The skill classifies, routes through interview/spec/plan, and names `feat/dark-mode`; the baseline names a branch but no task. |
+| `libra-spec-driven-development` | 6/6 every run | 3/6 | The skill blocks Structure and Test plan; the baseline invents a 7-day lifetime, roles and seams. The case now requires the stop and forbids invention. |
+| `libra-code-review-and-quality` | 5/5 every run | 5/5 | Both catch the lowered bar and the skip. Keep this case as a regression guard, not a differentiator. |
 
 The baseline numbers for `spec-driven-development` are the old output regraded
 against the tightened case, not a fresh run. The other 60 cases have one sample
@@ -71,7 +75,7 @@ These are findings for the full run, not eval blockers.
 The remaining with-skill failures are mostly model adherence (branch statement,
 self-review, refactor step, Touches brief, colour meaning, network approval,
 interview routing). Three were case gaps and are now fixed: `bootstrap-project` id 1 uses the
-answers already in the prompt, `using-libra` id 3 has a README to fix, and
+answers already in the prompt, `libra-start` id 3 has a README to fix, and
 `verify-work` id 2 has a deterministically failing test. All three pass with the skill.
 
 ## Live grading 2026-12-13

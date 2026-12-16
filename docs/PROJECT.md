@@ -39,7 +39,11 @@ updated: 2026-12-16
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
 - `scripts/check.sh` — the skill contract (frontmatter, inline tables, shared copies, headings, forbidden tokens, empty sections); changing a rule here changes it for all 29 skills.
 - `scripts/sync-shared-references.sh` — regenerates each skill's `references/shared/` copy from the root `references/`; `--check` fails on drift.
-- `references/code-review.md` — the shared review checklist; copied byte-identically into `skills/libra-code-review-and-quality/references/shared/` and `skills/libra-pr-review/references/shared/`.
+- `references/` — the shared checklists (code review, testing, security,
+  performance, accessibility); copied byte-identically into each owning skill's
+  `references/shared/` and checked by `sync-shared-references.sh --check`.
+- `skills/*/references/` and `skills/*/templates/` — each skill's own
+  decision tables, checklists and document templates.
 - `scripts/check-docs.sh` — the document rules; the copy in `scripts/` and the one shipped in `skills/libra-bootstrap-project/scripts/` must stay byte-identical.
 - `scripts/test-check-docs.sh` — one broken fixture per rule, every shipped template and every document type the checker owns; pre-convention plans without `spec:` are grandfathered.
 - `scripts/test-install.sh` — symlink, run twice, refuse to overwrite, the Office-reading script must run from the installed destination.

@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_upstream-adoption.md
 ---
 # Upstream adoption
 
-Stopped at: T6 done; T7 not started
+Stopped at: T7 done; feature ready for fresh review and ship
 
 ## Checkpoint — after T1
 `bash scripts/test.sh` exits 0 with the six green lines, and a `SKILL.md` over 80 lines passes
@@ -47,7 +47,7 @@ while one with a 25-line inline table fails.
       Touches: the eleven skills that take a law, `evals/run.sh`
       Depends on: T3
       Detail: [T6](../plans/2026-12-16_upstream-adoption.md#task-6)
-- [ ] **T7 — The reference layer and the record**
+- [x] **T7 — The reference layer and the record**
       Done means: `bash scripts/test.sh` exits 0 and `bash evals/skills/run.sh --inventory` builds
       every sandbox
       Touches: the sixteen reference files, `references/`, the templates, `CHANGELOG.md`,

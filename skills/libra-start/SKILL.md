@@ -20,6 +20,7 @@ Not for a one-line question inside code you are already working in.
 1. `docs/PROJECT.md`. If it is missing, stop and run `libra-bootstrap-project`.
 2. The row for this feature in `## Features`, including the `Stopped at` column.
 3. The task file in `docs/tasks/` linked from that row, if there is one.
+4. `references/behaviors.md` when the request should follow one of the six core behaviors.
 
 Do not read the whole repo first. Read the state, then the files it names.
 
