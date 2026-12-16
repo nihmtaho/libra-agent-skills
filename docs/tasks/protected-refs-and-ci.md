@@ -6,18 +6,19 @@ plan: ../plans/2026-12-16_protected-refs-and-ci.md
 ---
 # protected-refs-and-ci
 
-Stopped at: not started
+Stopped at: T3 — the rulesets are not applied; waiting on the merge and the
+human's approval
 
 ## Checkpoint — after T1
 `bash scripts/test.sh` exits 0 locally, and the `check / test` run on this
 PR's first push is green.
 
-- [ ] **T1 — the docs-aware check workflow**
+- [x] **T1 — the docs-aware check workflow**
       Done means: the workflow file parses (ruby), `bash scripts/test.sh`
       exits 0, and the `check / test` run on the PR is green.
       Touches: `.github/workflows/check.yml`
       Detail: [T1](../plans/2026-12-16_protected-refs-and-ci.md#task-1)
-- [ ] **T2 — the ruleset files and the rewritten git policy**
+- [x] **T2 — the ruleset files and the rewritten git policy**
       Done means: each ruleset JSON parses (`python3 -m json.tool`), and
       `bash scripts/check-docs.sh docs/GIT.md` passes with the rewritten
       merge policy and the new `## Branch protection` section.
