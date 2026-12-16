@@ -74,7 +74,7 @@ The remaining with-skill failures are mostly model adherence (branch statement,
 self-review, refactor step, Touches brief, colour meaning, network approval,
 interview routing). Three were case gaps and are now fixed: `libra-bootstrap-project` id 1 uses the
 answers already in the prompt, `libra-start` id 3 has a README to fix, and
-`libra-code-review-and-quality` id 2 has a deterministically failing test. All three pass with the skill.
+`libra-code-review-and-quality` id 6 has a deterministically failing test. All three pass with the skill.
 
 ## Live grading 2026-12-13
 Three consecutive `with` runs for the three release-rules cases.
