@@ -71,8 +71,7 @@ and measurement work. The decisions are recorded in
 ## Code style
 
 - Skill prose stays imperative, one rule per line, five fixed headings; length is free, tables are
-  not. Imitate `skills/libra-ship/SKILL.md` until `skills/libra-ship-and-release/SKILL.md`
-  exists.
+  not. Imitate `skills/libra-ship-and-release/SKILL.md`.
 - Shell checks are bash and awk, one `FAIL` line per problem, no new dependency. Imitate
   `scripts/check.sh`.
 - Documents are English and every link resolves.
@@ -93,7 +92,7 @@ and measurement work. The decisions are recorded in
       table fails it.
 - [ ] `bash evals/impact/run.sh` reports a delta for its cases, and a recorded case regrades
       without a second executor run.
-- [ ] The README uninstall loop lists exactly the 28 names, and `docs/PROJECT.md` records every
+- [ ] The README uninstall loop lists exactly the 29 names, and `docs/PROJECT.md` records every
       rename and merge.
 
 ## Out of scope

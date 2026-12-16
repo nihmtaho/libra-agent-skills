@@ -25,7 +25,7 @@ updated: 2026-12-16
 - `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the guard scripts. `edit-guard.mjs` blocks an unplanned edit; `git-guard.mjs` blocks a direct commit and warns on a stale state file.
 - `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share.
 - `scripts/test-plugins.sh` — parses 29 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
-- `.claude-plugin/marketplace.json` — groups the 29 skills for `npx skills add`; every skill appears exactly once.
+- `.claude-plugin/marketplace.json` — ships the one plugin entry; skills are discovered from `skills/`, so a rename needs no edit here.
 - `.github/workflows/check.yml` — the one CI workflow, the required check `test`; it runs `bash scripts/test.sh` unless the change touched only `docs/`, `README.md` or `CHANGELOG.md`; `plugin-macos` runs the plugin suite on macOS and `smoke` installs the real plugin through the Claude marketplace, both non-required.
 - `scripts/check-routing-rank.mjs` — the rank-1 ratchet over the routing cases: the floor is the measured baseline and lives in the file; changing it changes the CI bar.
 - `.github/rulesets/` — the three protection files: the default branch (PR and check required, no deletion), `release/**` and `v*` (no deletion, no force push); applied with `gh api` after approval.
