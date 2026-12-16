@@ -17,8 +17,10 @@ reader cannot tell how old the numbers are.
 ## Decision
 
 - A reference walked item by item at a decision point — the done checklist,
-  the security checklist, the code-review checklist — uses checkbox items
-  `- [ ]`. A reference consulted as laws mid-work keeps plain bullets.
+  the security checklist — uses checkbox items
+  `- [ ]`. A reference consulted as laws mid-work, or one that mixes walked
+  gates with consultable menus like the code-review checklist, keeps plain
+  bullets.
 - A reference whose numbers come from an external standard carries a
   `Last reviewed: YYYY-MM-DD` line recording when a human last verified the
   numbers. This is provenance, not a dated claim: the timeless-wording rule
@@ -31,7 +33,9 @@ reader cannot tell how old the numbers are.
 
 - **Checkboxes on all six shared checklists.** Rejected: performance,
   accessibility and testing are consulted while working, not walked at a
-  gate; a checkbox that is never ticked is noise.
+  gate; a checkbox that is never ticked is noise. The code-review checklist
+  joins them: its axes and bar-lowering moves are walked, but its remedies
+  and severity labels are consultable menus.
 - **A review date on every reference.** Rejected: most files carry laws, not
   numbers; a date on a law asserts nothing and becomes stale the day it is
   written.
