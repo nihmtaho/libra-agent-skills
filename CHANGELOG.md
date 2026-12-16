@@ -4,8 +4,8 @@ All notable changes to this skill set. Earlier releases are in the git tags.
 
 ## [Unreleased]
 
-The Build pass closes through an independent review, and the menu resolves every
-skill.
+The Build pass closes through an independent review, closed features delete
+their task file, and the menu resolves every skill.
 
 ### Added
 - `libra-build` closes a task through `libra-verify-work`, an independent
@@ -20,6 +20,11 @@ skill.
 - `libra-change-review` checks authorization, secrets and untrusted input;
   `libra-incremental-implementation` names expand, backfill, contract and
   rollback for a schema or data migration.
+- closed features delete their task file; `libra-ship` leaves the note
+  `task <slug> — done, file removed` at every removed task link,
+  `check-docs.sh` fails on a closed feature that still has or links a task file
+  and on any docs link to a missing task, and `libra-release` and
+  `libra-project-status` report that check without fixing it.
 
 ### Changed
 - `libra-build` is three stages: enter, cook, pass. The duplicate question and
