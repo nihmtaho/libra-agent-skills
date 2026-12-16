@@ -8,6 +8,13 @@ The Build pass closes through an independent review, closed features delete
 their task file, and the menu resolves every skill.
 
 ### Added
+- CI gains two jobs from upstream's workflow: the plugin suite also runs on
+  macOS, and a smoke job installs the real plugin through `claude plugin
+  marketplace add ./` before the install path can rot.
+- `scripts/check-routing-rank.mjs` scores every routing case against all 30
+  skill descriptions with TF-IDF and fails the suite when the rank-1 rate
+  drops below the checked-in floor of 89%; a flipped case proves the scorer
+  can go red on every run.
 - `libra-build` closes a task through `libra-verify-work`, an independent
   `libra-change-review` bound to the head sha, and `libra-ship` on that sha; a
   stale `PASS` does not ship.
