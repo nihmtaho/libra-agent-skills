@@ -60,7 +60,7 @@ and measurement work. The decisions are recorded in
 - `evals/impact/` — the delta runner with two to three cases; `evals/skills/run.sh` — `--record`
   and `--regrade`.
 - About fourteen `references/` files under the skills that own them, and the shared checklists
-  (code review, testing, security, performance, accessibility, observability) in the root
+  (code review, testing, security, performance, accessibility) in the root
   `references/`.
 - The upstream laws, one to three lines each, in the skills that own them: the interview guess and
   the yes gate, the no-overwrite rule for an unfinished plan, the noticed-but-not-touching block,

@@ -12,7 +12,7 @@ Stopped at: ready to build
 `bash scripts/test.sh` exits 0 with the six green lines on `feat/upstream-adoption`;
 the branch stays the current one by the owner's instruction.
 
-- [ ] **T1 — The truth fix in the adoption spec**
+- [x] **T1 — The truth fix in the adoption spec**
       Done means: `docs/specs/upstream-adoption.md` lists exactly the five
       shipped checklists and `bash scripts/test.sh` exits 0
       Touches: `docs/specs/upstream-adoption.md`
