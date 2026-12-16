@@ -1,17 +1,76 @@
 ---
-title: Two-week field test of the 27-skill set
-updated: 2026-11-25
+title: Two-week field test of the 29-skill set
+updated: 2026-12-17
 ---
 # Two-week field test
 
-Status: running. Started 2026-11-21, review 2026-12-05.
+Status: running. Re-baselined 2026-12-17 on `washi-tasks` and `libra-kotoba`;
+review 2026-12-31.
 
-The changelog records no use outside this repository. The set has 27 skills and
+The changelog records no use outside this repository. The set has 29 skills and
 one promise: a fresh session reads `docs/PROJECT.md` and knows where the project
-stands. This test measures that promise on three real projects and decides what
-`0.3.0` prunes. Nothing new is added during the test.
+stands. This test measures that promise on three real projects. Nothing new is
+added during the test.
 
-## Baseline (2026-11-21)
+## Baseline (2026-12-17)
+
+| Project | Libra skills | State file | `AGENTS.md` points at it | Install |
+|---|---|---|---|---|
+| `washi-tasks` | 0 of 29 in repo | yes, updated 2026-12-16 | yes: `AGENTS.md`, imported by `CLAUDE.md` | no per-project skill directory; skills come from the global opencode plugin; `docs/GIT.md`, `docs/CONSTRAINTS.md`, `docs/RELEASE.md`, `docs/adr/`, `docs/plans/`, `docs/specs/`, `docs/tasks/` and `scripts/check-docs.sh` present |
+| `libra-kotoba` | 0 of 29 usable | yes, updated 2026-12-13 | no file | 27 of the 29 symlinks in `.commandcode/skills` dangle to missing `.agents/skills/<old-name>`; `skills-lock.json` pins the pre-prefix commit `2abaa3a`; 5 unrelated skills in `.agents/skills`; 53 uncommitted files |
+| `libra-agent-skills` (this repo) | 29 of 29 | yes | yes | source of the set |
+
+Blockers found before day 1:
+
+1. `libra-kotoba` cannot load a libra skill: 27 symlinks in `.commandcode/skills`
+   point at old unprefixed names that are gone from `.agents/skills`, and
+   `skills-lock.json` still pins commit `2abaa3a`.
+2. `libra-kotoba` has no `AGENTS.md`; a fresh session is not sent to
+   `docs/PROJECT.md`. Its working tree also has 53 uncommitted files, including
+   `docs/PROJECT.md`.
+3. `washi-tasks` has no per-project skill directory; its `AGENTS.md` names the
+   libra skills, so the test runs on whatever the global opencode plugin
+   provides.
+
+## Fix before day 1
+
+- [ ] `libra-kotoba`: reinstall the 29 `libra-*` skills, refresh
+      `skills-lock.json`, and add the four-line `AGENTS.md` block pointing at
+      `docs/PROJECT.md`.
+- [ ] `washi-tasks`: record the skill install as the global opencode plugin or
+      commit a project copy; one mechanism, not both.
+- [x] This repository: clock restarted 2026-12-17.
+
+## Protocol
+
+One line per use, in the table below. `helped` means it changed the next action;
+`wasted` means it cost reading and changed nothing; `wrong` means the output was
+incorrect. For `wrong`, quote the exact words that were said.
+
+No use is recorded on the new pair yet.
+
+The only question that must be answered at the end: after five or more days away,
+does a fresh session answer "what is this, where does it stand, what is next" in
+four lines without reading the code?
+
+## Review on 2026-12-31
+
+- `project-status` accuracy at the first session after a gap of five or more days.
+- Skills never invoked: merge or delete them, do not improve them.
+- Skills that were invoked but had to be corrected by hand: fix the loop before
+  any new skill.
+- Checker rules that caught no real document: delete the rule.
+- Did each project's own git stay clean of skill-install noise?
+
+A new skill needs evidence from at least two of these projects, and it replaces
+one that is already there.
+
+## History: retired pair (2026-11-21 to 2026-12-17)
+
+The owner replaced `libra-pomodoro` and `goxviet` with `washi-tasks` and
+`libra-kotoba` on 2026-12-17. The record below stays as written.
+
+### Baseline (2026-11-21)
 
 | Project | Libra skills | State file | `AGENTS.md` points at it | Install |
 |---|---|---|---|---|
@@ -29,7 +88,7 @@ Three blockers found before day 1:
 3. `goxviet` has not committed `docs/` or `.agents/`: the state file and the
    skills exist on one disk only.
 
-## Fix before day 1
+### Fix before day 1
 
 - [x] `libra-pomodoro`: one install mechanism. The 0.2.0 copy was committed in
       `68fe850`; all 27 are present. Copies, not symlinks, so an update is a
@@ -45,7 +104,8 @@ Day 1 is done. The first log line is in: two of the three `project-status` runs
 were wrong even though the state files held content. That is the finding the
 next session must explain, not another setup change.
 
-## Scope change 2026-11-22
+### Scope change 2026-11-22
+
 Phase A is a non-additive hardening pass and stays inside the baseline:
 - five skills are renamed to stop overriding built-in commands: `resume` →
   `project-status`, `review` → `change-review`, `verify` → `verify-work`,
@@ -59,11 +119,7 @@ stays a prune release. The additions land in `0.4.0`; each needs evidence from t
 of the three projects, as this plan already requires. They are outside this
 field test's measurements.
 
-## Protocol
-
-One line per use, in the table below. `helped` means it changed the next action;
-`wasted` means it cost reading and changed nothing; `wrong` means the output was
-incorrect. For `wrong`, quote the exact words that were said.
+### Protocol log
 
 | Date | Project | Skill | Verdict | Note |
 |---|---|---|---|---|
@@ -75,19 +131,3 @@ incorrect. For `wrong`, quote the exact words that were said.
 The first `Read` in these sessions can be truncated by the tool. The
 `libra-agent-skills` run used `sed` and was right; the other two trusted the
 truncated read and reported the state file as empty or malformed.
-
-The only question that must be answered at the end: after five or more days away,
-does a fresh session answer "what is this, where does it stand, what is next" in
-four lines without reading the code?
-
-## Review on 2026-12-05
-
-- `project-status` accuracy at the first session after a gap of five or more days.
-- Skills never invoked: merge or delete them in `0.3.0`, do not improve them.
-- Skills that were invoked but had to be corrected by hand: fix the loop before
-  any new skill.
-- Checker rules that caught no real document: delete the rule.
-- Did each project's own git stay clean of skill-install noise?
-
-`0.3.0` is a prune release: removals and merges only. A new skill needs evidence
-from at least two of these projects, and it replaces one that is already there.

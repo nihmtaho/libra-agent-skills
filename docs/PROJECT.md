@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 # 29 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -80,7 +80,7 @@ updated: 2026-12-16
 | markdown check after every write | done | | [spec](specs/markdown-check.md) |
 | Phase A: collision renames, installer groups, trust hierarchy, intake gate, `AGENTS.md` bootstrap, branch protection | done | | [spec](specs/phase-a-skill-hardening.md) |
 | per-skill evals and a runnable sandbox per case | done | | [spec](specs/phase-a-skill-hardening.md) · [evals](../evals/skills/README.md) |
-| the two-week field test on three projects | running | first lines in: 2 of 3 `libra-project-status` runs were wrong | [plan](plans/2026-11-21_field-test.md) |
+| the two-week field test on three projects | running | re-baselined 2026-12-17 on `washi-tasks` and `libra-kotoba`; day 1 pending | [plan](plans/2026-11-21_field-test.md) |
 | `libra-` prefixed skill names | done | | [spec](specs/libra-prefixed-skill-names.md) · task libra-prefixed-skill-names — done, file removed · [adr](adr/0004-prefix-every-skill-name.md) |
 | plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · task plugin-distribution — done, file removed · [plan](plans/2026-11-25_plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
 | every change lands through a PR into `main` | done | | [git](GIT.md) · [adr](adr/0008-every-change-through-a-pr.md) |
