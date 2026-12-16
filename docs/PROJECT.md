@@ -11,7 +11,8 @@ updated: 2026-12-16
 - `bash scripts/test-routing.sh` — a request a human would type must match exactly one skill description; two skills answering the same words fail.
 - `bash scripts/check-routing-rank.mjs` — the rank-1 ratchet: TF-IDF scores every routing case against all 30 descriptions, and the suite fails below the checked-in floor.
 - `bash evals/run.sh` — contract evals for the Define and Build skills, one owner per artifact, and a mutation self-test that proves the suite can go red.
-- `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one.
+- `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one; `--record <sandbox>` stores a graded trace under `evals/results/` and `--regrade <record>` re-grades it against the current rubric without another run.
+- `bash evals/impact/run.sh` — list the delta cases with `--inventory`; `run.sh <case> prepare` builds one `with` and one `without` sandbox, and `--verify <dir>` grades both and prints the delta.
 - `bash evals/behavior/run.sh <case>` — prepares a sandbox and prints the prompt; `--verify <dir>` grades it, `--self-test` proves the grader can fail.
 - `bash evals/routing/run.sh` — the requests a model must route to the right skill; `--verify <dir>` grades the answers, `--self-test` proves the grader can fail.
 - `bash scripts/test-plugins.sh` — the plugin package: 29 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
@@ -52,9 +53,10 @@ updated: 2026-12-16
 - `evals/` — contract evals for the Define and Build skills, plus the live rubric a human runs by hand.
 - `evals/skills/<name>/evals.json` — Anthropic-style prompts and expectations, two or more per skill; `evals/run.sh` checks every skill has one.
 - `evals/skills/fixtures.sh` — builds a runnable sandbox for each case.
-- `evals/skills/run.sh` — prepares one case, or `--inventory` to build one sandbox per case.
+- `evals/skills/run.sh` — prepares one case, `--inventory` builds one sandbox per case, `--record` saves a graded trace under `evals/results/`, and `--regrade` grades it against the current rubric.
 - `evals/skills/verify.sh` — grades a run's `grading.json` against the case expectations.
-- `evals/self-test.sh` — five mutations (negated rule, missing path, missing template, second owner, missing eval file) that must turn the contract suite red.
+- `evals/impact/` — the delta runner: `cases.json` names the Define and Build pairs, and `run.sh` prepares the `with` and `without` pair, grades both with `evals/skills/verify.sh`, and prints what the set added.
+- `evals/self-test.sh` — mutations on a copied repo (contract, routing and regrade guards) that must turn the suite red.
 - `evals/routing/cases.tsv` — one row per request: its id, the request, and the one skill that answers it.
 
 ## Features

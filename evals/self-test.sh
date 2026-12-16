@@ -81,5 +81,64 @@ breaks "inline table over 20 lines" \
 breaks "shared reference drift" \
   "printf '\nmanual edit\n' >> skills/libra-code-review-and-quality/references/shared/code-review.md"
 
+# --- record / regrade: a stored trace is graded by the current rubric ---------
+# Run in a throwaway copy so the real evals/results/ and eval files are untouched.
+t=$(mktemp -d)
+copy_repo "$t"
+sandbox="$t/sandbox/libra-skill-libra-interview-me-1-with"
+mkdir -p "$sandbox"
+python3 - "$t/evals/skills/libra-interview-me/evals.json" "$sandbox/grading.json" <<'PY'
+import json, sys
+e = json.load(open(sys.argv[1]))['evals'][0]
+rows = [{"text": x, "passed": True, "evidence": "self-test"} for x in e['expectations']]
+json.dump({"expectations": rows}, open(sys.argv[2], 'w'))
+PY
+record=""
+if rec_out=$(bash "$t/evals/skills/run.sh" --record "$sandbox" 2>&1); then
+  record=$(printf '%s\n' "$rec_out" | sed -n 's/^record: //p')
+  if [ -z "$record" ] || [ ! -f "$record/record.json" ] ||
+     [ ! -f "$record/evals.json" ] || [ ! -f "$record/grading.json" ]; then
+    echo "FAIL self-test/record: --record did not store record.json, evals.json and grading.json"
+    bad=1
+  fi
+else
+  echo "FAIL self-test/record: --record failed: $rec_out"
+  bad=1
+fi
+
+# (a) delete the record file: --regrade must go red with a clear message.
+missing="$t/missing-record"
+cp -R "$record" "$missing" 2>/dev/null
+rm -f "$missing/record.json"
+if bash "$t/evals/skills/run.sh" --regrade "$missing" >"$t/out" 2>&1; then
+  echo "FAIL self-test/missing record: --regrade stayed green after the record file was deleted"
+  bad=1
+fi
+grep -qi "record" "$t/out" ||
+  { echo "FAIL self-test/missing record: --regrade did not name the missing record"; bad=1; }
+
+# (b) change an expectation in the copy's evals.json; the old record must
+# regrade against the new rubric without a sandbox or a second executor run.
+rm -rf "$sandbox"
+python3 - "$t/evals/skills/libra-interview-me/evals.json" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p))
+d['evals'][0]['expectations'][0] += ' (tightened)'
+json.dump(d, open(p, 'w'), indent=2)
+PY
+mkdir -p "$t/regrade-tmp"
+regrade_out=$(TMPDIR="$t/regrade-tmp" bash "$t/evals/skills/run.sh" --regrade "$record" 2>&1)
+regrade_rc=$?
+if ! printf '%s\n' "$regrade_out" | grep -q "score changed: 4/4 -> 3/4"; then
+  echo "FAIL self-test/regrade rubric: a changed expectation did not change the old record's grade"
+  bad=1
+fi
+[ "$regrade_rc" -ne 0 ] ||
+  { echo "FAIL self-test/regrade rubric: the old record stayed green on the tightened rubric"; bad=1; }
+[ -z "$(ls -A "$t/regrade-tmp")" ] ||
+  { echo "FAIL self-test/regrade rubric: --regrade prepared a sandbox"; bad=1; }
+rm -rf "$t"
+
 [ "$bad" -eq 0 ] && echo "self-test passed"
 exit "$bad"

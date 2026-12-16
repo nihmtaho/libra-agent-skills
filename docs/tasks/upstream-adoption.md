@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_upstream-adoption.md
 ---
 # Upstream adoption
 
-Stopped at: T4 done; T5 not started
+Stopped at: T5 done; T6 not started
 
 ## Checkpoint — after T1
 `bash scripts/test.sh` exits 0 with the six green lines, and a `SKILL.md` over 80 lines passes
@@ -36,7 +36,7 @@ while one with a 25-line inline table fails.
       `scripts/test-routing.sh`, `evals/self-test.sh`, `README.md`
       Depends on: T3
       Detail: [T4](../plans/2026-12-16_upstream-adoption.md#task-4)
-- [ ] **T5 — Measurement: the delta runner and regrade**
+- [x] **T5 — Measurement: the delta runner and regrade**
       Done means: `bash evals/impact/run.sh` prints a delta and a recorded case regrades without
       a second executor run
       Touches: `evals/impact/`, `evals/skills/run.sh`, `evals/self-test.sh`
