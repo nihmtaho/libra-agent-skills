@@ -6,11 +6,17 @@ plan: ../plans/2026-12-16_reference-gaps.md
 ---
 # The two missing references and the spec truth fix
 
-Stopped at: ready to build
+Stopped at: T3 done; ready for the record
 
 ## Checkpoint — before T1
 `bash scripts/test.sh` exits 0 with the six green lines on `feat/upstream-adoption`;
 the branch stays the current one by the owner's instruction.
+
+## Checkpoint — after T3
+Six green lines again; the owner rows and both anchors grade, a deleted owner
+mention or a drifted shared copy turns the suite red, and the record lands
+next: the module map names six checklists and the feature row links spec and
+plan only.
 
 - [x] **T1 — The truth fix in the adoption spec**
       Done means: `docs/specs/upstream-adoption.md` lists exactly the five
@@ -27,7 +33,7 @@ the branch stays the current one by the owner's instruction.
       `skills/libra-git-workflow-and-versioning/SKILL.md`, `evals/run.sh`
       Depends on: T1
       Detail: [T2](../plans/2026-12-16_reference-gaps.md#task-2)
-- [ ] **T3 — The orchestration patterns and the record**
+- [x] **T3 — The orchestration patterns and the record**
       Done means: `bash scripts/test.sh` exits 0 with the six pass lines and
       the record is true
       Touches: `skills/libra-subagent-driven-development/references/orchestration.md`,

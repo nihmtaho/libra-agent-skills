@@ -492,13 +492,15 @@ skills/libra-constraint-driven-development/references/tool-table.md|libra-constr
 skills/libra-start/references/behaviors.md|libra-start
 skills/libra-doubt-driven-development/templates/doubt-prompt.md|libra-doubt-driven-development
 skills/libra-doubt-driven-development/references/cross-model.md|libra-doubt-driven-development
+skills/libra-subagent-driven-development/references/orchestration.md|libra-subagent-driven-development
 EOF
 for pair in \
   'references/testing.md|Real > Fake > Stub > Mock' \
   'references/security.md|rotate' \
   'references/performance.md|neutral' \
   'references/accessibility.md|24x24' \
-  'references/agent-first.md|Never invent a binary'; do
+  'references/agent-first.md|Never invent a binary' \
+  'skills/libra-subagent-driven-development/references/orchestration.md|Route, then stop'; do
   f=${pair%%|*}; needle=${pair#*|}
   grep -qF -- "$needle" "$root/$f" ||
     { echo "FAIL $f: missing anchor '$needle'"; fail=1; }
