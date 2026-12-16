@@ -81,6 +81,12 @@ breaks "inline table over 20 lines" \
 breaks "shared reference drift" \
   "printf '\nmanual edit\n' >> skills/libra-code-review-and-quality/references/shared/code-review.md"
 
+breaks "interview guess removed" \
+  "sed '/Every question carries/,+2d' skills/libra-interview-me/SKILL.md > x && mv x skills/libra-interview-me/SKILL.md"
+
+breaks "pre-commit secret grep removed" \
+  "sed '/password|secret|api_key|token/d' skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit > x && mv x skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit"
+
 # --- record / regrade: a stored trace is graded by the current rubric ---------
 # Run in a throwaway copy so the real evals/results/ and eval files are untouched.
 t=$(mktemp -d)

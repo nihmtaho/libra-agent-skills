@@ -126,7 +126,7 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | `libra-doubt-driven-development` | CLAIM, EXTRACT, DOUBT, RECONCILE, STOP in a fresh context |
 | `libra-source-driven-development` | The version pinned, the primary source cited |
 | `libra-subagent-driven-development` | Parallel tasks, parent keeps the commit |
-| `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.1 AA |
+| `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.2 AA |
 | `libra-api-and-interface-design` | The contract before the handler |
 | `libra-debugging-and-error-recovery` | Five steps to a root-cause fix |
 | `libra-failure-guardrails` | The cheapest guard that makes a fixed failure fail loudly instead of returning |

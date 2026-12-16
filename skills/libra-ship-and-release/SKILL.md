@@ -48,8 +48,11 @@ Merge and close when a verdict passed:
    today. Replace every markdown link to that task file in `docs/` — the row's
    `Docs` cell, plans, specs and ADRs — with `task <slug> — done, file removed`;
    the plan stays as history; a lying state file means it is not shipped.
-   Append one line under the target `CHANGELOG.md`'s `## [Unreleased]`: `Added`
-   for `feat:`, `Fixed` for `fix:`, else `Changed`; create the file when missing.
+   Append one line under the target `CHANGELOG.md`'s `## [Unreleased]`: map each
+   commit type from `docs/GIT.md` — `feat:` to `Added`, `fix:` to `Fixed`, the
+   rest to `Changed`, a `!` or `BREAKING CHANGE:` removal to `Removed`, a
+   deprecation to `Deprecated`, a vulnerability fix to `Security`; create the file
+   when missing.
 4. Set `## Next` to three items, the first one small.
 5. Work abandoned instead of landed: set the row to `dropped`, delete the task
    file, replace every markdown link to it with `task <slug> — dropped, file
@@ -88,9 +91,9 @@ Cut a release after the work has landed:
    new capability before 1.0, major after 1.0. Any other scheme: follow the
    file's rule, or stop and report it. A rename or removal that breaks an
    install gets one line, with the fix command.
-10. Changelog before the tag: `## [<version>] - <date>` with Added, Changed and
-    Removed, one line per change, never per file. An empty section means there is
-    no release: stop.
+10. Changelog before the tag: `## [<version>] - <date>` with Added, Fixed, Changed,
+    Deprecated, Removed and Security, one line per change, never per file. An empty
+    section means there is no release: stop.
 11. Suite green on this exact commit, run as `## Run & verify` says. Green from
     before the last merge is not green. Run `bash scripts/check-docs.sh
     docs/PROJECT.md`: if a closed feature still has a task file or a dead task

@@ -48,6 +48,10 @@ Not when the behavior is merely undesigned; that is `libra-spec-driven-developme
    misses the target before and meets it after, and the number goes in the task
    file. A class that returned twice also gets `libra-failure-guardrails`; this
    skill fixes the cause once.
+6. For a performance attempt, a neutral result is a revert: keep the change only
+   when it beats run-to-run variance and the tests stay green. Record every
+   reverted attempt with its command, numbers and revert reason in the task file
+   or a ledger.
 
 ## Write
 

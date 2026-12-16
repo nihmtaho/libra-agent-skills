@@ -29,7 +29,9 @@ spec, and not for deciding between options: that is `libra-decide`.
 2. Compare the last change date of each doc with the code it describes. A doc
    older than a behaviour change is a suspect, not a verdict.
 3. Read the suspect doc and quote the stale sentence with its line. If you cannot
-   tell whether it is stale, write "unknown" and the question; do not guess.
+   tell whether it is stale, write "unknown" and the question; do not guess. When
+   history diverged, was rebased or is shallow, a drift answer of `can't tell` is
+   never reported as current: say explicitly that it cannot be concluded.
 4. Correct the doc when the code is right. When the code changed a decision, hand
    the decision to `libra-decide` and link the ADR from the doc.
 5. Update `README.md` and `docs/PROJECT.md` only when the change made them false;

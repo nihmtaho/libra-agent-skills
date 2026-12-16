@@ -38,15 +38,18 @@ Not for a copy change or a colour tweak that the design system already names.
    server data into local state unless you also decide when it goes stale.
 5. Every layout works at 320, 768 and 1280 pixels wide at least, with no fixed
    width on a container. Check with the viewport, not by eye.
-6. Accessibility, WCAG 2.1 AA: every control is reachable and operable by keyboard,
-   focus is visible, every input has a label, images have alt text (empty when
-   decorative), body text contrast is at least 4.5:1 and large text 3:1, meaning is
-   never carried by colour alone, and `prefers-reduced-motion` is respected.
+6. Accessibility, WCAG 2.2 AA: every control is reachable and operable by keyboard,
+   focus is visible, every input has a label, touch targets are at least 24 by 24
+   CSS pixels (SC 2.5.8), images have alt text (empty when decorative), body text
+   contrast is at least 4.5:1 and large text 3:1, meaning is never carried by
+   colour alone, and `prefers-reduced-motion` is respected.
 7. A screen is done when it works with the keyboard only and at the narrowest
    width. Not before.
 8. A focus ring alone is not accessible: check the keyboard path, the accessible
    name, contrast and colour-independent meaning before calling a control done,
    and say which checks passed.
+9. Every image declares `width` and `height`; the LCP image gets
+   `fetchpriority="high"`, and images below the fold get `loading="lazy"`.
 
 ## Write
 

@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_upstream-adoption.md
 ---
 # Upstream adoption
 
-Stopped at: T5 done; T6 not started
+Stopped at: T6 done; T7 not started
 
 ## Checkpoint — after T1
 `bash scripts/test.sh` exits 0 with the six green lines, and a `SKILL.md` over 80 lines passes
@@ -42,7 +42,7 @@ while one with a 25-line inline table fails.
       Touches: `evals/impact/`, `evals/skills/run.sh`, `evals/self-test.sh`
       Depends on: T4
       Detail: [T5](../plans/2026-12-16_upstream-adoption.md#task-5)
-- [ ] **T6 — The upstream laws, one to three lines each**
+- [x] **T6 — The upstream laws, one to three lines each**
       Done means: `bash evals/run.sh` exits 0 with the new assertions
       Touches: the eleven skills that take a law, `evals/run.sh`
       Depends on: T3

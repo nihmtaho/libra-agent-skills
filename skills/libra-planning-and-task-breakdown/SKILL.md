@@ -40,7 +40,9 @@ acceptance criteria is a wish list.
    do not shrink tasks until they fit.
 7. Write the task file. Frontmatter carries `spec:` and `plan:
    ../plans/<date>_<slug>.md`. Each task entry carries
-   `Detail: [T<n>](../plans/<date>_<slug>.md#task-<n>)`.
+   `Detail: [T<n>](../plans/<date>_<slug>.md#task-<n>)`. An unfinished plan is
+   never overwritten: update it in place for the same work; when the work differs,
+   stop and ask — an unchecked task may be under construction in another session.
 8. Write the plan: `## Goal`, `## Architecture`, `## Tech Stack`, `## Spec`
    (linking the spec), `## Global Constraints`, `## Review Focus`,
    `## File Structure`; then each task as `<a id="task-<n>"></a>` before
