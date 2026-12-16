@@ -19,7 +19,8 @@ copy_repo() { # <dir>; the parts evals/run.sh and scripts/check.sh read, without
 # nothing about the mutation.
 t=$(mktemp -d)
 copy_repo "$t"
-if ! LIBRA_EVAL_SELF_TEST=1 bash "$t/evals/run.sh" >/dev/null 2>&1; then
+if ! LIBRA_EVAL_SELF_TEST=1 bash "$t/evals/run.sh" >/dev/null 2>&1 ||
+   ! bash "$t/scripts/check.sh" >/dev/null 2>&1; then
   echo "FAIL self-test: the unmutated copy is already red"
   exit 1
 fi

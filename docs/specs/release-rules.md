@@ -1,6 +1,6 @@
 ---
 title: libra-release reads the target project's release rules
-updated: 2026-12-07
+updated: 2026-12-16
 ---
 # libra-release reads the target project's release rules
 
@@ -31,7 +31,8 @@ for every project"), so the fix must reverse the rule, not just the wording.
 - `skills/libra-release/SKILL.md` — generic wording: bump by capability, one
    changelog line per change; scheme and places read from `docs/RELEASE.md`;
    no file: ask and suggest, never invent; refusal: one line written. The
-   intake lives in the reference so the file stays within the 80-line contract.
+   intake lives in the reference; prose length is free, and a table or fenced
+   block over 20 lines belongs there.
 - `skills/libra-release/references/release-rules.md` — new: the file's shape
    and the intake — what to ask, what a draft may suggest, what a refusal
    writes.
@@ -54,7 +55,7 @@ for every project"), so the fix must reverse the rule, not just the wording.
 
 ## Test plan
 - `bash scripts/test.sh` — the whole contract, six green lines; proves the
-  skill stays within 80 lines and no description words are stolen.
+  skill meets the contract and no description words are stolen.
 - `bash evals/skills/run.sh --inventory` — every new eval case builds a
   sandbox; grade one with `evals/skills/run.sh libra-release <id> with`.
 - Failure path: a sandbox without `docs/RELEASE.md` fails the run when the
