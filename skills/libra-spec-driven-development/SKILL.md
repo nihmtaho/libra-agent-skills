@@ -17,7 +17,7 @@ A request to skip the spec is not a decision: write it, or stop and ask for the
 missing acceptance and limits.
 Not for a request with two readings (`libra-interview-me`), an idea still being shaped
 (`libra-idea-refine`), a bar that is not set (`libra-constraint-driven-development`),
-or for slicing work into tasks (`libra-plan-work`).
+or for slicing work into tasks (`libra-planning-and-task-breakdown`).
 
 ## Read first
 

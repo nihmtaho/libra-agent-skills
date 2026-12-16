@@ -2,7 +2,7 @@
 title: libra-agent-skills
 updated: 2026-12-16
 ---
-# 30 skills for coding agents, built around one state file so a project can be reopened six months later
+# 29 skills for coding agents, built around one state file so a project can be reopened six months later
 
 ## Run & verify
 - `bash scripts/test.sh` — the skill contract, the markdown fixtures, the routing fixtures, the rank-1 ratchet, the skill evals, the plugin package tests, then the install tests.
@@ -14,18 +14,18 @@ updated: 2026-12-16
 - `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one.
 - `bash evals/behavior/run.sh <case>` — prepares a sandbox and prints the prompt; `--verify <dir>` grades it, `--self-test` proves the grader can fail.
 - `bash evals/routing/run.sh` — the requests a model must route to the right skill; `--verify <dir>` grades the answers, `--self-test` proves the grader can fail.
-- `bash scripts/test-plugins.sh` — the plugin package: 30 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
+- `bash scripts/test-plugins.sh` — the plugin package: 29 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
 - Sign of success: exit 0, and seven lines `all checks passed`, `fixtures passed`, `routing passed`, `routing rank passed`, `evals passed`, `plugin tests passed`, `install tests passed`.
 
 ## Module map
 - `skills/<name>/SKILL.md` — the single source of the skill set; prose is free, tables or fenced blocks over 20 lines move to `references/`, shared copies are byte-identical, five fixed sections; renaming the file means renaming `name`.
 - `package.json` — the package manifest: `exports` for OpenCode, `pi.skills` and `pi.extensions` for Pi, `files` for the tarball; changing it changes every install path.
-- `adapters/opencode/index.ts` — registers the 30 skills, the `groups` filter and the four guards.
+- `adapters/opencode/index.ts` — registers the 29 skills, the `groups` filter and the four guards.
 - `adapters/pi/index.ts` — the Pi extension: the commit block, the edit block, the state warning and the markdown feedback; skills come from `pi.skills`.
 - `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the guard scripts. `edit-guard.mjs` blocks an unplanned edit; `git-guard.mjs` blocks a direct commit and warns on a stale state file.
 - `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share.
-- `scripts/test-plugins.sh` — parses 30 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
-- `.claude-plugin/marketplace.json` — groups the 30 skills for `npx skills add`; every skill appears exactly once.
+- `scripts/test-plugins.sh` — parses 29 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
+- `.claude-plugin/marketplace.json` — groups the 29 skills for `npx skills add`; every skill appears exactly once.
 - `.github/workflows/check.yml` — the one CI workflow, the required check `test`; it runs `bash scripts/test.sh` unless the change touched only `docs/`, `README.md` or `CHANGELOG.md`; `plugin-macos` runs the plugin suite on macOS and `smoke` installs the real plugin through the Claude marketplace, both non-required.
 - `scripts/check-routing-rank.mjs` — the rank-1 ratchet over the routing cases: the floor is the measured baseline and lives in the file; changing it changes the CI bar.
 - `.github/rulesets/` — the three protection files: the default branch (PR and check required, no deletion), `release/**` and `v*` (no deletion, no force push); applied with `gh api` after approval.
@@ -34,9 +34,9 @@ updated: 2026-12-16
 - `skills/libra-git-workflow-and-versioning/references/branch-protection.md` — checks, reviews, rulesets and auto-merge.
 - `skills/libra-git-workflow-and-versioning/templates/githooks/` — the two hooks copied into `.githooks/`; `commit-msg` blocks an AI trailer and enforces the format, `pre-commit` refuses `main` and runs the project's check.
 - `skills/libra-git-workflow-and-versioning/templates/git.md` — the shape of `docs/GIT.md`: the four decisions, the commit format, the hooks and the check.
-- `skills/libra-github/templates/workflow.yml` — the Actions workflow the GitHub suite copies; the check command is the project's own.
+- `skills/libra-ci-cd-and-automation/templates/workflow.yml` — the Actions workflow the GitHub suite copies; the check command is the project's own.
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
-- `scripts/check.sh` — the skill contract (frontmatter, inline tables, shared copies, headings, forbidden tokens, empty sections); changing a rule here changes it for all 30 skills.
+- `scripts/check.sh` — the skill contract (frontmatter, inline tables, shared copies, headings, forbidden tokens, empty sections); changing a rule here changes it for all 29 skills.
 - `scripts/sync-shared-references.sh` — regenerates each skill's `references/shared/` copy from the root `references/`; `--check` fails on drift.
 - `scripts/check-docs.sh` — the document rules; the copy in `scripts/` and the one shipped in `skills/libra-bootstrap-project/scripts/` must stay byte-identical.
 - `scripts/test-check-docs.sh` — one broken fixture per rule, every shipped template and every document type the checker owns; pre-convention plans without `spec:` are grandfathered.
@@ -46,8 +46,8 @@ updated: 2026-12-16
 - `docs/api/` — the document type this set writes into a project, one file per interface; owner `libra-api-and-interface-design`. Not used in this repo.
 - `docs/design-system.md` — the document type for tokens, components and where state lives; owner `libra-frontend-ui-engineering`. Not used in this repo.
 - `docs/GIT.md` — this repository's branching model, merge policy and commit format; owner `libra-git-workflow-and-versioning`. The version scheme lives in `RELEASE.md`.
-- `docs/plans/` — one implementation plan per feature, reached through its task file's `plan:` link; owner `libra-plan-work`.
-- `docs/RELEASE.md` — this repository's release rules: the version scheme and every published place; owner `libra-release`. Read by the release gate.
+- `docs/plans/` — one implementation plan per feature, reached through its task file's `plan:` link; owner `libra-planning-and-task-breakdown`.
+- `docs/RELEASE.md` — this repository's release rules: the version scheme and every published place; owner `libra-ship-and-release`. Read by the release gate.
 - `evals/` — contract evals for the Define and Build skills, plus the live rubric a human runs by hand.
 - `evals/skills/<name>/evals.json` — Anthropic-style prompts and expectations, two or more per skill; `evals/run.sh` checks every skill has one.
 - `evals/skills/fixtures.sh` — builds a runnable sandbox for each case.
@@ -78,7 +78,7 @@ updated: 2026-12-16
 | plugin distribution for Claude Code, OpenCode, CommandCode and Pi | done | | [spec](specs/plugin-distribution.md) · task plugin-distribution — done, file removed · [plan](plans/2026-11-25_plugin-distribution.md) · [adr](adr/0005-plugin-distribution-before-the-prune.md) |
 | every change lands through a PR into `main` | done | | [git](GIT.md) · [adr](adr/0008-every-change-through-a-pr.md) |
 | the Define funnel: interview -> widen -> bar -> spec | done | | [spec](specs/define-funnel.md) · task define-funnel — done, file removed · [changelog](../CHANGELOG.md) |
-| release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-release/references/release-gate.md) |
+| release gate: npm, tag and GitHub release match | done | | [git](GIT.md) · [spec](specs/release-gate.md) · [skill](../skills/libra-ship-and-release/references/release-gate.md) |
 | libra-release reads the target project's release rules | done | | [spec](specs/release-rules.md) · [adr](adr/0006-release-rules-doc.md) |
 | feature plans linked from the task file | done | | [spec](specs/plan-documents.md) · [plan](plans/2026-12-08_plan-documents.md) · [adr](adr/0007-plan-discovery-through-the-task-file.md) |
 | the four stress prompts and their interview gates | done | | [spec](specs/stress-prompts.md) · [plan](plans/2026-12-12_stress-prompts.md) · [evals](../evals/README.md) |
@@ -102,6 +102,7 @@ updated: 2026-12-16
 - [ADR-0009](adr/0009-build-pass-closes-with-evidence.md) — the Build pass closes through verify, a fresh review and a sha-bound ship; evidence lives in the commit, the task box and the dispatch, not a new run log.
 - [ADR-0010](adr/0010-closed-feature-deletes-its-task-file.md) — a closed feature deletes its task file, replaces every markdown link to it with a fixed note, and `check-docs.sh` checks the whole task lifecycle; only `libra-ship` edits, release and status report.
 - [ADR-0011](adr/0011-ship-writes-the-changelog-line.md) — a merge through `libra-ship` appends one line to the target project's `CHANGELOG.md` `## [Unreleased]` on the feature branch, so the merge carries it; the file is created when missing and `libra-release` is unchanged.
+- [ADR-0013](adr/0013-align-names-with-upstream.md) — `libra-plan-work` becomes `libra-planning-and-task-breakdown`, `libra-root-cause` becomes `libra-debugging-and-error-recovery`, `libra-ship` and `libra-release` merge into `libra-ship-and-release`, and `libra-github` becomes `libra-ci-cd-and-automation`; the set is 29 skills and every registry follows.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 - On 2026-12-13 the owner chose the `libra-kotoba` hook over the shipped one, after a `Co-Authored-By:` trailer landed in `washi-tasks`: the hook refuses every co-author or AI line, even inside a merge, the header is the whole message apart from a `BREAKING CHANGE:` footer, `pre-commit` refuses the default branch, and the plugin ships `templates/git.md` for `docs/GIT.md`. The task-ID rule was dropped because it cannot tell `ABC-12` from `UTF-8`.

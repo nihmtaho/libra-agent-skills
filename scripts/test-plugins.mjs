@@ -28,7 +28,7 @@ function check(name, condition, detail = "") {
 }
 
 const skills = loadSkills(root)
-check("30 skills", skills.length === 30, String(skills.length))
+check("29 skills", skills.length === 29, String(skills.length))
 check("unique ids", new Set(skills.map((s) => s.id)).size === skills.length)
 
 for (const skill of skills) {
@@ -325,7 +325,7 @@ for (const file of [
   "skills/libra-git-workflow-and-versioning/templates/githooks/commit-msg",
   "skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit",
   "skills/libra-git-workflow-and-versioning/templates/git.md",
-  "skills/libra-github/templates/workflow.yml",
+  "skills/libra-ci-cd-and-automation/templates/workflow.yml",
 ]) {
   check(`packed ${file}`, files.has(file))
 }

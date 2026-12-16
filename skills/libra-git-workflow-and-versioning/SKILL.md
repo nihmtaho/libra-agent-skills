@@ -14,7 +14,7 @@ Use when a project has no `docs/GIT.md`, when a branch is about to be merged and
 nobody knows whether to squash it, when a version is about to be cut and the
 scheme was never named, or when the human asks which workflow this project uses.
 Not for making a commit: that is `libra-incremental-implementation`. Not for merging a
-change that passed review: that is `libra-ship`.
+change that passed review, or cut a release: that is `libra-ship-and-release`.
 
 ## Read first
 
@@ -46,7 +46,7 @@ change that passed review: that is `libra-ship`.
    branch that lived too long is a slice problem, back to
    `libra-incremental-implementation`. Count days since it landed, and red commits.
 5. Version scheme. `semver` or `none`, and where the version lives. SemVer is the
-   default; `none` fits continuous shipping. `libra-release` never infers it; point
+   default; `none` fits continuous shipping. `libra-ship-and-release` never infers it; point
    `docs/GIT.md` at `docs/RELEASE.md` when that file exists.
 6. Commit format, which the hook enforces: Conventional Commits — `feat`, `fix`,
    `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`; an

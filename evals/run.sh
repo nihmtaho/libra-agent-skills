@@ -79,7 +79,7 @@ has libra-spec-driven-development 'one line per use case, checkable by a command
   'acceptance criteria may be unverifiable'
 has libra-spec-driven-development '## Open questions'  'has nowhere to park an unanswered question'
 has libra-spec-driven-development 'Never guess one'    'may guess an answer into the spec'
-has libra-spec-driven-development 'libra-plan-work'          'does not hand off to libra-plan-work'
+has libra-spec-driven-development 'libra-planning-and-task-breakdown'          'does not hand off to libra-planning-and-task-breakdown'
 steps_body "$root/skills/libra-spec-driven-development/SKILL.md" | grep -qF 'with a rejected alternative, gets its ADR before the spec is called done' ||
   { echo "FAIL libra-spec-driven-development: a decided choice may leave no ADR behind"; fail=1; }
 write_body "$root/skills/libra-spec-driven-development/SKILL.md" | grep -qF 'docs/specs/' ||
@@ -134,7 +134,7 @@ has libra-change-review 'no secret in the diff or a log' 'a secret may land in t
 has libra-change-review 'supply-chain decision' 'a new dependency is not a security decision'
 
 # --- templates ship with the skills that write them -------------------------
-for s in libra-idea-refine libra-spec-driven-development libra-constraint-driven-development libra-release; do
+for s in libra-idea-refine libra-spec-driven-development libra-constraint-driven-development libra-ship-and-release; do
   ls "$root/skills/$s/templates/"*.md >/dev/null 2>&1 ||
     { echo "FAIL $s: writes a document but ships no template"; fail=1; }
 done
@@ -153,7 +153,7 @@ write_body "$root/skills/libra-build/SKILL.md" | grep -q 'none' ||
   { echo "FAIL libra-build: Write must be none, it dispatches"; fail=1; }
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'No branch: create it' ||
   { echo "FAIL libra-build: may start a task without a branch"; fail=1; }
-for step in libra-verify-work libra-change-review libra-ship; do
+for step in libra-verify-work libra-change-review libra-ship-and-release; do
   steps_body "$root/skills/libra-build/SKILL.md" | grep -qF -- "$step" ||
     { echo "FAIL libra-build: the pass does not name $step"; fail=1; }
 done
@@ -176,7 +176,7 @@ has libra-incremental-implementation 'and never a co-author line or an AI signat
 # carries both halves.
 has libra-incremental-implementation 'unless the project or the platform requires one — format, not concealment' 'the no-signature rule reads as hidden authorship'
 has libra-git-workflow-and-versioning 'unless the project or the platform requires one — format, not concealment' 'the no-signature rule reads as hidden authorship'
-has libra-ship 'unless the project or the platform requires one — format, not concealment' 'the no-signature rule reads as hidden authorship'
+has libra-ship-and-release 'unless the project or the platform requires one — format, not concealment' 'the no-signature rule reads as hidden authorship'
 has libra-incremental-implementation 'Delete the flag'        'a flag nobody removes'
 write_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'docs/tasks/' ||
   { echo "FAIL libra-incremental-implementation: Write does not name docs/tasks/"; fail=1; }
@@ -202,9 +202,9 @@ write_body "$root/skills/libra-test-driven-development/SKILL.md" | grep -q 'none
 
 # --- libra-simplify-change: a bulk deletion is scoped before it starts -----------
 has_unconditional libra-simplify-change "For that request, run \`libra-interview-me\` first and write nothing" 'a bulk deletion may start without a scope'
-has libra-root-cause "When 'this', the workload, the baseline or the target is missing, run \`libra-interview-me\` first and write nothing" 'a performance target may start without a scope'
-has libra-root-cause 'red on the parent commit' 'the guard was never seen to fail'
-has libra-root-cause 'libra-failure-guardrails' 'a recurring class has no next step'
+has libra-debugging-and-error-recovery "When 'this', the workload, the baseline or the target is missing, run \`libra-interview-me\` first and write nothing" 'a performance target may start without a scope'
+has libra-debugging-and-error-recovery 'red on the parent commit' 'the guard was never seen to fail'
+has libra-debugging-and-error-recovery 'libra-failure-guardrails' 'a recurring class has no next step'
 has_unconditional libra-test-driven-development "Also use for 'Turn every bug we've ever fixed into a property test'; scope it with \`libra-interview-me\` first" 'a property sweep may start without a scope'
 has_unconditional libra-doubt-driven-development "Also use for 'Find all implicit invariants, formally prove them or find counterexamples'; scope it with \`libra-interview-me\` first" 'an invariant sweep may start without a scope'
 
@@ -265,19 +265,19 @@ write_body "$root/skills/libra-git-workflow-and-versioning/SKILL.md" | grep -qF 
   { echo "FAIL libra-git-workflow-and-versioning: Write does not name docs/GIT.md"; fail=1; }
 
 # --- the pointers: each skill keeps its own rule and names the policy file ---
-has libra-ship 'not permission to tag'                 'an unmerged project may be tagged after all'
-steps_body "$root/skills/libra-ship/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||
-  { echo "FAIL libra-ship: the direct-commit exception does not name the file that allows it"; fail=1; }
-has libra-ship 'Replace every markdown link to that task file' 'only the project row loses the task link'
-has libra-ship 'task <slug> — done, file removed' 'a closed task link may stay without a note'
-has libra-ship 'task <slug> — dropped, file removed' 'a dropped task link may stay without a note'
-has libra-ship 'the plan stays as history' 'a shipped feature deletes its plan'
-write_body "$root/skills/libra-ship/SKILL.md" | grep -qF 'replaced by the note' ||
-  { echo "FAIL libra-ship: Write does not name the replaced task links"; fail=1; }
-has libra-release 'report the FAIL and name `libra-ship`' 'a stale task check is fixed during a release'
-has libra-project-status 'report the FAIL and name `libra-ship`' 'a stale task check is fixed by status'
-grep -qF 'Rules gate, from `docs/RELEASE.md`' "$root/skills/libra-release/SKILL.md" ||
-  { echo "FAIL libra-release: the version scheme is inferred, not read from the rules file"; fail=1; }
+has libra-ship-and-release 'not permission to tag'                 'an unmerged project may be tagged after all'
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||
+  { echo "FAIL libra-ship-and-release: the direct-commit exception does not name the file that allows it"; fail=1; }
+has libra-ship-and-release 'Replace every markdown link to that task file' 'only the project row loses the task link'
+has libra-ship-and-release 'task <slug> — done, file removed' 'a closed task link may stay without a note'
+has libra-ship-and-release 'task <slug> — dropped, file removed' 'a dropped task link may stay without a note'
+has libra-ship-and-release 'the plan stays as history' 'a shipped feature deletes its plan'
+write_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF 'replaced by the note' ||
+  { echo "FAIL libra-ship-and-release: Write does not name the replaced task links"; fail=1; }
+has libra-ship-and-release 'report the FAIL and name `libra-ship-and-release`' 'a stale task check is fixed during a release'
+has libra-project-status 'report the FAIL and name `libra-ship-and-release`' 'a stale task check is fixed by status'
+grep -qF 'Rules gate, from `docs/RELEASE.md`' "$root/skills/libra-ship-and-release/SKILL.md" ||
+  { echo "FAIL libra-ship-and-release: the version scheme is inferred, not read from the rules file"; fail=1; }
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||
   { echo "FAIL libra-incremental-implementation: the default-branch clause is gone"; fail=1; }
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'state branch-or-direct before the first commit: which branch' ||
@@ -291,42 +291,42 @@ grep -qF 'libra-git-workflow-and-versioning' "$root/skills/libra-bootstrap-proje
 flat "$root/skills/libra-bootstrap-project/references/old-repo.md" | grep -qF 'Docs` cell stays empty' ||
   { echo "FAIL libra-bootstrap-project: a Docs cell may cite a file that does not cover it"; fail=1; }
 
-# --- libra-release: the gates are commands in the steps, not advice ---------------
+# --- libra-ship-and-release: the gates are commands in the steps, not advice ---------------
 for gate in 'git rev-parse --abbrev-ref HEAD' 'git status --short' \
             'git status -sb' 'git tag -l' 'git ls-remote --tags origin'; do
-  steps_body "$root/skills/libra-release/SKILL.md" | grep -qiF -- "$gate" ||
-    { echo "FAIL libra-release: gate '$gate' is not in the steps"; fail=1; }
+  steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qiF -- "$gate" ||
+    { echo "FAIL libra-ship-and-release: gate '$gate' is not in the steps"; fail=1; }
 done
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qiF 'exit 0 and print nothing' ||
-  { echo "FAIL libra-release: gate 4 lets an unreachable host look like a free name"; fail=1; }
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qiF 'behind' ||
-  { echo "FAIL libra-release: gate 3 does not refuse a branch behind its upstream"; fail=1; }
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qiF 'gh release view' ||
-  { echo "FAIL libra-release: never verifies the release exists"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qiF 'exit 0 and print nothing' ||
+  { echo "FAIL libra-ship-and-release: gate 4 lets an unreachable host look like a free name"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qiF 'behind' ||
+  { echo "FAIL libra-ship-and-release: gate 3 does not refuse a branch behind its upstream"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qiF 'gh release view' ||
+  { echo "FAIL libra-ship-and-release: never verifies the release exists"; fail=1; }
 
-# --- libra-release: the note is filled from a template, and claims no more ---------
-tpl="$root/skills/libra-release/templates/release-notes.md"
+# --- libra-ship-and-release: the note is filled from a template, and claims no more ---------
+tpl="$root/skills/libra-ship-and-release/templates/release-notes.md"
 for h in '## Highlights' '## Added' '## Changed' '## Removed' '## Upgrade' \
          '## Full changelog'; do
   grep -qxF -- "$h" "$tpl" 2>/dev/null ||
-    { echo "FAIL libra-release: the note template has no '$h' section"; fail=1; }
+    { echo "FAIL libra-ship-and-release: the note template has no '$h' section"; fail=1; }
 done
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qF 'copy `templates/release-notes.md` to `/tmp/<version>-notes.md`' ||
-  { echo "FAIL libra-release: the template is edited in place instead of copied out"; fail=1; }
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qF 'drop its frontmatter and comment' ||
-  { echo "FAIL libra-release: the template's frontmatter or comment is published in the note"; fail=1; }
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qF 'fill every entry from the changelog section' ||
-  { echo "FAIL libra-release: an entry the changelog has may be dropped from the note"; fail=1; }
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qF 'claiming nothing the changelog does not' ||
-  { echo "FAIL libra-release: the note may claim more than the changelog"; fail=1; }
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qF -- '--notes-file /tmp/<version>-notes.md' ||
-  { echo "FAIL libra-release: publishes a file other than the note that was filled"; fail=1; }
-steps_body "$root/skills/libra-release/SKILL.md" | grep -qF '`gh release view v<version>` shows no `<` placeholder' ||
-  { echo "FAIL libra-release: a template placeholder can ship inside the published note"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF 'copy `templates/release-notes.md` to `/tmp/<version>-notes.md`' ||
+  { echo "FAIL libra-ship-and-release: the template is edited in place instead of copied out"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF 'drop its frontmatter and comment' ||
+  { echo "FAIL libra-ship-and-release: the template's frontmatter or comment is published in the note"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF 'fill every entry from the changelog section' ||
+  { echo "FAIL libra-ship-and-release: an entry the changelog has may be dropped from the note"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF 'claiming nothing the changelog does not' ||
+  { echo "FAIL libra-ship-and-release: the note may claim more than the changelog"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF -- '--notes-file /tmp/<version>-notes.md' ||
+  { echo "FAIL libra-ship-and-release: publishes a file other than the note that was filled"; fail=1; }
+steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF '`gh release view v<version>` shows no `<` placeholder' ||
+  { echo "FAIL libra-ship-and-release: a template placeholder can ship inside the published note"; fail=1; }
 flat "$tpl" | grep -qF 'The filled note must pass `check-docs.sh`' ||
-  { echo "FAIL libra-release: an empty section ships because nothing checks the note"; fail=1; }
+  { echo "FAIL libra-ship-and-release: an empty section ships because nothing checks the note"; fail=1; }
 flat "$tpl" | grep -qF 'delete this whole section when nothing breaks' ||
-  { echo "FAIL libra-release: nothing tells the filler to drop an empty upgrade section"; fail=1; }
+  { echo "FAIL libra-ship-and-release: nothing tells the filler to drop an empty upgrade section"; fail=1; }
 
 # --- Phase B: the regression guard, the drift pass and the GitHub suite -------
 has libra-failure-guardrails 'Prove the guard red' 'the guard may pass without the fix'
@@ -337,10 +337,10 @@ has libra-documentation-and-adrs 'write "unknown"' 'a stale doc may be guessed'
 has libra-documentation-and-adrs 'libra-decide' 'the decision is recorded twice'
 write_body "$root/skills/libra-documentation-and-adrs/SKILL.md" | grep -qF 'docs/' ||
   { echo "FAIL libra-documentation-and-adrs: Write does not name docs/"; fail=1; }
-has libra-github 'No secrets' 'the workflow may carry a secret'
-has libra-github 'libra-handling-untrusted-content' 'outside GitHub text is trusted'
-write_body "$root/skills/libra-github/SKILL.md" | grep -qF 'docs/GITHUB.md' ||
-  { echo "FAIL libra-github: Write does not name docs/GITHUB.md"; fail=1; }
+has libra-ci-cd-and-automation 'No secrets' 'the workflow may carry a secret'
+has libra-ci-cd-and-automation 'libra-handling-untrusted-content' 'outside GitHub text is trusted'
+write_body "$root/skills/libra-ci-cd-and-automation/SKILL.md" | grep -qF 'docs/GITHUB.md' ||
+  { echo "FAIL libra-ci-cd-and-automation: Write does not name docs/GITHUB.md"; fail=1; }
 
 # --- a dead skill name is a routing bug -------------------------------------
 for f in "$root"/skills/*/SKILL.md; do

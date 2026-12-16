@@ -36,8 +36,9 @@ Do not read the whole repo first. Read the state, then the files it names.
      than one direction is alive, `libra-idea-refine`; then
      `libra-constraint-driven-development` sets or confirms the bar in
      `docs/CONSTRAINTS.md`; then `libra-spec-driven-development` ->
-     `libra-plan-work` -> `libra-build`. No task file, no edit.
-   - unknown failure: `libra-root-cause` -> `libra-test-driven-development`.
+     `libra-planning-and-task-breakdown` -> `libra-build`. No task file, no edit.
+   - unknown failure: `libra-debugging-and-error-recovery` ->
+     `libra-test-driven-development`.
    - spike: say it is throwaway; no spec, no merge, keep it off the main branch.
 3. For a feature, improvement, behavior change or failure, create the branch
    before the first edit: `git switch -c <type>/<slug>`. State the lane and the
@@ -61,7 +62,7 @@ set may change the plan.
 Every other change belongs to the skill named in the table; a docs-only lane may
 edit its named document directly, but this skill writes only the state file. Set
 `issues: on` in its frontmatter only if the human wants GitHub issues used;
-`libra-plan-work` and `libra-ship` follow that switch and never guess from the repository
+`libra-planning-and-task-breakdown` and `libra-ship-and-release` follow that switch and never guess from the repository
 settings.
 
 Run `bash scripts/check-docs.sh <the file you wrote>` and fix every FAIL before

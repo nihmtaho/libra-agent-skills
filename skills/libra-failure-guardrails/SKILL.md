@@ -10,10 +10,10 @@ instead of reaching a human. The cheapest guard that catches the class wins.
 
 ## When to use
 
-Use after `libra-root-cause` has proved the cause and the fix is in hand, when the
+Use after `libra-debugging-and-error-recovery` has proved the cause and the fix is in hand, when the
 human says "make sure this cannot come back", or when the same failure returned
 twice. Not for finding the cause, and not for the first failing test that drives
-new behaviour: those are `libra-root-cause` and `libra-test-driven-development`.
+new behaviour: those are `libra-debugging-and-error-recovery` and `libra-test-driven-development`.
 
 ## Read first
 

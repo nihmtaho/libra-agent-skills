@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "libra",
-      "description": "30 skills, a markdown check, two judgement guards and a direct-commit guard",
+      "description": "29 skills, a markdown check, two judgement guards and a direct-commit guard",
       "source": "./",
       "strict": true
     }

@@ -59,7 +59,7 @@ stale task or a dead link. The decision is recorded in
   `scripts/check-docs.sh`.
 - Skill prose is imperative, one rule per line, five fixed headings; prose
   length is free and a table or fenced block over 20 lines moves to
-  `references/`. Imitate `skills/libra-ship/SKILL.md`.
+  `references/`. Imitate `skills/libra-ship-and-release/SKILL.md`.
 - Fixtures use `doc`, `expect_fail` and `expect_clean` in
   `scripts/test-check-docs.sh`.
 

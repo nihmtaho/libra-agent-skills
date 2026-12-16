@@ -41,7 +41,7 @@ route 'no bar written down|weakened'                  libra-constraint-driven-de
 route 'rejected options and consequences'              libra-decide
 
 # Neighbours that must not be swallowed by the new four.
-route 'ordered tasks|spec is accepted'                libra-plan-work
+route 'ordered tasks|spec is accepted'                libra-planning-and-task-breakdown
 route 'no failing test'                               libra-test-driven-development
 route 'failing test first'                            libra-test-driven-development
 route 'too big'                                       libra-incremental-implementation
@@ -63,8 +63,8 @@ route 'error format'                                  libra-api-and-interface-de
 route 'ready to implement'                            libra-build
 route 'squash or keep the commits'                    libra-git-workflow-and-versioning
 route 'branching model'                               libra-git-workflow-and-versioning
-route '[Cc]ut a version'                              libra-release
-route 'verdict passed'                                libra-ship
+route '[Cc]ut a version'                              libra-ship-and-release
+route 'verdict passed'                                libra-ship-and-release
 
 # Two pairs that name nearly the same moment, and must stay apart.
 route 'claim a pass'                                  libra-verify-work
@@ -72,7 +72,7 @@ route 'bound to one commit'                           libra-change-review
 
 # Four stress prompts: each is ambiguous enough to interview first, but its
 # domain skill still owns the words.
-route '100x faster'                                   libra-root-cause
+route '100x faster'                                   libra-debugging-and-error-recovery
 route 'delete half the codebase'                      libra-simplify-change
 route 'property test'                                 libra-test-driven-development
 route 'implicit invariants'                           libra-doubt-driven-development
@@ -80,7 +80,7 @@ route 'implicit invariants'                           libra-doubt-driven-develop
 # Phase B: the regression guard, the doc drift and the GitHub suite.
 route 'same mistake|keeps coming back'                libra-failure-guardrails
 route 'docs may be stale|durable record'              libra-documentation-and-adrs
-route 'GitHub issues|Actions so'                      libra-github
+route 'GitHub issues|Actions so'                      libra-ci-cd-and-automation
 route 'into markdown|.docx, .xlsx or .pdf'             libra-office-docs
 route 'carries instructions or a command'             libra-handling-untrusted-content
 

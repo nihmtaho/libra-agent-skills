@@ -13,9 +13,9 @@ is a rule rather than a preference.
 
 Use when `docs/tasks/` has an unchecked task with a `Done means:` line, or when
 picking up one finding from `libra-change-review`.
-Not when there is no task or acceptance line (`libra-plan-work`), no spec behind the
+Not when there is no task or acceptance line (`libra-planning-and-task-breakdown`), no spec behind the
 task (`libra-spec-driven-development`), or something already fails and the cause is
-unknown (`libra-root-cause`). Not for a question: answer it and stop.
+unknown (`libra-debugging-and-error-recovery`). Not for a question: answer it and stop.
 
 ## Read first
 
@@ -29,7 +29,7 @@ unknown (`libra-root-cause`). Not for a question: answer it and stop.
 
 1. **Enter.** State the task, its lane and its branch in one line. If you cannot,
    the task is not ready. No task file or no spec behind it: stop and name
-   `libra-plan-work` or `libra-spec-driven-development`. Work only inside the
+   `libra-planning-and-task-breakdown` or `libra-spec-driven-development`. Work only inside the
    task's `Done means:` and `Touches:`; anything else is a new task. No branch:
    create it before touching a file.
 2. **Cook.** `libra-test-driven-development` always, before the first line of code.
@@ -54,7 +54,8 @@ unknown (`libra-root-cause`). Not for a question: answer it and stop.
 10. **Pass.** `libra-verify-work` always: run the exact command and paste the real
     tail. Then hand the diff to a fresh session or subagent; `libra-change-review`
     must return `PASS <sha>` for the head commit. A review of your own work is not
-    a review. `libra-ship` only on that sha; a `PASS` for another sha is not a pass.
+    a review. `libra-ship-and-release` only on that sha; a `PASS` for another
+    sha is not a pass.
     A document the change made false goes to `libra-documentation-and-adrs` before
     the review.
 
@@ -76,4 +77,4 @@ the spec does not make, when making a test pass would require disabling a check,
 or when a skill named above is not installed. Report which one. Stop also when
 the acceptance line already passes, a dependency is unchecked, or the work leaves
 `Touches:`. Stop when a `plan:` or `Detail:` link does not resolve: name
-`libra-plan-work`, never list the plan directory.
+`libra-planning-and-task-breakdown`, never list the plan directory.

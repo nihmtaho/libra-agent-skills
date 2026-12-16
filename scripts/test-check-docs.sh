@@ -3025,8 +3025,8 @@ cp "$root/skills/libra-incremental-implementation/SKILL.md" "$tree/skills/libra-
 # A name without the prefix is the collision ADR-0004 exists to prevent: the
 # contract must fail even when the skill is otherwise perfect.
 mkdir -p "$tree/skills/no-prefix"
-sed 's/^name: libra-ship$/name: no-prefix/; s/^# libra-ship$/# no-prefix/' \
-  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/no-prefix/SKILL.md"
+sed 's/^name: libra-ship-and-release$/name: no-prefix/; s/^# libra-ship-and-release$/# no-prefix/' \
+  "$root/skills/libra-ship-and-release/SKILL.md" > "$tree/skills/no-prefix/SKILL.md"
 if out=$(bash "$tree/scripts/check.sh" 2>&1); then
   echo "FAIL check.sh stayed green on a name without the libra- prefix"
   fail=1
@@ -3041,8 +3041,8 @@ rm -rf "$tree/skills/no-prefix"
 # A skill that lists docs/plans/ can pick another feature's or another tool's
 # plan; prove the glob and the directory listing separately.
 mkdir -p "$tree/skills/libra-glob-plan"
-sed 's/^name: libra-ship$/name: libra-glob-plan/; s/^# libra-ship$/# libra-glob-plan/' \
-  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-glob-plan/SKILL.md"
+sed 's/^name: libra-ship-and-release$/name: libra-glob-plan/; s/^# libra-ship-and-release$/# libra-glob-plan/' \
+  "$root/skills/libra-ship-and-release/SKILL.md" > "$tree/skills/libra-glob-plan/SKILL.md"
 printf '\nList docs/plans/* to find the plan.\n' >> "$tree/skills/libra-glob-plan/SKILL.md"
 if out=$(bash "$tree/scripts/check.sh" 2>&1); then
   echo "FAIL check.sh stayed green on a docs/plans/ glob"
@@ -3056,8 +3056,8 @@ fi
 rm -rf "$tree/skills/libra-glob-plan"
 
 mkdir -p "$tree/skills/libra-list-plan"
-sed 's/^name: libra-ship$/name: libra-list-plan/; s/^# libra-ship$/# libra-list-plan/' \
-  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-list-plan/SKILL.md"
+sed 's/^name: libra-ship-and-release$/name: libra-list-plan/; s/^# libra-ship-and-release$/# libra-list-plan/' \
+  "$root/skills/libra-ship-and-release/SKILL.md" > "$tree/skills/libra-list-plan/SKILL.md"
 printf '\nRun ls -la docs/plans to find the plan.\n' >> "$tree/skills/libra-list-plan/SKILL.md"
 if out=$(bash "$tree/scripts/check.sh" 2>&1); then
   echo "FAIL check.sh stayed green on a docs/plans/ listing"
@@ -3071,8 +3071,8 @@ fi
 rm -rf "$tree/skills/libra-list-plan"
 
 mkdir -p "$tree/skills/libra-find-plan"
-sed 's/^name: libra-ship$/name: libra-find-plan/; s/^# libra-ship$/# libra-find-plan/' \
-  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-find-plan/SKILL.md"
+sed 's/^name: libra-ship-and-release$/name: libra-find-plan/; s/^# libra-ship-and-release$/# libra-find-plan/' \
+  "$root/skills/libra-ship-and-release/SKILL.md" > "$tree/skills/libra-find-plan/SKILL.md"
 printf '\nRun find ./docs/plans -name "*.md" to find the plan.\n' >> "$tree/skills/libra-find-plan/SKILL.md"
 if out=$(bash "$tree/scripts/check.sh" 2>&1); then
   echo "FAIL check.sh stayed green on a docs/plans/ find"
@@ -3086,8 +3086,8 @@ fi
 rm -rf "$tree/skills/libra-find-plan"
 
 mkdir -p "$tree/skills/libra-list-verb"
-sed 's/^name: libra-ship$/name: libra-list-verb/; s/^# libra-ship$/# libra-list-verb/' \
-  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-list-verb/SKILL.md"
+sed 's/^name: libra-ship-and-release$/name: libra-list-verb/; s/^# libra-ship-and-release$/# libra-list-verb/' \
+  "$root/skills/libra-ship-and-release/SKILL.md" > "$tree/skills/libra-list-verb/SKILL.md"
 sed -i.bak 's/^\(for s in .*\); do$/\1 libra-list-verb; do/' "$tree/README.md"
 rm -f "$tree/README.md.bak"
 printf '\nList docs/plans to find the plan.\n' >> "$tree/skills/libra-list-verb/SKILL.md"
@@ -3107,8 +3107,8 @@ rm -f "$tree/README.md.bak"
 # A bare mention is allowed, and a word that merely starts with a verb is not a
 # listing: "a finding in docs/plans" must not fail the skill contract.
 mkdir -p "$tree/skills/libra-prose-plan"
-sed 's/^name: libra-ship$/name: libra-prose-plan/; s/^# libra-ship$/# libra-prose-plan/' \
-  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-prose-plan/SKILL.md"
+sed 's/^name: libra-ship-and-release$/name: libra-prose-plan/; s/^# libra-ship-and-release$/# libra-prose-plan/' \
+  "$root/skills/libra-ship-and-release/SKILL.md" > "$tree/skills/libra-prose-plan/SKILL.md"
 sed -i.bak 's/^\(for s in .*\); do$/\1 libra-prose-plan; do/' "$tree/README.md"
 rm -f "$tree/README.md.bak"
 printf '\nA finding in docs/plans is not a source; Globally, docs/plans holds many plans.\n' >> "$tree/skills/libra-prose-plan/SKILL.md"
@@ -3126,8 +3126,8 @@ i=0
 for phrase in 'Glob docs/plans for the plan.' 'cd docs/plans && ls -la' 'find . -path docs/plans -name "*.md"' 'ls -t docs/plans' 'ls --sort=time docs/plans' 'ls --sort time docs/plans' 'ls -I "*.md" docs/plans' 'find -type f docs/plans' 'find "$ROOT/docs/plans"' $'ls\tdocs/plans' 'List `docs/plans/` to find the plan.' 'Run `ls docs/plans` to find the plan.' 'Never list `docs/plans/`.'; do
   i=$((i+1)); name="libra-scan-plan-$i"
   mkdir -p "$tree/skills/$name"
-  sed "s/^name: libra-ship$/name: $name/; s/^# libra-ship$/# $name/" \
-    "$root/skills/libra-ship/SKILL.md" > "$tree/skills/$name/SKILL.md"
+  sed "s/^name: libra-ship-and-release$/name: $name/; s/^# libra-ship-and-release$/# $name/" \
+    "$root/skills/libra-ship-and-release/SKILL.md" > "$tree/skills/$name/SKILL.md"
   sed -i.bak "s/^\\(for s in .*\\); do$/\\1 $name; do/" "$tree/README.md"
   rm -f "$tree/README.md.bak"
   printf '\n%s\n' "$phrase" >> "$tree/skills/$name/SKILL.md"
@@ -3148,8 +3148,8 @@ done
 # A code span naming the directory is not a listing when no verb stands before
 # it: the prohibition itself has to stay writable.
 mkdir -p "$tree/skills/libra-mention-plan"
-sed 's/^name: libra-ship$/name: libra-mention-plan/; s/^# libra-ship$/# libra-mention-plan/' \
-  "$root/skills/libra-ship/SKILL.md" > "$tree/skills/libra-mention-plan/SKILL.md"
+sed 's/^name: libra-ship-and-release$/name: libra-mention-plan/; s/^# libra-ship-and-release$/# libra-mention-plan/' \
+  "$root/skills/libra-ship-and-release/SKILL.md" > "$tree/skills/libra-mention-plan/SKILL.md"
 sed -i.bak 's/^\(for s in .*\); do$/\1 libra-mention-plan; do/' "$tree/README.md"
 rm -f "$tree/README.md.bak"
 printf '\nThe plan directory `docs/plans/` is not a source.\nFind the plan through the task link, not docs/plans\n' >> "$tree/skills/libra-mention-plan/SKILL.md"

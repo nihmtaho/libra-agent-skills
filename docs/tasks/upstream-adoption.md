@@ -6,7 +6,7 @@ plan: ../plans/2026-12-16_upstream-adoption.md
 ---
 # Upstream adoption
 
-Stopped at: T1 done; T2 rename and merge not started
+Stopped at: T2 done; T3 not started
 
 ## Checkpoint — after T1
 `bash scripts/test.sh` exits 0 with the six green lines, and a `SKILL.md` over 80 lines passes
@@ -17,7 +17,7 @@ while one with a 25-line inline table fails.
       Touches: `scripts/check.sh`, `scripts/sync-shared-references.sh`, `references/`,
       `docs/CONSTRAINTS.md`, `docs/PROJECT.md`
       Detail: [T1](../plans/2026-12-16_upstream-adoption.md#task-1)
-- [ ] **T2 — Rename and merge the corridor skills**
+- [x] **T2 — Rename and merge the corridor skills**
       Done means: `bash scripts/test.sh` exits 0 with the six green lines over 29 skills
       Touches: `skills/`, `evals/skills/`, `skills/libra-start/references/routing.md`, `adapters/`,
       `lib/skills.mjs`, `package.json`, `.claude-plugin/marketplace.json`, `scripts/test-plugins.sh`,

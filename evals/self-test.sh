@@ -58,10 +58,10 @@ breaks "direct-commit marker" \
   "printf '\n<!-- libra:allow-direct-commit -->\n' >> docs/GIT.md"
 
 breaks "routing row loses its prefix" \
-  "sed 's/| libra-ship |/| ship |/' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
+  "sed 's/| libra-ship-and-release |/| ship-and-release |/' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
 
 breaks "routing table omits a skill" \
-  "sed '/| libra-github |/d' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
+  "sed '/| libra-ci-cd-and-automation |/d' skills/libra-start/references/routing.md > x && mv x skills/libra-start/references/routing.md"
 
 breaks "security lens removed" \
   "sed 's/authorization on every new path, //' skills/libra-change-review/SKILL.md > x && mv x skills/libra-change-review/SKILL.md"
