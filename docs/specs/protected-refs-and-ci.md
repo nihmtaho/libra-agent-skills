@@ -13,7 +13,7 @@ word of a stale local run.
 
 ## Use cases
 1. A change on a short branch merges into `main` as a merge commit titled
-   `Merge #N: <short description>`, after the required check `check / test` is
+   `Merge #N: <short description>`, after the required check `test` is
    green.
 2. A docs-only PR — only `docs/**`, `README.md` or `CHANGELOG.md` — reports the
    check green without running the six suites.
@@ -25,10 +25,10 @@ word of a stale local run.
   template; one job `test` on `push` and `pull_request`. Its first step diffs
   the changed files against the PR base (or the push's `before`): if any file
   is outside docs, the suite step runs `bash scripts/test.sh`; otherwise it is
-  skipped. The job itself always runs, so the required check `check / test`
+  skipped. The job itself always runs, so the required check `test`
   always reports.
 - `.github/rulesets/default-branch.json` — requires a pull request and the
-  check `check / test`, blocks deletion and force push, and requires resolved
+  check `test`, blocks deletion and force push, and requires resolved
   conversations. No linear-history rule and no required approvals; the merge
   title is a convention, not a rule, because GitHub refuses
   metadata-restriction rules on a user-owned repository.
@@ -62,7 +62,7 @@ word of a stale local run.
 ## Acceptance criteria
 - [ ] `gh api repos/nihmtaho/libra-agent-skills/rulesets` lists the three
       rulesets as `active`, and the read-back matches the files.
-- [ ] The PR's `check / test` is green; a docs-only follow-up reports green
+- [ ] The PR's `test` check is green; a docs-only follow-up reports green
       with the suite step skipped.
 - [ ] `gh api repos/nihmtaho/libra-agent-skills` returns
       `allow_merge_commit: true`, `allow_squash_merge: false`,
