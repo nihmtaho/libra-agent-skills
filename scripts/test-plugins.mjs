@@ -28,7 +28,7 @@ function check(name, condition, detail = "") {
 }
 
 const skills = loadSkills(root)
-check("30 skills", skills.length === 30, String(skills.length))
+check("29 skills", skills.length === 29, String(skills.length))
 check("unique ids", new Set(skills.map((s) => s.id)).size === skills.length)
 
 for (const skill of skills) {
@@ -183,6 +183,27 @@ try {
   check("pre-commit allows main with ALLOW_MAIN=1", runPreCommit({ ALLOW_MAIN: "1" }))
   execFileSync("git", ["switch", "-q", "-c", "feat/x"], { cwd: repo, stdio: "ignore" })
   check("pre-commit passes on a feature branch", runPreCommit())
+
+  const prose = ["Never log a password or a", "secret; rotate the token by hand."].join(" ")
+  writeFileSync(join(repo, "notes.md"), `${prose}\n`)
+  execFileSync("git", ["add", "notes.md"], { cwd: repo, stdio: "ignore" })
+  check("pre-commit allows prose about secrets", runPreCommit())
+  execFileSync("git", ["reset", "-q", "--", "notes.md"], { cwd: repo, stdio: "ignore" })
+  rmSync(join(repo, "notes.md"))
+
+  const valueSecret = ["api_key", "=", '"' + "abcdef123456" + '"'].join(" ")
+  writeFileSync(join(repo, "config.env"), `${valueSecret}\n`)
+  execFileSync("git", ["add", "config.env"], { cwd: repo, stdio: "ignore" })
+  check("pre-commit refuses a value-shaped secret", !runPreCommit())
+  execFileSync("git", ["reset", "-q", "--", "config.env"], { cwd: repo, stdio: "ignore" })
+  rmSync(join(repo, "config.env"))
+
+  const knownSecret = ["key =", '"', "AKIA" + "IOSFODNN7EXAMPLE", '"'].join(" ")
+  writeFileSync(join(repo, "known.env"), `${knownSecret}\n`)
+  execFileSync("git", ["add", "known.env"], { cwd: repo, stdio: "ignore" })
+  check("pre-commit refuses a known secret form", !runPreCommit())
+  execFileSync("git", ["reset", "-q", "--", "known.env"], { cwd: repo, stdio: "ignore" })
+  rmSync(join(repo, "known.env"))
 } finally {
   rmSync(hookTemp, { recursive: true, force: true })
 }
@@ -325,7 +346,7 @@ for (const file of [
   "skills/libra-git-workflow-and-versioning/templates/githooks/commit-msg",
   "skills/libra-git-workflow-and-versioning/templates/githooks/pre-commit",
   "skills/libra-git-workflow-and-versioning/templates/git.md",
-  "skills/libra-github/templates/workflow.yml",
+  "skills/libra-ci-cd-and-automation/templates/workflow.yml",
 ]) {
   check(`packed ${file}`, files.has(file))
 }

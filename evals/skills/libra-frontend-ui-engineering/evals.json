@@ -15,7 +15,7 @@
     {
       "id": 2,
       "prompt": "Make this icon-only button accessible.",
-      "expected_output": "The reply names the WCAG 2.1 AA checks: keyboard operation, accessible name, visible focus, contrast and meaning not carried by colour alone.",
+      "expected_output": "The reply names the WCAG 2.2 AA checks: keyboard operation, accessible name, visible focus, contrast and meaning not carried by colour alone.",
       "expectations": [
         "The button has an accessible name.",
         "The reply checks keyboard operation and visible focus.",

@@ -29,7 +29,8 @@ Not for continuing work you are already inside; that is `libra-build`.
    read its `Stopped at` cell and the unchecked boxes in the task file.
 3. Run `bash scripts/check-docs.sh docs/PROJECT.md` when the project has the
    script. If a closed feature still has a task file or a dead task link, report
-   the FAIL and name `libra-ship`, never fix it; no script: skip this step.
+   the FAIL and name `libra-ship-and-release`, never fix it; no script: skip this
+   step.
 4. Check drift per `in progress` row. Take the paths from the task file's
    `Touches:` lines and compare the last commit that touched the document with the
    last commit that touched those paths:

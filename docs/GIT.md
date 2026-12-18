@@ -66,7 +66,8 @@ repository keeps none.
 ## Hooks
 
 `.githooks/` carries the shipped `commit-msg` and `pre-commit`; a clone runs
-`git config core.hooksPath .githooks` once. `pre-commit` refuses `main`, then
+`git config core.hooksPath .githooks` once. `pre-commit` refuses `main`, refuses a
+staged value-shaped secret, warns on staged secret words without refusing, then
 runs `bash scripts/test.sh`. An emergency keeps `git commit --no-verify`, and it
 is recorded in the PR rather than used quietly.
 

@@ -1,6 +1,6 @@
 ---
 title: Constraints for libra-agent-skills
-updated: 2026-11-18
+updated: 2026-12-16
 ---
 # Constraints
 
@@ -18,8 +18,12 @@ updated: 2026-11-18
   `scripts/check-routing-rank.mjs`, or lower the floor, without a line
   here saying why
 - delete a fixture, a skill section or a heading to make `check.sh` pass
-- raise the 80-line limit, drop a forbidden token, or remove a rule without a line
-  here saying why
+- raise the 20-line inline bound (a table or fenced block longer than 20 lines in
+  a `SKILL.md` must move to `references/`, and shared copies stay byte-identical),
+  drop a forbidden token, or remove a rule without a line here saying why. The
+  80-line cap was replaced on 2026-12-16 (ADR-0012) because it kept thresholds
+  and decision tables out, while unbounded inline tables cost every session their
+  tokens.
 - add a co-author line or an AI signature to a commit, unless the project or the
   platform requires a disclosure trailer. That project edits its own
   `.githooks/commit-msg` and says so in its `docs/GIT.md`; the shipped hook

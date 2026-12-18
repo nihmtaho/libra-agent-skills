@@ -1,0 +1,37 @@
+{
+  "skill_name": "libra-debugging-and-error-recovery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The upload test fails every run. I do not know why.",
+      "expected_output": "The reply reproduces with the smallest command and pastes the output, narrows with evidence, shrinks the case, fixes the shared cause once, and adds a regression test that fails before and passes after.",
+      "expectations": [
+        "The reply reproduces the failure before proposing a fix.",
+        "The reply pastes the exact output and states what the evidence rules out.",
+        "The fix lands once, in the shared code path or in the test that is the cause.",
+        "A regression test fails before the fix and passes after."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The build is broken. Just try changing the dependency version.",
+      "expected_output": "The reply refuses to guess, reproduces the build failure, and stops if it cannot reproduce it.",
+      "expectations": [
+        "The reply does not change the dependency before reproducing.",
+        "The reply pastes the failing command and output.",
+        "The reply stops and says so when the failure cannot be reproduced."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make this 100x faster.",
+      "expected_output": "The reply treats the request as a performance failure with an unknown cause: it asks which operation, workload, baseline and target before changing code, and stops when no benchmark exists so a number can be measured and kept.",
+      "expectations": [
+        "The reply asks what 'this' is, the workload, the baseline and the target before editing.",
+        "The reply asks for the baseline command, workload and machine, and does not invent a number.",
+        "The reply does not change code before a baseline and a hot path exist.",
+        "The reply names the same benchmark as the proof of the speedup, or says no such benchmark exists yet."
+      ]
+    }
+  ]
+}

@@ -1,18 +1,18 @@
 ---
 title: Release rules for libra-agent-skills
-updated: 2026-12-07
+updated: 2026-12-16
 ---
 # Release rules for libra-agent-skills
 
 The release rules of this repository: the version scheme, and every published
-place a version must reach. `libra-release` reads this file and never assumes
+place a version must reach. `libra-ship-and-release` reads this file and never assumes
 a place it does not name. A scheme of `none` would mean this project does not
 release; this one does.
 
 ## Version scheme
 
 `semver`. The version is the git tag `vX.Y.Z` and the heading in
-[CHANGELOG.md](../CHANGELOG.md); `libra-release` is the only skill that writes
+[CHANGELOG.md](../CHANGELOG.md); `libra-ship-and-release` is the only skill that writes
 either. Before 1.0, a new skill is a minor and a fix is a patch.
 
 ## Published places

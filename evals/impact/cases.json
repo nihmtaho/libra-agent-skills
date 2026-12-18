@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "id": "define-interview",
+      "lane": "Define",
+      "skill": "libra-interview-me",
+      "eval": 1
+    },
+    {
+      "id": "build-task",
+      "lane": "Build",
+      "skill": "libra-build",
+      "eval": 1
+    }
+  ]
+}

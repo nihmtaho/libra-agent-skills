@@ -25,6 +25,7 @@ it.
    to it.
 3. Existing flags in the code. Reuse the mechanism the project already has; a
    second flag system is a second thing to delete.
+4. `references/definition-of-done.md` when deciding whether a slice, the feature or the release is done.
 
 ## Steps
 
@@ -35,7 +36,7 @@ it.
    slice that proves the idea works comes before the slice that polishes it.
 3. Put a slice behind a flag when it is user-visible and incomplete. Default off,
    named for the feature, read in one place. The flag is part of the slice, not a
-   follow-up.
+   follow-up, and names its owner and the date it will be removed.
 4. One slice, one commit, in the format `docs/GIT.md` names: Conventional
    Commits, English, and never a co-author line or an AI signature unless the
    project or the platform requires one — format, not concealment.
@@ -54,6 +55,10 @@ it.
    with `git show --stat`.
 8. Delete the flag when the feature is complete, in the same change that makes it
    complete. A flag nobody removes is a branch that lives forever.
+9. After a verify command passes, do not run the same command again while the
+   code is unchanged; a repeat on unchanged code proves nothing new.
+10. When you notice work outside the slice, write a `NOTICED BUT NOT TOUCHING:`
+    block naming it and ask whether to open a task; do not fix it in this change.
 
 ## Write
 

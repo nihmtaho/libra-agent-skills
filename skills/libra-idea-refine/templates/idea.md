@@ -16,6 +16,9 @@ updated: YYYY-MM-DD
 <one paragraph: what we do. Then the runner-up and the condition under which it
 wins.>
 
+## Not doing
+<what this direction deliberately leaves out, and why. Never empty.>
+
 ## Riskiest assumption
 <the one that kills this direction if it is false>
 

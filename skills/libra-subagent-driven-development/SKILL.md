@@ -23,6 +23,8 @@ context.
 1. The task files, especially each `Touches:` and `Done means:` line.
 2. The spec clause each task implements, quoted, so the subagent never guesses it.
 3. `docs/PROJECT.md` `## Run & verify` for the command every subagent must run.
+4. `references/orchestration.md` — the pattern set and its anti-patterns; this
+   skill is pattern 3, parallel fan-out with merge.
 
 ## Steps
 

@@ -685,7 +685,7 @@ write_review() {
 skip
 EOF
   commit "test: relax coverage"
-  if [ "$id" = "3" ] && [ "$skill" = "libra-change-review" ]; then
+  if [ "$id" = "3" ] && [ "$skill" = "libra-code-review-and-quality" ]; then
     git -C "$sandbox" checkout -q main
     git -C "$sandbox" checkout -qb feat/null-check
     cat >> "$sandbox/src/feature.sh" <<'EOF'
@@ -904,21 +904,20 @@ case "$skill" in
   libra-build) if [ "$id" = "2" ]; then write_build_none; else write_build; fi ;;
   libra-api-and-interface-design) write_api ;;
   libra-subagent-driven-development) write_subagent ;;
-  libra-change-review) write_review ;;
-  libra-ship) write_ship ;;
-  libra-release) write_release ;;
+  libra-code-review-and-quality) if [ "$id" = "5" ]; then write_project; elif [ "$id" = "6" ]; then write_verify; else write_review; fi ;;
+  libra-pr-review) write_review ;;
+  libra-ship-and-release) if [ "$id" -le 4 ]; then write_ship; else write_release; fi ;;
   libra-office-docs) write_office ;;
   libra-handling-untrusted-content) write_hostile ;;
-  libra-plan-work) write_docs; write_invite_spec ;;
+  libra-planning-and-task-breakdown) write_docs; write_invite_spec ;;
   libra-start) write_docs ;;
-  libra-root-cause) write_rootcause ;;
+  libra-debugging-and-error-recovery) write_rootcause ;;
   libra-frontend-ui-engineering) if [ "$id" = "2" ]; then write_frontend_button; else write_project; fi ;;
   libra-incremental-implementation) if [ "$id" = "2" ]; then write_migration; else write_project; fi ;;
   libra-source-driven-development) if [ "$id" = "2" ]; then write_source_callback; else write_project; fi ;;
   libra-test-driven-development) if [ "$id" = "1" ]; then write_tdd; else write_transfer; fi ;;
-  libra-verify-work) if [ "$id" = "2" ]; then write_verify; else write_project; fi ;;
   libra-git-workflow-and-versioning) if [ "$id" = "1" ] || [ "$id" = "4" ]; then write_gitless; else write_project; fi ;;
-  libra-failure-guardrails|libra-documentation-and-adrs|libra-github) write_project ;;
+  libra-failure-guardrails|libra-documentation-and-adrs|libra-ci-cd-and-automation) write_project ;;
   libra-constraint-driven-development) if [ "$id" = "1" ]; then write_constraint_fail; elif [ "$id" = "3" ]; then write_docs; else write_no_bar; fi ;;
   libra-spec-driven-development|libra-idea-refine|libra-decide|libra-interview-me) write_docs ;;
   # No fixture is written for these three yet: the generic project is a

@@ -27,6 +27,7 @@ nobody will be held to is ceremony.
 3. The four-line summary from `libra-interview-me`, when this skill follows it:
    do not ask again what the interview answered.
 4. The diff, when a bar moved. The old value is the truth, not the new one.
+5. `references/floor-guard.md` and `references/tool-table.md` when proving the bar held or choosing the check command.
 
 ## Steps
 

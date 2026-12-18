@@ -30,6 +30,8 @@ Load in this order and stop when the question is answered:
 
 A plan is reached only through the task's `plan:` and `Detail:` links; a listing
 of `docs/plans/` is not a source and can pick another feature's or tool's plan.
+`references/shared/agent-first.md` when commands collect the context; a
+bounded, parseable call beats a broad scan.
 
 ## Steps
 

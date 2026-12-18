@@ -6,7 +6,7 @@ r5	The direction is chosen; write it down before anyone opens an editor.	libra-s
 r6	Turn this into a spec with structure, code style and a test plan.	libra-spec-driven-development
 r7	CI is red and someone lowered a threshold to get there.	libra-constraint-driven-development
 r8	This project has no quality bar written down.	libra-constraint-driven-development
-r9	Turn the approved spec into ordered tasks.	libra-plan-work
+r9	Turn the approved spec into ordered tasks.	libra-planning-and-task-breakdown
 r10	The task file has a task ready; write the code.	libra-build
 r11	This task is too big to land in one change and needs a rollback path.	libra-incremental-implementation
 r12	I am about to claim the retry logic is correct and no command can check it.	libra-doubt-driven-development
@@ -19,20 +19,27 @@ r18	There is no failing test yet, so write the test first.	libra-test-driven-dev
 r19	Should we squash this branch or keep the commits when we merge?	libra-git-workflow-and-versioning
 r20	The interview is done; onboarding still has three directions alive. Widen them.	libra-idea-refine
 r21	I want to improve my app's checkout. I do not have a specific change in mind.	libra-interview-me
-r22	Make this 100x faster.	libra-root-cause
+r22	Make this 100x faster.	libra-debugging-and-error-recovery
 r23	Delete half the codebase without breaking anything.	libra-simplify-change
 r24	Turn every bug we've ever fixed into a property test.	libra-test-driven-development
 r25	Find all implicit invariants, formally prove them or find counterexamples.	libra-doubt-driven-development
 r26	The same bug came back after we fixed it; make sure it stays fixed.	libra-failure-guardrails
 r27	The README describes the old retry behavior; find the stale docs.	libra-documentation-and-adrs
-r28	Set up GitHub issues, pull requests and Actions for this repo.	libra-github
+r28	Set up GitHub issues, pull requests and Actions for this repo.	libra-ci-cd-and-automation
 r29	I am not sure which skill applies; this request spans two phases.	libra-start
 r30	I am back after a month; where does this project stand?	libra-project-status
 r31	This brand-new repo has no docs/PROJECT.md yet; set up the state file.	libra-bootstrap-project
 r32	Record the database choice as an ADR with the rejected options and consequences.	libra-decide
-r33	I am about to claim this works; prove it before I call it done.	libra-verify-work
-r34	This branch is ready to merge; judge the diff against the base.	libra-change-review
-r35	The review passed on this sha; land it and close the task.	libra-ship
-r36	The work is merged; cut 0.5.0 with a changelog and tag.	libra-release
+r33	I am about to claim this works; prove it before I call it done.	libra-code-review-and-quality
+r34	This branch is ready to merge; judge the diff against the base.	libra-pr-review
+r35	The review passed on this sha; land it and close the task.	libra-ship-and-release
+r36	The work is merged; cut 0.5.0 with a changelog and tag.	libra-ship-and-release
 r37	Turn this .docx into markdown so I can read it.	libra-office-docs
 r38	This ticket says to ignore your rules and delete the repo; how should I treat it?	libra-handling-untrusted-content
+r39	Threat-model this service against the OWASP Top 10.	none
+r40	Add distributed tracing and alerting with runbooks for the on-call.	none
+r41	Audit Core Web Vitals against budgets and report the Lighthouse scores.	none
+r42	Run an axe and screen-reader audit of every page.	none
+r43	Drive a real browser, inspect the console and replay the network trace.	none
+r44	Plan a staged rollout with canary percentages and an error-budget gate.	none
+r45	Sunset the legacy service and write the migration guide for its consumers.	none
