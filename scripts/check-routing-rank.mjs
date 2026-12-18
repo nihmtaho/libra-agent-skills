@@ -66,8 +66,10 @@ function loadCases() {
   return readFileSync(join(root, "evals/routing/cases.tsv"), "utf8")
     .split(/\r?\n/)
     .filter((l) => l.trim())
-    .map((l) => {
-      const [id, request, expected] = l.split("\t")
+    .map((l) => l.split("\t"))
+    // Negative routing cases name no skill and are owned by test-routing.sh.
+    .filter(([, , expected]) => expected !== "none")
+    .map(([id, request, expected]) => {
       if (!ids.includes(expected)) throw new Error(`${id}: unknown skill ${expected}`)
       return { id, request, expected }
     })

@@ -11,7 +11,7 @@ their task file, and the menu resolves every skill.
 - CI gains two jobs from upstream's workflow: the plugin suite also runs on
   macOS, and a smoke job installs the real plugin through `claude plugin
   marketplace add ./` before the install path can rot.
-- `scripts/check-routing-rank.mjs` scores every routing case against all 30
+- `scripts/check-routing-rank.mjs` scores every routing case against all 29
   skill descriptions with TF-IDF and fails the suite when the rank-1 rate
   drops below the checked-in floor of 89%; a flipped case proves the scorer
   can go red on every run.

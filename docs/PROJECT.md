@@ -9,7 +9,7 @@ updated: 2026-12-17
 - `bash scripts/check.sh` — the skill contract: frontmatter, inline tables, shared copies, headings, forbidden tokens, the `check-docs.sh` line in every `## Write`, byte-identical checker copies, the README uninstall loop, and the empty sections of `PROJECT.md`.
 - `bash scripts/check-docs.sh <file>` — one document against the rules in `docs/specs/markdown-check.md`.
 - `bash scripts/test-routing.sh` — a request a human would type must match exactly one skill description; two skills answering the same words fail.
-- `bash scripts/check-routing-rank.mjs` — the rank-1 ratchet: TF-IDF scores every routing case against all 30 descriptions, and the suite fails below the checked-in floor.
+- `bash scripts/check-routing-rank.mjs` — the rank-1 ratchet: TF-IDF scores every routing case against all 29 descriptions, and the suite fails below the checked-in floor.
 - `bash evals/run.sh` — contract evals for the Define and Build skills, one owner per artifact, and a mutation self-test that proves the suite can go red.
 - `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one; `--record <sandbox>` stores a graded trace under `evals/results/` and `--regrade <record>` re-grades it against the current rubric without another run.
 - `bash evals/impact/run.sh` — list the delta cases with `--inventory`; `run.sh <case> prepare` builds one `with` and one `without` sandbox, and `--verify <dir>` grades both and prints the delta.
