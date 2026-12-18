@@ -139,5 +139,15 @@ while IFS=$'\t' read -r id req want; do
     { echo "FAIL routing $id: none prompt matched:$hits"; fail=1; }
 done < "$root/evals/routing/cases.tsv"
 
+# The routing eval README states the set size; a new row or a removed one must
+# update the doc, or the doc lies about the eval it describes.
+total=$(awk -F'\t' 'NF == 3 { n++ } END { print n + 0 }' "$root/evals/routing/cases.tsv")
+mapped=$(awk -F'\t' 'NF == 3 && $3 != "none" { n++ } END { print n + 0 }' "$root/evals/routing/cases.tsv")
+negative=$(awk -F'\t' 'NF == 3 && $3 == "none" { n++ } END { print n + 0 }' "$root/evals/routing/cases.tsv")
+grep -qF "The routing set has $total cases ($mapped mapped, $negative none)." "$root/evals/README.md" ||
+  { echo "FAIL routing: evals/README.md does not state the current counts: $total cases ($mapped mapped, $negative none)"; fail=1; }
+grep -qF 'none' "$root/evals/routing/prompt.md" ||
+  { echo "FAIL routing: evals/routing/prompt.md never tells the model to answer none"; fail=1; }
+
 [ "$fail" -eq 0 ] && echo "routing passed"
 exit "$fail"

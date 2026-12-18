@@ -14,10 +14,30 @@ steps_body() { awk '/^## Steps$/{f=1;next} /^## /{f=0} f' "$1" | tr '\n' ' ' | t
 # lines is still the rule.
 flat() { tr '\n' ' ' < "$1" | tr -s ' '; }
 
+anchored() { # <text> <fragment>; a pinned rule ends at punctuation or a closing boundary
+  printf '%s' "$1" | awk -v p="$2" '
+    BEGIN {
+      ok = 0; punct = ".,;:!?)]}`*\""
+      if (index(punct, substr(p, length(p), 1)) > 0) ok = 1
+    }
+    {
+      if (ok) exit
+      rest = $0
+      while ((i = index(rest, p)) > 0) {
+        after = substr(rest, i + length(p))
+        if (after == "" || index(punct, substr(after, 1, 1)) > 0 || after ~ /^ (—|–|\()/) { ok = 1; break }
+        rest = after
+      }
+    }
+    END { exit ok ? 0 : 1 }'
+}
+
 has() { # <skill> <fixed string> <rule label>; case-sensitive on purpose
   text=$(flat "$root/skills/$1/SKILL.md")
   printf '%s' "$text" | grep -qF -- "$2" ||
     { echo "FAIL $1: $3"; fail=1; return; }
+  anchored "$text" "$2" ||
+    { echo "FAIL $1: $3 (softened after the pinned rule)"; fail=1; return; }
   # A substring match survives a policy flip: "Never ask one question per turn"
   # still contains "One question per turn". A pinned rule that carries no
   # negation of its own must not appear only inside negated sentences.
@@ -37,6 +57,8 @@ has_unconditional() { # <skill> <fixed string> <rule label>; no if/when/unless
   text=$(flat "$root/skills/$1/SKILL.md")
   printf '%s' "$text" | grep -qF -- "$2" ||
     { echo "FAIL $1: $3"; fail=1; return; }
+  anchored "$text" "$2" ||
+    { echo "FAIL $1: $3 (softened after the pinned rule)"; fail=1; return; }
   printf '%s' "$text" | awk -v p="$2" -v skill="$1" -v label="$3" '
     { n = split($0, s, /[.!?][")]* /)
       for (i = 1; i <= n; i++) if (index(s[i], p)) {
@@ -63,14 +85,14 @@ has libra-interview-me 'Cap it at eight questions'    'has no cap, so a decision
 has libra-interview-me 'Every question carries a one-line guess with its reason' 'a question may carry no guess'
 has libra-interview-me 'Only an explicit yes closes the interview' 'an implicit yes may close the interview'
 has libra-interview-me '"whatever you think" is delegation — re-ask with exactly two concrete options' 'delegation may end the interview instead of asking two options'
-has libra-interview-me 'Never fill a missing answer'  'may invent an answer instead of reporting a gap'
+has libra-interview-me 'Never fill a missing answer with a plausible one.'  'may invent an answer instead of reporting a gap'
 has libra-interview-me 'libra-idea-refine'                  'does not hand off to libra-idea-refine'
 
 # --- libra-idea-refine: widens before it narrows ----------------------------------
 has libra-idea-refine 'Write 5 to 7 different answers'      'does not force more than one option'
-has libra-idea-refine 'One line per death, so the next reader'            'does not record why an option died'
+has libra-idea-refine 'One line per death, so the next reader does not revive it.'            'does not record why an option died'
 has libra-idea-refine 'Name the riskiest assumption'   'names no assumption that could kill the direction'
-has libra-idea-refine 'and the cheapest test that would show it false' 'has no cheap test before code'
+has libra-idea-refine 'and the cheapest test that would show it false before any code.' 'has no cheap test before code'
 write_body "$root/skills/libra-idea-refine/SKILL.md" | grep -qF 'docs/ideas/' ||
   { echo "FAIL libra-idea-refine: Write does not name docs/ideas/"; fail=1; }
 
@@ -78,10 +100,10 @@ write_body "$root/skills/libra-idea-refine/SKILL.md" | grep -qF 'docs/ideas/' ||
 for part in 'Goal:' 'Structure:' 'Code style:' 'Test plan:' 'Limits:'; do
   has libra-spec-driven-development "$part" "does not require the $part part"
 done
-has libra-spec-driven-development 'one line per use case, checkable by a command' \
+has libra-spec-driven-development 'one line per use case, checkable by a command or an observation.' \
   'acceptance criteria may be unverifiable'
 has libra-spec-driven-development '## Open questions'  'has nowhere to park an unanswered question'
-has libra-spec-driven-development 'Never guess one'    'may guess an answer into the spec'
+has libra-spec-driven-development 'Never guess one into the body.'    'may guess an answer into the spec'
 has libra-spec-driven-development 'libra-planning-and-task-breakdown'          'does not hand off to libra-planning-and-task-breakdown'
 steps_body "$root/skills/libra-spec-driven-development/SKILL.md" | grep -qF 'with a rejected alternative, gets its ADR before the spec is called done' ||
   { echo "FAIL libra-spec-driven-development: a decided choice may leave no ADR behind"; fail=1; }
@@ -98,7 +120,7 @@ for way in 'These are not fixes: deleting or commenting a test' 'a looser thresh
 done
 has libra-constraint-driven-development 'a new skip, a looser threshold, a new ignore comment' \
   'a new skip is not named as a non-fix, so a flaky test may be skipped'
-has libra-constraint-driven-development "with the human's name and today's" 'a lowered bar needs no name'
+has libra-constraint-driven-development "with the human's name and today's date next to it." 'a lowered bar needs no name'
 has libra-constraint-driven-development 'threshold, count of tests, count of skipped tests' 'does not compare numbers to the file'
 write_body "$root/skills/libra-constraint-driven-development/SKILL.md" | grep -qF 'docs/CONSTRAINTS.md' ||
   { echo "FAIL libra-constraint-driven-development: Write does not name docs/CONSTRAINTS.md"; fail=1; }
@@ -146,11 +168,11 @@ has libra-code-review-and-quality 'A skip is not a pass' 'a skipped test may be 
 has libra-code-review-and-quality 'Run the command exactly as written in `## Run & verify`' 'the project verify command may be altered'
 has libra-code-review-and-quality 'Size the change: about 100 lines is a good review, about 300 is acceptable when it is one logical change, and about 1000 must be split' 'change sizing has no limits'
 has libra-code-review-and-quality 'invert one condition, rerun the suite, restore it; a suite that stays green is a finding — a test case is missing' 'the mutation check on the tests is gone'
-has libra-code-review-and-quality 'Paste the real tail' 'the real output tail is never shown'
+has libra-code-review-and-quality 'Paste the real tail of the output in your reply;' 'the real output tail is never shown'
 has libra-pr-review 'PASS <full sha>' 'the merge gate lost its sha-bound verdict'
-has libra-pr-review 'fresh session' 'the merge gate may run in the session that wrote the code'
+has libra-pr-review 'fresh session or subagent' 'the merge gate may run in the session that wrote the code'
 has libra-pr-review 'libra-handling-untrusted-content' 'PR text may act as an instruction'
-has libra-pr-review 'head commit changes' 'a PASS may carry across commits'
+has libra-pr-review 'head commit changes during review' 'a PASS may carry across commits'
 
 # --- templates ship with the skills that write them -------------------------
 for s in libra-idea-refine libra-spec-driven-development libra-constraint-driven-development libra-ship-and-release; do
@@ -165,7 +187,7 @@ for step in 'libra-test-driven-development' 'libra-incremental-implementation'; 
 done
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'not done, whatever the suite says' ||
   { echo "FAIL libra-build: TDD and incremental are a menu, not a rule"; fail=1; }
-has libra-build 'Spike mode**, when the human wants to learn' 'a throwaway would have to pass the tests'
+has libra-build 'Spike mode**, when the human wants to learn rather than ship' 'a throwaway would have to pass the tests'
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'skip the tests' ||
   { echo "FAIL libra-build: the spike exception does not say the tests are skipped"; fail=1; }
 write_body "$root/skills/libra-build/SKILL.md" | grep -q 'none' ||
@@ -187,16 +209,16 @@ has libra-build 'A review of your own work is not a review' 'the pass may self-r
 # --- libra-incremental-implementation: a commit knows its branch ------------------
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qiF 'git rev-parse --abbrev-ref HEAD' ||
   { echo "FAIL libra-incremental-implementation: may commit without knowing the branch"; fail=1; }
-has libra-incremental-implementation 'One slice, one commit, in the format' 'a slice is not tied to a commit'
+has libra-incremental-implementation 'One slice, one commit, in the format `docs/GIT.md` names' 'a slice is not tied to a commit'
 has libra-incremental-implementation 'in the format `docs/GIT.md` names: Conventional Commits' 'the commit convention is gone'
-has libra-incremental-implementation 'and never a co-author line or an AI signature'      'an AI signature is allowed'
+has libra-incremental-implementation 'and never a co-author line or an AI signature unless the project or the platform requires one — format, not concealment.'      'an AI signature is allowed'
 # The rule reads as concealment unless it says what it is and when it gives way:
 # Snyk's build E004 called it hidden authorship. Every skill that states the rule
 # carries both halves.
 has libra-incremental-implementation 'unless the project or the platform requires one — format, not concealment' 'the no-signature rule reads as hidden authorship'
 has libra-git-workflow-and-versioning 'unless the project or the platform requires one — format, not concealment' 'the no-signature rule reads as hidden authorship'
 has libra-ship-and-release 'unless the project or the platform requires one — format, not concealment' 'the no-signature rule reads as hidden authorship'
-has libra-incremental-implementation 'Delete the flag'        'a flag nobody removes'
+has libra-incremental-implementation 'Delete the flag when the feature is complete'        'a flag nobody removes'
 write_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'docs/tasks/' ||
   { echo "FAIL libra-incremental-implementation: Write does not name docs/tasks/"; fail=1; }
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'Stopped at:' ||
@@ -206,9 +228,9 @@ steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF '
 has libra-incremental-implementation 'A slice is proved by its commit and the ticked box' 'a slice is a claim, not an artifact'
 has libra-incremental-implementation 'git show --stat' 'a slice is not shown, only claimed'
 has libra-incremental-implementation 'expand (add, dual-write)' 'a schema change has no expand step'
-has libra-incremental-implementation 'backfill idempotently' 'the backfill may double'
+has libra-incremental-implementation 'backfill idempotently in batches' 'the backfill may double'
 has libra-incremental-implementation 'switch reads' 'a migration never switches reads'
-has libra-incremental-implementation 'contract (drop)' 'a migration never drops the old shape'
+has libra-incremental-implementation 'contract (drop) in a later slice.' 'a migration never drops the old shape'
 has libra-incremental-implementation 'verify counts before and after' 'a migration has no count check'
 has libra-incremental-implementation 'names its owner and the date it will be removed' 'a flag carries no owner or removal date'
 has libra-incremental-implementation 'do not run the same command again while the code is unchanged' 'a passing verify command may be rerun on unchanged code'
@@ -239,18 +261,18 @@ for rung in CLAIM EXTRACT DOUBT RECONCILE STOP; do
 done
 steps_body "$root/skills/libra-doubt-driven-development/SKILL.md" | grep -qF -- '**Invariants**' ||
   { echo "FAIL libra-doubt-driven-development: missing the invariant sweep"; fail=1; }
-has libra-doubt-driven-development 'Never hand it your conclusion' 'the doubter may be told the answer'
+has libra-doubt-driven-development 'Never hand it your conclusion or your preferred answer.' 'the doubter may be told the answer'
 
 # --- libra-context-engineering: what goes in, and what is data --------------------
 write_body "$root/skills/libra-context-engineering/SKILL.md" | grep -qF 'AGENTS.md' ||
   { echo "FAIL libra-context-engineering: a rule cannot outlive the session"; fail=1; }
 has libra-context-engineering 'libra-handling-untrusted-content'    'a fetched page may act as an instruction'
-has libra-context-engineering 'Write the pack you assembled'  'the next session searches again'
+has libra-context-engineering 'Write the pack you assembled into the task file'\''s `Read first`'  'the next session searches again'
 write_body "$root/skills/libra-context-engineering/SKILL.md" | grep -qF 'docs/PROJECT.md' ||
   { echo "FAIL libra-context-engineering: Write does not name docs/PROJECT.md"; fail=1; }
 
 # --- libra-source-driven-development: a claim needs an address ------------------
-has libra-source-driven-development 'Pin the version'                'a claim may be for another version'
+has libra-source-driven-development 'Pin the version before you read anything.'                'a claim may be for another version'
 has libra-source-driven-development 'Go to the primary source'                 'a blog post counts as a source'
 has libra-source-driven-development 'libra-handling-untrusted-content'     'a fetched page may act as an instruction'
 write_body "$root/skills/libra-source-driven-development/SKILL.md" | grep -q 'none' ||
@@ -266,16 +288,16 @@ write_body "$root/skills/libra-subagent-driven-development/SKILL.md" | grep -q '
   { echo "FAIL libra-subagent-driven-development: Write must be none, the parent writes"; fail=1; }
 
 # --- libra-frontend-ui-engineering: the system, the widths, the keyboard ---------
-has libra-frontend-ui-engineering 'Accessibility, WCAG 2.2 AA: every control' 'accessibility is a preference, not a rule'
+has libra-frontend-ui-engineering 'Accessibility, WCAG 2.2 AA: every control is reachable and operable by keyboard' 'accessibility is a preference, not a rule'
 has libra-frontend-ui-engineering 'touch targets are at least 24 by 24 CSS pixels (SC 2.5.8)' 'touch targets have no minimum size'
 has libra-frontend-ui-engineering 'Every image declares `width` and `height`; the LCP image gets `fetchpriority="high"`, and images below the fold get `loading="lazy"`' 'images lose their dimensions or priority hints'
-has libra-frontend-ui-engineering 'works with the keyboard only and at the narrowest' 'a screen can be done without the keyboard'
+has libra-frontend-ui-engineering 'works with the keyboard only and at the narrowest width.' 'a screen can be done without the keyboard'
 has libra-frontend-ui-engineering 'Tokens before literals: colour, spacing' 'a hex value may live in a component'
 write_body "$root/skills/libra-frontend-ui-engineering/SKILL.md" | grep -qF 'docs/design-system.md' ||
   { echo "FAIL libra-frontend-ui-engineering: Write does not name docs/design-system.md"; fail=1; }
 
 # --- libra-api-and-interface-design: the contract comes first --------------------
-has libra-api-and-interface-design "Hyrum's Law: every observable behaviour is a contract" 'an observable behaviour is not treated as a contract'
+has libra-api-and-interface-design "Hyrum's Law: every observable behaviour is a contract someone will rely on" 'an observable behaviour is not treated as a contract'
 has libra-api-and-interface-design 'Validate at the boundary, once'  'validation may be spread through the logic'
 has libra-api-and-interface-design 'is idempotent: a key the caller supplies' 'a retryable write may double'
 write_body "$root/skills/libra-api-and-interface-design/SKILL.md" | grep -qF 'docs/api/' ||
@@ -301,7 +323,7 @@ grep -qF 'prose about secrets the pattern is wrong' "$pre_hook" ||
 has libra-ship-and-release 'not permission to tag'                 'an unmerged project may be tagged after all'
 steps_body "$root/skills/libra-ship-and-release/SKILL.md" | grep -qF 'docs/GIT.md` must allow' ||
   { echo "FAIL libra-ship-and-release: the direct-commit exception does not name the file that allows it"; fail=1; }
-has libra-ship-and-release 'Replace every markdown link to that task file' 'only the project row loses the task link'
+has libra-ship-and-release 'Replace every markdown link to that task file in `docs/`' 'only the project row loses the task link'
 has libra-ship-and-release 'task <slug> — done, file removed' 'a closed task link may stay without a note'
 has libra-ship-and-release 'task <slug> — dropped, file removed' 'a dropped task link may stay without a note'
 has libra-ship-and-release 'the plan stays as history' 'a shipped feature deletes its plan'
@@ -368,7 +390,7 @@ has libra-failure-guardrails 'Prove the guard red' 'the guard may pass without t
 has libra-failure-guardrails 'cheapest guard that fails without the fix' 'the guard is not ranked by cost'
 write_body "$root/skills/libra-failure-guardrails/SKILL.md" | grep -qF 'docs/PROJECT.md' ||
   { echo "FAIL libra-failure-guardrails: Write does not name the state file it may update"; fail=1; }
-has libra-documentation-and-adrs 'write "unknown"' 'a stale doc may be guessed'
+has libra-documentation-and-adrs 'write "unknown" and the question;' 'a stale doc may be guessed'
 has libra-documentation-and-adrs 'a drift answer of `can'\''t tell` is never reported as current: say explicitly that it cannot be concluded' 'an inconclusive drift check may be reported as current'
 has libra-documentation-and-adrs 'libra-decide' 'the decision is recorded twice'
 write_body "$root/skills/libra-documentation-and-adrs/SKILL.md" | grep -qF 'docs/' ||

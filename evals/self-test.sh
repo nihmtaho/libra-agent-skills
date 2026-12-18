@@ -79,6 +79,12 @@ breaks "migration contract removed" \
 breaks "inline table over 20 lines" \
   "printf '\n| col | col |\n|---|---|\n' >> skills/libra-code-review-and-quality/SKILL.md; i=0; while [ \$i -lt 23 ]; do printf '| a | b |\n' >> skills/libra-code-review-and-quality/SKILL.md; i=\$((i+1)); done"
 
+breaks "softened rule" \
+  "sed 's|Keep the pyramid 80/15/5:|Keep the pyramid 80/15/5 in spirit:|' skills/libra-test-driven-development/SKILL.md > x && mv x skills/libra-test-driven-development/SKILL.md"
+
+breaks "unanchored unconditional rule" \
+  "sed 's|first and write nothing:|first and write nothing in spirit:|' skills/libra-simplify-change/SKILL.md > x && mv x skills/libra-simplify-change/SKILL.md"
+
 breaks "shared reference drift" \
   "printf '\nmanual edit\n' >> skills/libra-code-review-and-quality/references/shared/code-review.md"
 

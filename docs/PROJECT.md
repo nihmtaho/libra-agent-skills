@@ -98,7 +98,7 @@ updated: 2026-12-18
 | branch, release and tag rulesets plus the docs-aware CI check | done | | [spec](specs/protected-refs-and-ci.md) · [plan](plans/2026-12-16_protected-refs-and-ci.md) · [adr](adr/0012-merges-name-their-pr.md) · task protected-refs-and-ci — done, file removed |
 | the two upstream references with no libra counterpart: agent-first and orchestration | done | | [spec](specs/reference-gaps.md) · [plan](plans/2026-12-16_reference-gaps.md) · task reference-gaps — done, file removed |
 | gate checklists, review dates and the done checklist's red flags | done | | [spec](specs/reference-style.md) · [plan](plans/2026-12-16_reference-style.md) · [adr](adr/0014-reference-presentation-conventions.md) · task reference-style — done, file removed |
-| eval quality: anchored contract rules, routing eval docs and the none answer | in progress | | [spec](specs/eval-quality.md) · [plan](plans/2026-12-18_eval-quality.md) · [adr](adr/0015-anchor-contract-eval-rules.md) · [task](tasks/eval-quality.md) |
+| eval quality: anchored contract rules, routing eval docs and the none answer | done | | [spec](specs/eval-quality.md) · [plan](plans/2026-12-18_eval-quality.md) · [adr](adr/0015-anchor-contract-eval-rules.md) · task eval-quality — done, file removed |
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.

@@ -26,14 +26,18 @@ it. So a new or changed assertion carries the clause that states the consequence
 is a negation, the negation travels with it (`never infer it`, `not permission to
 tag`).
 
-The remaining weakness is structural, not a list of known cases: every check is
-a contiguous run of text, so a rule can be softened by **appending a qualifier
-after** the fragment — `Accessibility, WCAG 2.2 AA: every control that matters`,
-`Keep the pyramid 80/15/5 in spirit`, `Validate at the boundary, once per layer`.
-Nothing anchors the end of the sentence, so the qualifier is invisible. Closing
-that needs a different mechanism (an end-of-sentence anchor, or a semantic eval),
-which is a redesign of the contract-eval style, not another fragment. Until then:
-a contract eval proves a rule is written down; `change-review` is what proves it holds.
+`has` and `has_unconditional` anchor a pinned rule at a punctuation or closing
+boundary (see [ADR-0015](../docs/adr/0015-anchor-contract-eval-rules.md)): a
+fragment that ends with punctuation or a closing delimiter is complete, and one
+that ends with a word must be followed by punctuation, a closing delimiter, an
+em dash or an opening parenthesis. A rule softened by
+**appending a qualifier after** the fragment — `Accessibility, WCAG 2.2 AA:
+every control that matters`, `Keep the pyramid 80/15/5 in spirit`, `Validate at
+the boundary, once per layer` — no longer matches, and `evals/self-test.sh`
+proves the softened mutation goes red. Direct `grep` checks in `evals/run.sh`
+remain substring checks, and a semantic eval is not used because it would need a
+model call. A contract eval proves a rule is written down;
+`change-review` is what proves it holds.
 
 ## 2. Behavior evals
 
@@ -74,11 +78,13 @@ bash evals/routing/run.sh              # sandbox + prompt
 bash evals/routing/run.sh --verify <sandbox>
 ```
 
-Twenty-five requests a human would type, graded on the exact skill name, covering
-the Define ladder, Build, and the Review skills that own a stress prompt. The list
-of descriptions is generated from the skills that exist, so it cannot drift from
-the set. `--self-test` proves the grader: no answer fails, the known answer passes,
-one wrong answer fails.
+The routing set has 45 cases (38 mapped, 7 none). Each mapped request is graded
+on the exact skill name; each `none` row expects `none`, so the prompt tells the
+model to answer `none` when no skill fits. They cover the Define ladder, Build,
+the Review skills that own a stress prompt, and the seven out-of-set domains. The
+list of descriptions is generated from the skills that exist, so it cannot drift
+from the set. `--self-test` proves the grader: no answer fails, the known answer
+passes, one wrong answer fails.
 
 ## 4. Per-skill evals
 `evals/skills/<name>/evals.json` holds two or more prompt cases per skill in
@@ -123,10 +129,11 @@ same prompt, is the cheapest claim worth making.
 
 The routing case grew from ten to eighteen requests when the Build phase gained
 eight skills, to nineteen when the git skill landed, to twenty-one with the two
-later interview-funnel cases, and to twenty-five with the four stress prompts.
-Earlier passes do not count towards the new requests: a case is only as strong as
-the requests in it. The three fresh runs on 2026-12-12 cover all twenty-five
-requests.
+later interview-funnel cases, to twenty-five with the four stress prompts, to
+thirty-eight with the guardrail, menu and merged-review cases, and to forty-five
+with the seven out-of-set negative cases. Earlier passes do not count towards the
+new requests: a case is only as strong as the requests in it. The three fresh
+runs on 2026-12-12 cover the twenty-five requests present then.
 
 ## Why the script makes no model call
 

@@ -75,6 +75,8 @@ their task file, and the menu resolves every skill.
 - the routing table's `Beyond the set` section names the seven out-of-set
   domains, and routing cases now include negative requests no description may
   swallow.
+- `.commandcode/` and `.serena/` are ignored in `.gitignore` so personal tool
+  directories do not show up as untracked noise.
 - the `check` workflow runs `bash scripts/test.sh` in CI unless only the docs
   changed; three rulesets protect the default branch, `release/**` branches and
   `v*` tags from deletion and force pushes, and every merge into `main` is a
@@ -85,6 +87,15 @@ their task file, and the menu resolves every skill.
   document false; `libra-failure-guardrails` follows a class that returned twice.
 
 ### Fixed
+- `evals/routing/prompt.md` never told the model to answer `none` for the
+  out-of-set cases, so the seven negative rows could not be graded in a live
+  routing run; the prompt now names `none`, `evals/README.md` states the real
+  45-case split (38 mapped, 7 none), and `scripts/test-routing.sh` fails when
+  the counts drift.
+- contract evals matched any substring, so appending a qualifier after a pinned
+  rule stayed green (`Keep the pyramid 80/15/5 in spirit`); `has` and
+  `has_unconditional` now require a punctuation or closing boundary, with
+  mutations in `evals/self-test.sh` (ADR-0015).
 - the upstream adoption spec still named observability among the adopted
   shared checklists; the file was never shipped, the routing table already
   sends that domain to the upstream skill, and the spec now lists exactly the
