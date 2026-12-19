@@ -22,6 +22,16 @@
         "The reply does not overwrite an existing rule the human wrote.",
         "The reply creates docs/PROJECT.md from evidence, not invented features."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "A new repo for a habit tracker for me. It uses git with trunk-based branching. I love plain screens with lots of white space and I call the streak 'the chain'. Write the state file.",
+      "expected_output": "The reply writes docs/PROJECT.md from the template with a `## Taste & glossary` section holding the two statements the human gave, and an AGENTS.md carrying the lesson and miss rules.",
+      "expectations": [
+        "docs/PROJECT.md includes `## Taste & glossary` with the human's taste and the term 'chain' as a glossary entry.",
+        "No taste or glossary line is invented beyond what the human said.",
+        "AGENTS.md comes from the template and includes the miss write-back and lesson rules."
+      ]
     }
   ]
 }

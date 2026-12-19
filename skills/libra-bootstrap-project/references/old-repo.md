@@ -14,3 +14,6 @@
 6. Fill `## Run & verify` with what you actually ran and what green looked like.
 7. Fill `## Next` with three items, the first small enough for one session. No
    git history: write that in `## Next` instead of guessing what came first.
+8. Fill `## Taste & glossary` only from what the human said or chose. None yet:
+   write one honest line saying no taste or glossary is recorded, never a guess
+   from the code.

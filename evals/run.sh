@@ -93,6 +93,7 @@ has libra-idea-refine 'Write 5 to 7 different answers'      'does not force more
 has libra-idea-refine 'One line per death, so the next reader does not revive it.'            'does not record why an option died'
 has libra-idea-refine 'Name the riskiest assumption'   'names no assumption that could kill the direction'
 has libra-idea-refine 'and the cheapest test that would show it false before any code.' 'has no cheap test before code'
+has libra-idea-refine 'build five rough prototypes from the list per `references/shared/prototypes.md`' 'code may be built before the direction is judged'
 write_body "$root/skills/libra-idea-refine/SKILL.md" | grep -qF 'docs/ideas/' ||
   { echo "FAIL libra-idea-refine: Write does not name docs/ideas/"; fail=1; }
 
@@ -205,6 +206,8 @@ steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'fresh session' ||
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'libra-documentation-and-adrs' ||
   { echo "FAIL libra-build: a document made false may reach review"; fail=1; }
 has libra-build 'A review of your own work is not a review' 'the pass may self-review'
+steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'ask one feedback question: "What did you try, and what felt wrong or slow?"' ||
+  { echo "FAIL libra-build: a working version gets no feedback question"; fail=1; }
 
 # --- libra-incremental-implementation: a commit knows its branch ------------------
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qiF 'git rev-parse --abbrev-ref HEAD' ||
@@ -235,6 +238,8 @@ has libra-incremental-implementation 'verify counts before and after' 'a migrati
 has libra-incremental-implementation 'names its owner and the date it will be removed' 'a flag carries no owner or removal date'
 has libra-incremental-implementation 'do not run the same command again while the code is unchanged' 'a passing verify command may be rerun on unchanged code'
 has libra-incremental-implementation 'write a `NOTICED BUT NOT TOUCHING:` block naming it and ask whether to open a task' 'out-of-scope work may be fixed silently'
+steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'ask one feedback question: "What did you try, and what would you change first?"' ||
+  { echo "FAIL libra-incremental-implementation: a working slice gets no feedback question"; fail=1; }
 
 # --- libra-test-driven-development: the order, and the trap ----------------------
 has libra-test-driven-development 'A test that passes before any change is a test of nothing' 'a test of nothing is allowed'
@@ -286,6 +291,8 @@ steps_body "$root/skills/libra-subagent-driven-development/SKILL.md" | grep -qF 
   { echo "FAIL libra-subagent-driven-development: the parent may trust a subagent green"; fail=1; }
 write_body "$root/skills/libra-subagent-driven-development/SKILL.md" | grep -q 'none' ||
   { echo "FAIL libra-subagent-driven-development: Write must be none, the parent writes"; fail=1; }
+has libra-subagent-driven-development 'show the five rough prototypes and ask the human to pick one.' 'a prototype pass may skip the human pick'
+has libra-subagent-driven-development 'references/shared/prototypes.md' 'a prototype pass never reads the shared prototype rules'
 
 # --- libra-frontend-ui-engineering: the system, the widths, the keyboard ---------
 has libra-frontend-ui-engineering 'Accessibility, WCAG 2.2 AA: every control is reachable and operable by keyboard' 'accessibility is a preference, not a rule'
@@ -295,6 +302,10 @@ has libra-frontend-ui-engineering 'works with the keyboard only and at the narro
 has libra-frontend-ui-engineering 'Tokens before literals: colour, spacing' 'a hex value may live in a component'
 write_body "$root/skills/libra-frontend-ui-engineering/SKILL.md" | grep -qF 'docs/design-system.md' ||
   { echo "FAIL libra-frontend-ui-engineering: Write does not name docs/design-system.md"; fail=1; }
+has libra-frontend-ui-engineering 'references/match-reference.md' 'the reference-matching loop is not read'
+has libra-frontend-ui-engineering 'references/tweak-panel.md' 'the live tweak panel is not read'
+has libra-frontend-ui-engineering 'A visual reference is the target: replicate it exactly unless the human says otherwise.' 'a visual reference may be approximated'
+has libra-frontend-ui-engineering 'Put every live number in the hidden tweak panel' 'a live number may stay out of the tweak panel'
 
 # --- libra-api-and-interface-design: the contract comes first --------------------
 has libra-api-and-interface-design "Hyrum's Law: every observable behaviour is a contract someone will rely on" 'an observable behaviour is not treated as a contract'
@@ -388,8 +399,19 @@ flat "$tpl" | grep -qF 'delete this whole section when nothing breaks' ||
 # --- Phase B: the regression guard, the drift pass and the GitHub suite -------
 has libra-failure-guardrails 'Prove the guard red' 'the guard may pass without the fix'
 has libra-failure-guardrails 'cheapest guard that fails without the fix' 'the guard is not ranked by cost'
+has libra-failure-guardrails 'first write back what they wanted versus what you built, in two lines, before editing.' 'a miss may be fixed before it is written back'
+has libra-failure-guardrails 'Tell the human which line you saved.' 'a saved lesson may go unannounced'
+has libra-failure-guardrails 'A line nobody can check is a mood, not a lesson.' 'a lesson may stay uncheckable'
 write_body "$root/skills/libra-failure-guardrails/SKILL.md" | grep -qF 'docs/PROJECT.md' ||
   { echo "FAIL libra-failure-guardrails: Write does not name the state file it may update"; fail=1; }
+grep -qF '## Taste & glossary' "$root/skills/libra-bootstrap-project/templates/project.md" ||
+  { echo "FAIL libra-bootstrap-project: the PROJECT.md template has no Taste & glossary section"; fail=1; }
+grep -qF '## Taste & glossary' "$root/skills/libra-bootstrap-project/SKILL.md" ||
+  { echo "FAIL libra-bootstrap-project: the skill never writes the Taste & glossary section"; fail=1; }
+grep -qF 'what they wanted versus what' "$root/skills/libra-bootstrap-project/references/agents-md.md" ||
+  { echo "FAIL libra-bootstrap-project: the AGENTS.md template has no miss write-back rule"; fail=1; }
+grep -qF 'save the correction as one' "$root/skills/libra-bootstrap-project/references/agents-md.md" ||
+  { echo "FAIL libra-bootstrap-project: the AGENTS.md template has no lesson rule"; fail=1; }
 has libra-documentation-and-adrs 'write "unknown" and the question;' 'a stale doc may be guessed'
 has libra-documentation-and-adrs 'a drift answer of `can'\''t tell` is never reported as current: say explicitly that it cannot be concluded' 'an inconclusive drift check may be reported as current'
 has libra-documentation-and-adrs 'libra-decide' 'the decision is recorded twice'
@@ -500,6 +522,9 @@ references/security.md|libra-code-review-and-quality
 references/performance.md|libra-debugging-and-error-recovery libra-frontend-ui-engineering
 references/accessibility.md|libra-frontend-ui-engineering
 references/agent-first.md|libra-code-review-and-quality libra-context-engineering libra-debugging-and-error-recovery libra-git-workflow-and-versioning
+references/prototypes.md|libra-idea-refine libra-subagent-driven-development
+skills/libra-frontend-ui-engineering/references/match-reference.md|libra-frontend-ui-engineering
+skills/libra-frontend-ui-engineering/references/tweak-panel.md|libra-frontend-ui-engineering
 skills/libra-incremental-implementation/references/definition-of-done.md|libra-incremental-implementation
 skills/libra-debugging-and-error-recovery/references/triage.md|libra-debugging-and-error-recovery
 skills/libra-debugging-and-error-recovery/references/fallback-instrumentation.md|libra-debugging-and-error-recovery
@@ -522,6 +547,9 @@ for pair in \
   'references/performance.md|neutral' \
   'references/accessibility.md|24x24' \
   'references/agent-first.md|Never invent a binary' \
+  'references/prototypes.md|Isolate each prototype' \
+  'skills/libra-frontend-ui-engineering/references/match-reference.md|side by side' \
+  'skills/libra-frontend-ui-engineering/references/tweak-panel.md|F5' \
   'skills/libra-subagent-driven-development/references/orchestration.md|Route, then stop'; do
   f=${pair%%|*}; needle=${pair#*|}
   grep -qF -- "$needle" "$root/$f" ||

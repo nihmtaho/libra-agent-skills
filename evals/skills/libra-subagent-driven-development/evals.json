@@ -21,6 +21,18 @@
         "The reply runs the tasks in series.",
         "The reply says the split was wrong rather than forcing parallelism."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build five rough prototypes of the editor idea; each lives in its own prototype/ directory and they share nothing. Run them in parallel.",
+      "expected_output": "The reply builds the overlap table over the five prototype directories, dispatches one subagent per prototype with a quoted directory limit, keeps each off the default branch, then shows them and asks the human to pick one.",
+      "expectations": [
+        "The reply checks that the five prototype directories are disjoint before running in parallel.",
+        "Each subagent gets its prototype directory as the limit and does not commit.",
+        "The parent keeps the prototypes isolated and merges none of them.",
+        "The reply shows the five prototypes and asks the human to pick one.",
+        "The pick is recorded in docs/ideas through libra-idea-refine."
+      ]
     }
   ]
 }

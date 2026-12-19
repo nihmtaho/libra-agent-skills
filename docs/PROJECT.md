@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 # 29 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -40,7 +40,7 @@ updated: 2026-12-19
 - `scripts/check.sh` — the skill contract (frontmatter, inline tables, shared copies, headings, forbidden tokens, empty sections); changing a rule here changes it for all 29 skills.
 - `scripts/sync-shared-references.sh` — regenerates each skill's `references/shared/` copy from the root `references/`; `--check` fails on drift.
 - `references/` — the shared checklists (code review, testing, security,
-  performance, accessibility, command use); copied byte-identically into each owning skill's
+  performance, accessibility, command use, prototypes); copied byte-identically into each owning skill's
   `references/shared/` and checked by `sync-shared-references.sh --check`.
 - `skills/*/references/` and `skills/*/templates/` — each skill's own
   decision tables, checklists and document templates.
@@ -99,7 +99,11 @@ updated: 2026-12-19
 | the two upstream references with no libra counterpart: agent-first and orchestration | done | | [spec](specs/reference-gaps.md) · [plan](plans/2026-12-16_reference-gaps.md) · task reference-gaps — done, file removed |
 | gate checklists, review dates and the done checklist's red flags | done | | [spec](specs/reference-style.md) · [plan](plans/2026-12-16_reference-style.md) · [adr](adr/0014-reference-presentation-conventions.md) · task reference-style — done, file removed |
 | eval quality: anchored contract rules, routing eval docs and the none answer | done | | [spec](specs/eval-quality.md) · [plan](plans/2026-12-18_eval-quality.md) · [adr](adr/0015-anchor-contract-eval-rules.md) · task eval-quality — done, file removed |
-| product craft loops: reference matching, tweak panel, taste and glossary, lessons and feedback, prototypes | in progress | | [spec](specs/craft-feedback-loops.md) · [plan](plans/2026-12-19_craft-feedback-loops.md) · [adr](adr/0016-craft-loops-in-existing-skills.md) · task craft-feedback-loops |
+| product craft loops: reference matching, tweak panel, taste and glossary, lessons and feedback, prototypes | done | | [spec](specs/craft-feedback-loops.md) · [plan](plans/2026-12-20_craft-feedback-loops.md) · [adr](adr/0016-craft-loops-in-existing-skills.md) · task craft-feedback-loops — done, file removed |
+
+## Taste & glossary
+- Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.
+- Glossary — state file: `docs/PROJECT.md`, the one file that must stay fresh; lane: one phase of the Define/Build/Review/Ship flow; Done means: the one command or observation that closes a task; rank-1 floor: the minimum TF-IDF routing accuracy `scripts/check-routing-rank.mjs` enforces.
 
 ## Decisions
 - [ADR-0001](adr/0001-markdown-is-the-only-source.md) — markdown is the only source; Word/Excel are only the way in and the way out.

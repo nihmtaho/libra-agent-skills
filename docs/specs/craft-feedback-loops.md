@@ -1,6 +1,6 @@
 ---
 title: Product craft feedback loops
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 # Product craft feedback loops
 

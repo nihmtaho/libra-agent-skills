@@ -24,6 +24,9 @@ Not for a copy change or a colour tweak that the design system already names.
 3. The state conventions already in the app: query library, store, or props only.
    A second pattern is a second bug surface.
 4. `references/shared/accessibility.md` for a control or keyboard path; `references/shared/performance.md` when a screen is slow or images and fonts change.
+5. `references/match-reference.md` when a screenshot, link or image is the
+   visual target; `references/tweak-panel.md` when a number changes how the
+   result feels.
 
 ## Steps
 
@@ -51,6 +54,13 @@ Not for a copy change or a colour tweak that the design system already names.
    and say which checks passed.
 9. Every image declares `width` and `height`; the LCP image gets
    `fetchpriority="high"`, and images below the fold get `loading="lazy"`.
+10. A visual reference is the target: replicate it exactly unless the human says
+    otherwise. Run `references/match-reference.md`: build, capture, compare side
+    by side, list every difference, fix and repeat until it matches or the
+    differences are named.
+11. Put every live number in the hidden tweak panel, per
+    `references/tweak-panel.md`: closed by default, opened with F5, live
+    controls, and Save writes the chosen values into one place in the code.
 
 ## Write
 
@@ -63,9 +73,10 @@ you finish; no script in the project: say so in one line and continue.
 
 ## Stop
 
-Stop when the design source is a picture only the human can interpret, when a
-token is missing and the human must choose its value, or when passing accessibility
-would change the design (say which rule and what it costs).
+Stop when a reference needs an asset the project cannot use, when exact matching
+would break accessibility or the design system (say which rule and what it
+costs), when a token is missing and the human must choose its value, or when a
+live number needs a decision the human has not made.
 
 Coverage cut on purpose: animation choreography, internationalisation layout, and
 design-tool integration are out of scope for this skill. Say so rather than
