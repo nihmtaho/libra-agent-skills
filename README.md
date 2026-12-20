@@ -107,9 +107,9 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 |---|---|
 | `libra-start` | Classifies a new idea before any edit; says which skill applies |
 | `libra-project-status` | Four lines: what this is, where it stands, what is half-done, what is next |
-| `libra-bootstrap-project` | Builds `docs/PROJECT.md` and `AGENTS.md` for a new or an old repo |
+| `libra-bootstrap-project` | Builds `docs/PROJECT.md` (including Taste & glossary) and `AGENTS.md` for a new or an old repo |
 | `libra-interview-me` | One question at a time until the request is clear |
-| `libra-idea-refine` | Widen a problem after the interview, then cut it to one direction |
+| `libra-idea-refine` | Widen a problem after the interview, build five rough prototypes when needed, then cut it to one direction |
 | `libra-spec-driven-development` | Goal, structure, code style, test plan, scope limit |
 | `libra-constraint-driven-development` | The quality bar in `CONSTRAINTS.md`, and proof it did not move |
 | `libra-decide` | An ADR with rejected options and consequences |
@@ -120,16 +120,16 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 
 | Skill | What it does |
 |---|---|
-| `libra-build` | Dispatch one ready task to the skill that runs next |
+| `libra-build` | Dispatch one ready task to the skill that runs next; ask one feedback question after each working version |
 | `libra-test-driven-development` | Red, green, refactor; 80/15/5; DAMP over DRY |
-| `libra-incremental-implementation` | Thin slices, a flag when risky, one slice per commit |
+| `libra-incremental-implementation` | Thin slices, a flag when risky, one feedback question after a working slice, one slice per commit |
 | `libra-doubt-driven-development` | CLAIM, EXTRACT, DOUBT, RECONCILE, STOP in a fresh context |
 | `libra-source-driven-development` | The version pinned, the primary source cited |
-| `libra-subagent-driven-development` | Parallel tasks, parent keeps the commit |
-| `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.2 AA |
+| `libra-subagent-driven-development` | Parallel tasks or five rough prototypes, parent keeps the commit |
+| `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.2 AA, reference matching, live tweak panel |
 | `libra-api-and-interface-design` | The contract before the handler |
 | `libra-debugging-and-error-recovery` | Five steps to a root-cause fix |
-| `libra-failure-guardrails` | The cheapest guard that makes a fixed failure fail loudly instead of returning |
+| `libra-failure-guardrails` | The cheapest guard that makes a fixed failure fail loudly; misses are written back and saved as lessons |
 
 ### Review
 

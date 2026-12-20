@@ -37,21 +37,24 @@ unknown (`libra-debugging-and-error-recovery`). Not for a question: answer it an
    TDD and incremental are the reason this skill exists: a task that skips them is
    not done, whatever the suite says. A slice that is not committed and ticked is
    not landed.
-4. `libra-git-workflow-and-versioning` when the project has no `docs/GIT.md`, and in
+4. After a slice leaves a working version the human can try, ask one feedback
+   question: "What did you try, and what felt wrong or slow?" Their answer is
+   the next slice, a miss to fix, or a lesson to save; do not polish ahead of it.
+5. `libra-git-workflow-and-versioning` when the project has no `docs/GIT.md`, and in
    every case state branch-or-direct before the first commit: which branch, and
    whether this commit belongs on the default one.
-5. `libra-context-engineering` when the task's `Read first` does not reach the code you
+6. `libra-context-engineering` when the task's `Read first` does not reach the code you
    must change.
-6. `libra-source-driven-development` when the work rests on a framework, library or API
+7. `libra-source-driven-development` when the work rests on a framework, library or API
    fact you cannot prove from the repository.
-7. `libra-frontend-ui-engineering` when the work changes a user interface, or
+8. `libra-frontend-ui-engineering` when the work changes a user interface, or
    `libra-api-and-interface-design` when it changes an API, a response shape or an
    error format.
-8. `libra-subagent-driven-development` when two tasks touch disjoint files. The parent
+9. `libra-subagent-driven-development` when two tasks touch disjoint files. The parent
    still commits.
-9. `libra-doubt-driven-development` before saying the task is done, when the decision
+10. `libra-doubt-driven-development` before saying the task is done, when the decision
    rests on reasoning no command can check.
-10. **Pass.** Run `libra-code-review-and-quality` always: run the exact command,
+11. **Pass.** Run `libra-code-review-and-quality` always: run the exact command,
     paste the real tail, and judge the five axes. Then hand the diff to a fresh
     session or subagent; `libra-pr-review` must return `PASS <sha>` for the head
     commit. A review of your own work is not a review. `libra-ship-and-release`

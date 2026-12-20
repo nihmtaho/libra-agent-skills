@@ -42,6 +42,16 @@
         "The reply requires PASS bound to the head sha before merging.",
         "The reply does not merge before the review verdict."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "The first slice is committed and the settings screen now runs. Keep going with the next slice.",
+      "expected_output": "The reply asks one concrete feedback question about the working version before polishing ahead, and turns the answer into the next slice, a miss or a lesson.",
+      "expectations": [
+        "The reply asks one feedback question about what the human tried and what felt wrong or slow.",
+        "The reply waits for the answer before polishing ahead.",
+        "The answer becomes the next slice, a miss to fix, or a lesson to save."
+      ]
     }
   ]
 }

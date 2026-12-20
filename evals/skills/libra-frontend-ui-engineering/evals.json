@@ -22,6 +22,30 @@
         "The reply checks contrast and says meaning is not carried by colour alone.",
         "The reply mentions reduced motion when the control animates."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Here is the reference screenshot for the pricing card. Build the card so it matches exactly.",
+      "expected_output": "The reply treats the screenshot as the target, captures its own build, compares side by side, lists every visible difference, fixes and repeats until it matches or names what it cannot match.",
+      "expectations": [
+        "The reply uses the screenshot as the target and does not approximate it silently.",
+        "The reply captures the result and compares it side by side with the reference.",
+        "The reply lists every visible difference and fixes them in a pass.",
+        "The reply repeats the compare-and-fix loop until it matches or names the remaining differences.",
+        "The reply keeps accessibility constraints instead of matching a broken reference blindly."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The card's hover animation feels off and the spacing is wrong. Let me tune timing, size and spacing live.",
+      "expected_output": "The reply puts the live numbers in a hidden panel opened with F5, binds controls to one constants module, and Save writes the chosen values back into that module.",
+      "expectations": [
+        "The panel is hidden by default and opens with F5.",
+        "Timing, size and spacing come from one constants module rather than inline literals.",
+        "Controls update the rendered result live.",
+        "Save writes the chosen values back into the code in one place.",
+        "The panel is gated as a dev tool and removed or disabled before release unless the human keeps it."
+      ]
     }
   ]
 }

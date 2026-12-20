@@ -8,6 +8,22 @@ The Build pass closes through an independent review, closed features delete
 their task file, and the menu resolves every skill.
 
 ### Added
+- `libra-frontend-ui-engineering` gains `references/match-reference.md` (the
+  reference is the target; capture, compare side by side, list every
+  difference, fix and repeat) and `references/tweak-panel.md` (live numbers in
+  a hidden F5 panel, Save writes the chosen values back into one module).
+- `docs/PROJECT.md` gains a `## Taste & glossary` section in the bootstrap
+  template and the old-repo rebuild, filled only from what the human said; the
+  `AGENTS.md` template gains the miss write-back and lesson rules.
+- `libra-failure-guardrails` writes back wanted versus built before fixing a
+  miss and saves the correction as one checkable line in `AGENTS.md` or a taste
+  line in `docs/PROJECT.md`; `libra-build` and
+  `libra-incremental-implementation` ask one feedback question after a working
+  version or slice.
+- `references/prototypes.md` ships the five-rough-prototypes pass and is copied
+  byte-identically into `libra-idea-refine` and
+  `libra-subagent-driven-development`; prototypes are isolated, parallel only
+  when their paths are disjoint, and the human picks one.
 - CI gains two jobs from upstream's workflow: the plugin suite also runs on
   macOS, and a smoke job installs the real plugin through `claude plugin
   marketplace add ./` before the install path can rot.

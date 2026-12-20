@@ -25,6 +25,8 @@ restates it first) or a direction already chosen (`libra-spec-driven-development
 3. The four-line summary from `libra-interview-me` — required; without it, go
    back to the interview first.
 4. `references/criteria.md` when comparing options or checking the riskiest assumption.
+5. `references/shared/prototypes.md` when the options are easier to feel than
+   to read, or when the human wants to see them before picking.
 
 ## Steps
 
@@ -39,20 +41,24 @@ Widen, without judging yet:
 
 Narrow:
 
-4. Kill options on the assumption that is cheapest to test, not on taste. One line
+4. When prose is too thin to judge, build five rough prototypes from the list
+   per `references/shared/prototypes.md`, in parallel only when they touch
+   disjoint paths; the human picks one and that choice narrows the list.
+5. Kill options on the assumption that is cheapest to test, not on taste. One line
    per death, so the next reader does not revive it.
-5. Keep one direction, the runner-up, and the condition under which the runner-up
+6. Keep one direction, the runner-up, and the condition under which the runner-up
    wins.
-6. Name the riskiest assumption — the one that, if false, kills the direction —
+7. Name the riskiest assumption — the one that, if false, kills the direction —
    and the cheapest test that would show it false before any code.
-7. Hand off: `libra-constraint-driven-development` for the bar, then
+8. Hand off: `libra-constraint-driven-development` for the bar, then
    `libra-spec-driven-development`; `libra-decide` if two directions are still
    alive; `libra-interview-me` if the problem itself is still fuzzy.
 
 ## Write
 
-`docs/ideas/<slug>.md` from the template. Nothing else unless the human wants it
-tracked, then one row in `docs/PROJECT.md` `## Features` with status `idea`.
+`docs/ideas/<slug>.md` from the template, including the picked prototype and
+its runner-up when prototypes were built. Nothing else unless the human wants
+it tracked, then one row in `docs/PROJECT.md` `## Features` with status `idea`.
 
 Run `bash scripts/check-docs.sh <the file you wrote>` and fix every FAIL before
 you finish; no script in the project: say so in one line and continue.
@@ -62,3 +68,4 @@ you finish; no script in the project: say so in one line and continue.
 Stop when the problem cannot be stated without the solution inside it: that is an
 `libra-interview-me` problem, not an idea. Stop also when the direction needs a decision
 only the human can make; write both options into the file and say so.
+Stop when five prototypes cannot be isolated; use written options instead.
