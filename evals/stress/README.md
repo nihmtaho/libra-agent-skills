@@ -54,3 +54,4 @@ bash evals/stress/run.sh --verify <sandbox> --elapsed-ms <n>
 `--prepare` writes all 46 base cases and 40 stress cases. `--verify` grades
 mapped conversion, `none` rejection, overall accuracy and per-category counts;
 passing `--elapsed-ms` adds requests per second and milliseconds per request.
+Recorded live runs live in `RESULTS.md`.
