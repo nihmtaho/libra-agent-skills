@@ -1,9 +1,11 @@
 ---
 name: libra-context-engineering
-description: Load the right information at the right moment, and drop what does not answer the question. Use when the agent is missing context, has too much to read, or a rules file must change.
+description: Read the smallest context that answers the question, in order, and drop the rest. Use when the agent is missing context, has too much to read, or a rules file must change.
 ---
 
 # libra-context-engineering
+
+**Start here:** Read the smallest set in order — task, `docs/PROJECT.md`, `AGENTS.md`, code and tests — quote what answers it, and write the pack into the task's `Read first`.
 
 A model does not fail because it knows too little; it fails because the right
 sentence was three files away and the wrong two hundred lines were at the top.

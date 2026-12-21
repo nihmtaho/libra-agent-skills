@@ -1,9 +1,11 @@
 ---
 name: libra-idea-refine
-description: Widen a chosen problem into a set of options, then keep one and record why the rest died. Use when, after the interview, more than one direction is still alive.
+description: Widen a settled problem into 5 to 7 options, then keep one and record why the rest died. Use when after the interview more than one direction is still alive and the human wants to compare options or build prototypes.
 ---
 
 # libra-idea-refine
+
+**Start here:** After the interview, name the core, give 3 ways to improve it, widen to 5 to 7 options, prototype if needed, and kill all but one with one-line reasons.
 
 Widen first, or you will polish the first idea. Narrow second, or you will ship a
 list. The output is one direction, the options it beat, and the assumption that

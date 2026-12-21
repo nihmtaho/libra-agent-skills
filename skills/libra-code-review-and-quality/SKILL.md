@@ -5,6 +5,8 @@ description: Judge a change on five review axes and prove it with the project's 
 
 # libra-code-review-and-quality
 
+**Start here:** Run the project's exact verify command, paste the real tail, judge the five axes, and change nothing.
+
 "Looks right" is not a result. This skill judges a change on five axes, checks
 the ways a bar gets lowered, and proves the claim with output you just read. It
 changes no code; the merge gate's `PASS <full sha>` belongs to

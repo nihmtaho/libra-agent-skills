@@ -1,9 +1,11 @@
 ---
 name: libra-build
-description: Start one ready task and name which build skill runs, in what order. Use when a task in `docs/tasks/` is ready to implement.
+description: Start one ready task from docs/tasks/ and name which build skill runs next, in what order. Use when a task is ready to implement.
 ---
 
 # libra-build
+
+**Start here:** Take one ready task from `docs/tasks/`, run TDD and thin slices, ask feedback after a working version, then pass review and ship.
 
 One task at a time, and the order is not yours to choose. This skill is the
 dispatcher for the Build phase: it says which skill runs next, so the discipline

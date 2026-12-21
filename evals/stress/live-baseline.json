@@ -1,0 +1,10 @@
+{
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "reasoningEffort": "low",
+  "runs": 3,
+  "thresholds": {
+    "overallAccuracy": 97.67,
+    "mappedConversion": 97.22,
+    "noneRejection": 92.86
+  }
+}

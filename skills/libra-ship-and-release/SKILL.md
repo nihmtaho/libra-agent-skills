@@ -1,9 +1,11 @@
 ---
 name: libra-ship-and-release
-description: Merge and close a change whose verdict passed, keeping the docs true, and cut a version from the default branch — changelog, tag, notes — after the work has landed. Use when a review passed and the work should land, or when the default branch already holds the work and a version, tag or publish is wanted.
+description: Merge and close a change whose verdict passed, keep the docs true, then cut a version from the default branch with changelog, tag and notes. Use when a review passed and the work should land, or when the default branch already holds the work and a version, tag or publish is wanted.
 ---
 
 # libra-ship-and-release
+
+**Start here:** Merge only on `PASS <sha>` or already-merged default-branch work; update the changelog, run release gates, then tag and publish per `docs/RELEASE.md`.
 
 The last gate, and the version after it. Everything before this argued; ship
 checks the argument still holds at the commit being merged, and leaves the

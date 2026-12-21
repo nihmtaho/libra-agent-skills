@@ -1,9 +1,11 @@
 ---
 name: libra-doubt-driven-development
-description: Put an important claim through CLAIM, EXTRACT, DOUBT, RECONCILE and STOP in a fresh context before relying on it. Use when a claim must be re-derived in a fresh context and no command can check it, or when asked to find all implicit invariants, formally prove them or find counterexamples.
+description: Put an important claim through CLAIM, EXTRACT, DOUBT, RECONCILE and STOP in a fresh context. Use when no command can check the claim, or when asked to find all implicit invariants, formally prove them or find counterexamples.
 ---
 
 # libra-doubt-driven-development
+
+**Start here:** In a fresh context, run CLAIM, EXTRACT, DOUBT, RECONCILE, STOP on the claim; never hand it your answer.
 
 The decisions that hurt are the ones nobody argued with. A command can settle a
 fact; only another mind, given the same claim cold, can settle a judgement.

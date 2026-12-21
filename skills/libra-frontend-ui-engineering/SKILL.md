@@ -1,9 +1,11 @@
 ---
 name: libra-frontend-ui-engineering
-description: Build a screen from components, one design system and one state model, and make it work at every width and for every keyboard. Use when building or changing a component, a responsive layout, or an accessibility (a11y) fix.
+description: Build or change a UI component or screen in the app's code — design tokens, component structure, state, responsive layout and a11y fixes. Use when building or changing a component, page or layout, or fixing keyboard access in a control. Not for a review-only report about pages you are not changing.
 ---
 
 # libra-frontend-ui-engineering
+
+**Start here:** Build or change the component from design tokens and one state model, check 320/768/1280 and keyboard access, match references, and put live numbers in the tweak panel.
 
 A screen is three decisions, not one: what it is made of, where its truth lives,
 and who can use it. Made separately, in that order, each stays cheap. Made

@@ -13,7 +13,7 @@ updated: 2026-12-21
 - `bash evals/run.sh` — contract evals for the Define and Build skills, one owner per artifact, and a mutation self-test that proves the suite can go red.
 - `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one; `--record <sandbox>` stores a graded trace under `evals/results/` and `--regrade <record>` re-grades it against the current rubric without another run.
 - `bash evals/impact/run.sh` — list the delta cases with `--inventory`; `run.sh <case> prepare` builds one `with` and one `without` sandbox, and `--verify <dir>` grades both and prints the delta.
-- `bash evals/stress/run.sh` — full stress benchmark: conversion rates for base routing, 40 stress cases and generated variants, eval coverage, router and load-test timings; `--full` adds `scripts/test.sh` and eval inventory times; `--check` enforces quality floors in `evals/stress/baseline.json`; `--prepare` / `--verify` run a live routing stress sandbox.
+- `bash evals/stress/run.sh` — full stress benchmark: conversion rates for base routing, 40 stress cases and generated variants, eval coverage, router and load-test timings; `--full` adds `scripts/test.sh` and eval inventory times; `--check` enforces quality floors in `evals/stress/baseline.json`; `--prepare` / `--verify` run a live routing stress sandbox; `--live-gate <run1> <run2> <run3>` requires three consecutive runs above `evals/stress/live-baseline.json`.
 - `bash evals/behavior/run.sh <case>` — prepares a sandbox and prints the prompt; `--verify <dir>` grades it, `--self-test` proves the grader can fail.
 - `bash evals/routing/run.sh` — the requests a model must route to the right skill; `--verify <dir>` grades the answers, `--self-test` proves the grader can fail.
 - `bash scripts/test-plugins.sh` — the plugin package: 30 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
@@ -61,7 +61,7 @@ updated: 2026-12-21
 - `evals/skills/run.sh` — prepares one case, `--inventory` builds one sandbox per case, `--record` saves a graded trace under `evals/results/`, and `--regrade` grades it against the current rubric.
 - `evals/skills/verify.sh` — grades a run's `grading.json` against the case expectations.
 - `evals/impact/` — the delta runner: `cases.json` names the Define and Build pairs, and `run.sh` prepares the `with` and `without` pair, grades both with `evals/skills/verify.sh`, and prints what the set added.
-- `evals/stress/` — 40 curated stress cases, `run.mjs` and `run.sh` for quality conversion and runtime benchmarking, `baseline.json` quality floors, the live `prompt.md`, and the usage readme.
+- `evals/stress/` — 40 curated stress cases, `run.mjs` and `run.sh` for quality conversion, runtime benchmarking and the three-run live gate, `baseline.json` deterministic floors, `live-baseline.json` lightweight model floors, the live `prompt.md`, and the usage/result docs.
 - `evals/self-test.sh` — mutations on a copied repo (contract, routing and regrade guards) that must turn the suite red.
 - `evals/routing/cases.tsv` — one row per request: its id, the request, and the one skill that answers it.
 
@@ -104,7 +104,7 @@ updated: 2026-12-21
 | product craft loops: reference matching, tweak panel, taste and glossary, lessons and feedback, prototypes | done | | [spec](specs/craft-feedback-loops.md) · [plan](plans/2026-12-20_craft-feedback-loops.md) · [adr](adr/0017-craft-loops-in-existing-skills.md) · task craft-feedback-loops — done, file removed |
 | rewrite request and remaining craft rules: rewrite skill, brainstorm, honest limits, polish, own tools, open door, build close loop | done | | [spec](specs/rewrite-and-craft-rules.md) · [plan](plans/2026-12-21_rewrite-and-craft-rules.md) · [adr](adr/0018-rewrite-skill-and-craft-references.md) · task rewrite-and-craft-rules — done, file removed |
 | full stress benchmark: quality conversion and runtime under load | done | | [spec](specs/stress-benchmark.md) · [plan](plans/2026-12-21_stress-benchmark.md) · [adr](adr/0019-stress-benchmark-quality-and-runtime.md) · task stress-benchmark — done, file removed |
-| lightweight-model tuning: trigger-first descriptions, Start here lines, three-run live gate | in progress | | [spec](specs/lightweight-model-tuning.md) · [plan](plans/2026-12-21_lightweight-model-tuning.md) · [adr](adr/0020-lightweight-model-descriptions-and-live-gate.md) · task lightweight-model-tuning |
+| lightweight-model tuning: trigger-first descriptions, Start here lines, three-run live gate | done | | [spec](specs/lightweight-model-tuning.md) · [plan](plans/2026-12-21_lightweight-model-tuning.md) · [adr](adr/0020-lightweight-model-descriptions-and-live-gate.md) · task lightweight-model-tuning — done, file removed |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.

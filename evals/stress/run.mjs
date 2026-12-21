@@ -4,7 +4,7 @@
 // live mode prepares or grades a stress routing sandbox for a real model run.
 // No model calls, no network and no dependencies.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -16,6 +16,7 @@ import { createRouter } from "../../lib/routing.mjs"
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, "../..")
 const baselinePath = join(here, "baseline.json")
+const liveBaselinePath = join(here, "live-baseline.json")
 const DEFAULT_LOAD = 10000
 
 const VARIANT_BUILDERS = {
@@ -36,6 +37,7 @@ function usage() {
   --prepare [dir]   prepare a live routing sandbox
   --verify <dir>    grade a live routing sandbox
   --elapsed-ms <n>  include live runtime throughput for --verify
+  --live-gate <dir> <dir> <dir>  require 3 consecutive live runs above live-baseline.json
   --self-test       prove the metric, baseline and live checks can fail
   --help            show this help`)
 }
@@ -64,6 +66,7 @@ function parseArgs(argv) {
     load: DEFAULT_LOAD,
     prepareDir: null,
     verifyDir: null,
+    gateDirs: [],
     elapsedMs: null,
     selfTest: false,
   }
@@ -101,6 +104,10 @@ function parseArgs(argv) {
         opts.mode = "verify"
         opts.verifyDir = argv[++i]
         if (!opts.verifyDir) die("--verify needs a sandbox directory")
+        break
+      case "--live-gate":
+        opts.mode = "live-gate"
+        while (argv[i + 1] && !argv[i + 1].startsWith("--")) opts.gateDirs.push(argv[++i])
         break
       case "--elapsed-ms": {
         const raw = argv[++i]
@@ -559,6 +566,85 @@ function liveVerify(dir, elapsedMs, asJson) {
   process.exit(result.mismatches.length ? 1 : 0)
 }
 
+function evaluateLiveGate(dirs, baseline) {
+  const errors = []
+  const runs = []
+  if (!baseline || typeof baseline.runs !== "number" || !baseline.thresholds) {
+    return { ok: false, errors: ["invalid live baseline"], runs, model: null, reasoningEffort: null, runsRequired: null }
+  }
+  if (dirs.length !== baseline.runs) errors.push(`live gate needs ${baseline.runs} consecutive runs, got ${dirs.length}`)
+  const cases = [...loadBaseCases(), ...loadStressCases()]
+  for (const dir of dirs) {
+    if (!dir || !existsSync(dir)) {
+      errors.push(`${dir}: missing run directory`)
+      runs.push({ dir, error: "missing directory" })
+      continue
+    }
+    const answersFile = join(dir, "answers.tsv")
+    if (!existsSync(answersFile)) {
+      errors.push(`${dir}: no answers.tsv was written`)
+      runs.push({ dir, error: "missing answers.tsv" })
+      continue
+    }
+    const result = gradeLive(cases, readFileSync(answersFile, "utf8"))
+    if (result.error) {
+      errors.push(`${dir}: ${result.error}`)
+      runs.push({ dir, error: result.error })
+      continue
+    }
+    const metrics = {
+      overallAccuracy: result.overallAccuracy,
+      mappedConversion: result.conversionRate,
+      noneRejection: result.rejectionRate,
+    }
+    for (const [key, floor] of Object.entries(baseline.thresholds)) {
+      if (typeof metrics[key] === "number" && metrics[key] < floor) {
+        errors.push(`${dir}: ${key} ${metrics[key]}% < floor ${floor}%`)
+      }
+    }
+    runs.push({
+      dir,
+      ...metrics,
+      correctTotal: result.correctTotal,
+      total: result.total,
+      mismatches: result.mismatches,
+    })
+  }
+  return {
+    ok: errors.length === 0,
+    model: baseline.model ?? null,
+    reasoningEffort: baseline.reasoningEffort ?? null,
+    runsRequired: baseline.runs,
+    errors,
+    runs,
+  }
+}
+
+function liveGate(dirs, asJson) {
+  if (!existsSync(liveBaselinePath)) die(`missing live baseline: ${liveBaselinePath}`)
+  let baseline
+  try {
+    baseline = JSON.parse(readFileSync(liveBaselinePath, "utf8"))
+  } catch (error) {
+    die(`bad live baseline: ${error.message}`)
+  }
+  const result = evaluateLiveGate(dirs, baseline)
+  if (asJson) {
+    console.log(JSON.stringify(result, null, 2))
+  } else {
+    console.log(`Live gate: ${result.ok ? "PASS" : "FAIL"} — ${dirs.length}/${result.runsRequired} consecutive runs, ${result.model}#${result.reasoningEffort}`)
+    result.runs.forEach((run, index) => {
+      if (run.error) {
+        console.log(`  ${index + 1}. ${run.dir}: FAIL ${run.error}`)
+      } else {
+        console.log(`  ${index + 1}. ${run.dir}: overall ${run.overallAccuracy}% (${run.correctTotal}/${run.total}), mapped ${run.mappedConversion}%, none ${run.noneRejection}%`)
+      }
+    })
+    for (const error of result.errors) console.log(`FAIL ${error}`)
+  }
+  process.exit(result.ok ? 0 : 1)
+}
+
 function selfTest() {
   const skills = loadSkills(root)
   const router = createRouter(skills)
@@ -600,6 +686,33 @@ function selfTest() {
   const falseConversion = perfect.replace(`${noneCase.id}\tnone`, `${noneCase.id}\t${router.ids[0]}`)
   if (gradeLive(all, falseConversion).mismatches.length === 0) die("self-test: a false out-of-set conversion stayed green")
   if (gradeLive(all, "").mismatches.length === 0) die("self-test: empty answers stayed green")
+
+  const gateBaseline = {
+    model: "self-test",
+    reasoningEffort: "low",
+    runs: 3,
+    thresholds: { overallAccuracy: 100, mappedConversion: 100, noneRejection: 100 },
+  }
+  const gateTemp = mkdtempSync(join(tmpdir(), "libra-live-gate-"))
+  try {
+    const gateDirs = [1, 2, 3].map((n) => {
+      const dir = join(gateTemp, `run-${n}`)
+      mkdirSync(dir, { recursive: true })
+      writeFileSync(join(dir, "answers.tsv"), perfect)
+      return dir
+    })
+    if (!evaluateLiveGate(gateDirs, gateBaseline).ok) die("self-test: three perfect live runs did not pass the gate")
+    if (evaluateLiveGate(gateDirs.slice(0, 2), gateBaseline).ok) die("self-test: two live runs passed a three-run gate")
+    const wrongDir = join(gateTemp, "wrong")
+    mkdirSync(wrongDir, { recursive: true })
+    writeFileSync(join(wrongDir, "answers.tsv"), wrongAnswer)
+    if (evaluateLiveGate([wrongDir, gateDirs[1], gateDirs[2]], gateBaseline).ok) die("self-test: a below-floor live run passed the gate")
+    const missingDir = join(gateTemp, "missing")
+    mkdirSync(missingDir, { recursive: true })
+    if (evaluateLiveGate([missingDir, gateDirs[1], gateDirs[2]], gateBaseline).ok) die("self-test: a missing answers.tsv passed the gate")
+  } finally {
+    rmSync(gateTemp, { recursive: true, force: true })
+  }
   console.log("self-test passed")
 }
 
@@ -615,6 +728,9 @@ if (opts.mode === "prepare") {
 }
 if (opts.mode === "verify") {
   liveVerify(opts.verifyDir, opts.elapsedMs, opts.json)
+}
+if (opts.mode === "live-gate") {
+  liveGate(opts.gateDirs, opts.json)
 }
 
 const result = benchmark(opts)

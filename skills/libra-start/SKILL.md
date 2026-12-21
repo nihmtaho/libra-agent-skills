@@ -1,9 +1,11 @@
 ---
 name: libra-start
-description: Classify a new idea before any edit, then route it to the right skill. Use when you are unsure which skill applies, when a request spans two phases, or when a new idea or behavior change arrives with a concrete target.
+description: Classify a new idea or unclear request into its lane, then route it to one skill before any edit. Use when you are unsure which skill applies, when a request spans two phases, or when a new idea or behavior change has not been routed yet.
 ---
 
 # libra-start
+
+**Start here:** Read `docs/PROJECT.md`, classify the request in one line, and route it to one skill before any edit; long or angry messages go to `libra-rewrite-request` first.
 
 This set exists so a human and an agent can open a project months later and know
 what it is, where it stands, and what comes next. State lives in

@@ -1,9 +1,11 @@
 ---
 name: libra-test-driven-development
-description: Write the failing test first, then the smallest code that passes, then refactor. Use when a behaviour has no failing test yet, when a test was written after the code, or when asked to turn every bug we've ever fixed into a property test.
+description: Write the failing test first, then the smallest code that passes, then refactor. Use when a behavior has no failing test yet, when a test was written after the code, or when asked to turn every bug we've ever fixed into a property test.
 ---
 
 # libra-test-driven-development
+
+**Start here:** Write and run the failing test first, see it fail, write the smallest code that passes, then refactor.
 
 A test written after the code proves only that the code does what it does, which
 nobody doubted. The order is the point: red, then green, then clean.

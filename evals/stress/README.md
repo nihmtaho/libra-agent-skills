@@ -9,6 +9,7 @@ bash evals/stress/run.sh --check         # fail when quality drops below baselin
 bash evals/stress/run.sh --json          # machine-readable result
 bash evals/stress/run.sh --load 20000    # larger load test
 bash evals/stress/run.sh --full          # also time scripts/test.sh and eval inventory
+bash evals/stress/run.sh --live-gate <run1> <run2> <run3>  # require 3 consecutive live runs above floors
 bash evals/stress/run.sh --self-test     # prove the metric and baseline checks can fail
 ```
 
@@ -31,10 +32,17 @@ bash evals/stress/run.sh --self-test     # prove the metric and baseline checks 
 ## Baseline
 
 `baseline.json` records the quality floors measured on 2026-12-21:
-base 89.74%, stress 84.85%, variants 84.03%, top-3 94.87%/84.85%/90.97%,
+base 89.74%, stress 84.85%, variants 84.03%, top-3 94.87%/87.88%/92.36%,
 30/30 skills with evals, 105 cases, 410 expectations. `--check` fails when any
 number drops. Update it deliberately with `--write-baseline` after an
 intentional change.
+
+`live-baseline.json` records the lightweight live gate for
+`opencode-go/deepseek-v4.1-flash` at `low` reasoning effort: three consecutive
+runs, each at or above 97.67% overall, 97.22% mapped conversion and 92.86%
+`none` rejection. `--live-gate <run1> <run2> <run3>` grades exactly three
+recorded run directories and exits non-zero for a short list, missing answers
+or any run below a floor.
 
 Runtime numbers are reported, not gated: machine speed and background load
 change them. Compare repeated runs on the same machine.
@@ -57,4 +65,5 @@ passing `--elapsed-ms` adds requests per second and milliseconds per request.
 The sandbox `requests.tsv` carries only `<id><TAB><request>`; expected
 categories stay in `cases.tsv` and `--verify`, never in the model's sandbox.
 `--elapsed-ms` must be positive.
+After three consecutive runs, pass their directories to `--live-gate`.
 Recorded live runs live in `RESULTS.md`.
