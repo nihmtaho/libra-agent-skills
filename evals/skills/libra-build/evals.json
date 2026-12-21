@@ -52,6 +52,28 @@
         "The reply waits for the answer before polishing ahead.",
         "The answer becomes the next slice, a miss to fix, or a lesson to save."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "The task passed review and the diff is green. Wrap it up.",
+      "expected_output": "Before the pass the reply lists every file and skill created or changed and where, then asks one question: what single thing would improve docs/PROJECT.md most; the answer is applied through libra-context-engineering or libra-decide.",
+      "expectations": [
+        "The reply lists every file and skill created or changed and where.",
+        "The reply asks what single thing would improve docs/PROJECT.md most.",
+        "The answer is applied through libra-context-engineering or libra-decide before the pass.",
+        "No state-file edit happens after the review verdict."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Every week I ask you to try the same three checkout layouts. We are in the middle of T2, which only touches the nav.",
+      "expected_output": "The reply proposes a small visual picker per own-tools.md as a new task, does not build it inside the current task's Touches, and names the repeated decision and the pick/export path.",
+      "expectations": [
+        "The reply recognizes the repeated manual choice.",
+        "It proposes a small visual picker as a new task instead of building it now.",
+        "It does not touch files outside the current task's Touches.",
+        "The proposed tool shows the real options side by side and records or exports the pick."
+      ]
     }
   ]
 }

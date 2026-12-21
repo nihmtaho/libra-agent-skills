@@ -37,6 +37,9 @@ before you use a line of it.
    empty; `## Next` says "no git history yet" or names a spec.
 3. Write `AGENTS.md` from `references/agents-md.md`, under 200 lines. Create
    `CLAUDE.md` with `@AGENTS.md`, and another tool's file only if that tool is used.
+4. Write `README.md` per `references/handoff.md`: what it is, how to run and
+   test, and where a new contributor starts. If a small task is ready, point at
+   it; never invent a task before a spec.
 
 **Old repo**
 
@@ -45,15 +48,19 @@ before you use a line of it.
    cut stale commands, duplicates of `PROJECT.md`, secrets and lines over 200.
    Improve it in a diff; never overwrite a rule the human wrote. Missing: create
    it and say so.
+3. Review the README against `references/handoff.md` and improve it in a diff;
+   never overwrite the human's words, and link `docs/PROJECT.md` rather than
+   copying it.
 
 Taste and glossary are written only from what the human said or chose, and
 updated in the session where they react. Never infer taste from the code.
 
 ## Write
 
-`docs/PROJECT.md` and `AGENTS.md`, `updated:` today. `CLAUDE.md` is an import of
-`AGENTS.md`, never a copy. Nothing else: no ADR, spec, task file or placeholder
-quality bar; hand off to `libra-constraint-driven-development`. The git answer becomes
+`docs/PROJECT.md`, `AGENTS.md` and `README.md` when it is missing or false,
+`updated:` today. `CLAUDE.md` is an import of `AGENTS.md`, never a copy. Nothing
+else: no ADR, spec, task file or placeholder quality bar; hand off to
+`libra-constraint-driven-development`. The git answer becomes
 one line under `## Decisions`; hand it to `libra-git-workflow-and-versioning`, which
 writes the policy and `.githooks/`.
 Run `git check-ignore docs/PROJECT.md` first; if ignored, ask whether to un-ignore.

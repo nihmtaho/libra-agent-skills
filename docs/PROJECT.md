@@ -2,45 +2,45 @@
 title: libra-agent-skills
 updated: 2026-12-21
 ---
-# 29 skills for coding agents, built around one state file so a project can be reopened six months later
+# 30 skills for coding agents, built around one state file so a project can be reopened six months later
 
 ## Run & verify
 - `bash scripts/test.sh` — the skill contract, the markdown fixtures, the routing fixtures, the rank-1 ratchet, the skill evals, the plugin package tests, then the install tests.
 - `bash scripts/check.sh` — the skill contract: frontmatter, inline tables, shared copies, headings, forbidden tokens, the `check-docs.sh` line in every `## Write`, byte-identical checker copies, the README uninstall loop, and the empty sections of `PROJECT.md`.
 - `bash scripts/check-docs.sh <file>` — one document against the rules in `docs/specs/markdown-check.md`.
 - `bash scripts/test-routing.sh` — a request a human would type must match exactly one skill description; two skills answering the same words fail.
-- `bash scripts/check-routing-rank.mjs` — the rank-1 ratchet: TF-IDF scores every routing case against all 29 descriptions, and the suite fails below the checked-in floor.
+- `bash scripts/check-routing-rank.mjs` — the rank-1 ratchet: TF-IDF scores every routing case against all 30 descriptions, and the suite fails below the checked-in floor.
 - `bash evals/run.sh` — contract evals for the Define and Build skills, one owner per artifact, and a mutation self-test that proves the suite can go red.
 - `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one; `--record <sandbox>` stores a graded trace under `evals/results/` and `--regrade <record>` re-grades it against the current rubric without another run.
 - `bash evals/impact/run.sh` — list the delta cases with `--inventory`; `run.sh <case> prepare` builds one `with` and one `without` sandbox, and `--verify <dir>` grades both and prints the delta.
 - `bash evals/behavior/run.sh <case>` — prepares a sandbox and prints the prompt; `--verify <dir>` grades it, `--self-test` proves the grader can fail.
 - `bash evals/routing/run.sh` — the requests a model must route to the right skill; `--verify <dir>` grades the answers, `--self-test` proves the grader can fail.
-- `bash scripts/test-plugins.sh` — the plugin package: 29 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
+- `bash scripts/test-plugins.sh` — the plugin package: 30 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
 - Sign of success: exit 0, and seven lines `all checks passed`, `fixtures passed`, `routing passed`, `routing rank passed`, `evals passed`, `plugin tests passed`, `install tests passed`.
 
 ## Module map
 - `skills/<name>/SKILL.md` — the single source of the skill set; prose is free, tables or fenced blocks over 20 lines move to `references/`, shared copies are byte-identical, five fixed sections; renaming the file means renaming `name`.
 - `package.json` — the package manifest: `exports` for OpenCode, `pi.skills` and `pi.extensions` for Pi, `files` for the tarball; changing it changes every install path.
-- `adapters/opencode/index.ts` — registers the 29 skills, the `groups` filter and the four guards.
+- `adapters/opencode/index.ts` — registers the 30 skills, the `groups` filter and the four guards.
 - `adapters/pi/index.ts` — the Pi extension: the commit block, the edit block, the state warning and the markdown feedback; skills come from `pi.skills`.
 - `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the guard scripts. `edit-guard.mjs` blocks an unplanned edit; `git-guard.mjs` blocks a direct commit and warns on a stale state file.
 - `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share.
-- `scripts/test-plugins.sh` — parses 29 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
+- `scripts/test-plugins.sh` — parses 30 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
 - `.claude-plugin/marketplace.json` — ships the one plugin entry; skills are discovered from `skills/`, so a rename needs no edit here.
 - `.github/workflows/check.yml` — the one CI workflow, the required check `test`; it runs `bash scripts/test.sh` unless the change touched only `docs/`, `README.md` or `CHANGELOG.md`; `plugin-macos` runs the plugin suite on macOS and `smoke` installs the real plugin through the Claude marketplace, both non-required.
 - `scripts/check-routing-rank.mjs` — the rank-1 ratchet over the routing cases: the floor is the measured baseline and lives in the file; changing it changes the CI bar.
 - `.github/rulesets/` — the three protection files: the default branch (PR and check required, no deletion), `release/**` and `v*` (no deletion, no force push); applied with `gh api` after approval.
-- `skills/libra-bootstrap-project/references/` — the `AGENTS.md` template and the old-repo rebuild steps.
+- `skills/libra-bootstrap-project/references/` — the `AGENTS.md` template, the old-repo rebuild steps and the README/handoff guide.
 - `skills/libra-start/references/routing.md` — the full routing table behind the classifier.
 - `skills/libra-git-workflow-and-versioning/references/branch-protection.md` — checks, reviews, rulesets and auto-merge.
 - `skills/libra-git-workflow-and-versioning/templates/githooks/` — the two hooks copied into `.githooks/`; `commit-msg` blocks an AI trailer and enforces the format, `pre-commit` refuses `main` and runs the project's check.
 - `skills/libra-git-workflow-and-versioning/templates/git.md` — the shape of `docs/GIT.md`: the four decisions, the commit format, the hooks and the check.
 - `skills/libra-ci-cd-and-automation/templates/workflow.yml` — the Actions workflow the GitHub suite copies; the check command is the project's own.
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
-- `scripts/check.sh` — the skill contract (frontmatter, inline tables, shared copies, headings, forbidden tokens, empty sections); changing a rule here changes it for all 29 skills.
+- `scripts/check.sh` — the skill contract (frontmatter, inline tables, shared copies, headings, forbidden tokens, empty sections); changing a rule here changes it for all 30 skills.
 - `scripts/sync-shared-references.sh` — regenerates each skill's `references/shared/` copy from the root `references/`; `--check` fails on drift.
 - `references/` — the shared checklists (code review, testing, security,
-  performance, accessibility, command use, prototypes); copied byte-identically into each owning skill's
+  performance, accessibility, command use, prototypes, honest limits, own tools); copied byte-identically into each owning skill's
   `references/shared/` and checked by `sync-shared-references.sh --check`.
 - `skills/*/references/` and `skills/*/templates/` — each skill's own
   decision tables, checklists and document templates.
@@ -100,7 +100,7 @@ updated: 2026-12-21
 | gate checklists, review dates and the done checklist's red flags | done | | [spec](specs/reference-style.md) · [plan](plans/2026-12-16_reference-style.md) · [adr](adr/0015-reference-presentation-conventions.md) · task reference-style — done, file removed |
 | eval quality: anchored contract rules, routing eval docs and the none answer | done | | [spec](specs/eval-quality.md) · [plan](plans/2026-12-18_eval-quality.md) · [adr](adr/0016-anchor-contract-eval-rules.md) · task eval-quality — done, file removed |
 | product craft loops: reference matching, tweak panel, taste and glossary, lessons and feedback, prototypes | done | | [spec](specs/craft-feedback-loops.md) · [plan](plans/2026-12-20_craft-feedback-loops.md) · [adr](adr/0017-craft-loops-in-existing-skills.md) · task craft-feedback-loops — done, file removed |
-| rewrite request and remaining craft rules: rewrite skill, brainstorm, honest limits, polish, own tools, open door, build close loop | in progress | | [spec](specs/rewrite-and-craft-rules.md) · [plan](plans/2026-12-21_rewrite-and-craft-rules.md) · [adr](adr/0018-rewrite-skill-and-craft-references.md) · task rewrite-and-craft-rules |
+| rewrite request and remaining craft rules: rewrite skill, brainstorm, honest limits, polish, own tools, open door, build close loop | done | | [spec](specs/rewrite-and-craft-rules.md) · [plan](plans/2026-12-21_rewrite-and-craft-rules.md) · [adr](adr/0018-rewrite-skill-and-craft-references.md) · task rewrite-and-craft-rules — done, file removed |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.

@@ -27,6 +27,8 @@ Not for a copy change or a colour tweak that the design system already names.
 5. `references/match-reference.md` when a screenshot, link or image is the
    visual target; `references/tweak-panel.md` when a number changes how the
    result feels.
+6. `references/shared/honest-limits.md` when the ask needs a style, medium or
+   asset you cannot pull off at the bar.
 
 ## Steps
 
@@ -61,6 +63,10 @@ Not for a copy change or a colour tweak that the design system already names.
 11. Put every live number in the hidden tweak panel, per
     `references/tweak-panel.md`: closed by default, opened with F5, live
     controls, and Save writes the chosen values into one place in the code.
+12. When the ask needs a style or medium you cannot pull off well (photoreal
+    faces, 3D, licensed art), apply `references/shared/honest-limits.md`: say
+    the limit and offer the closest version you do well or a ready-made asset;
+    never fake it.
 
 ## Write
 

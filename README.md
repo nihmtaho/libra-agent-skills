@@ -1,6 +1,6 @@
 # libra-agent-skills
 
-Twenty-nine small skills for coding agents, built around one idea: six months
+Thirty small skills for coding agents, built around one idea: six months
 later, a human and an agent should open a project, read one file, and know
 what it is, where it stands, and what comes next.
 
@@ -10,7 +10,7 @@ as an Obsidian vault without plugins.
 
 ## Install
 
-One package, four entry points, the same 29 skills. Command Code has no plugin
+One package, four entry points, the same 30 skills. Command Code has no plugin
 runtime, so it installs the skills directly.
 
 ### Claude Code
@@ -106,10 +106,11 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | Skill | What it does |
 |---|---|
 | `libra-start` | Classifies a new idea before any edit; says which skill applies |
+| `libra-rewrite-request` | Rewrites a long, messy or angry message like a senior pro, keeps every detail, waits for OK |
 | `libra-project-status` | Four lines: what this is, where it stands, what is half-done, what is next |
-| `libra-bootstrap-project` | Builds `docs/PROJECT.md` (including Taste & glossary) and `AGENTS.md` for a new or an old repo |
+| `libra-bootstrap-project` | Builds `docs/PROJECT.md` (including Taste & glossary), `AGENTS.md` and a handoff README for a new or an old repo |
 | `libra-interview-me` | One question at a time until the request is clear |
-| `libra-idea-refine` | Widen a problem after the interview, build five rough prototypes when needed, then cut it to one direction |
+| `libra-idea-refine` | Offer 3 ways to improve the core, widen, prototype when needed, then cut to one direction |
 | `libra-spec-driven-development` | Goal, structure, code style, test plan, scope limit |
 | `libra-constraint-driven-development` | The quality bar in `CONSTRAINTS.md`, and proof it did not move |
 | `libra-decide` | An ADR with rejected options and consequences |
@@ -120,13 +121,13 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 
 | Skill | What it does |
 |---|---|
-| `libra-build` | Dispatch one ready task to the skill that runs next; ask one feedback question after each working version |
+| `libra-build` | Dispatch one ready task, ask feedback after a working version, and list changes plus one state question at the end |
 | `libra-test-driven-development` | Red, green, refactor; 80/15/5; DAMP over DRY |
-| `libra-incremental-implementation` | Thin slices, a flag when risky, one feedback question after a working slice, one slice per commit |
+| `libra-incremental-implementation` | Thin slices, feedback after a working slice, one-detail polish passes, a flag when risky, one slice per commit |
 | `libra-doubt-driven-development` | CLAIM, EXTRACT, DOUBT, RECONCILE, STOP in a fresh context |
 | `libra-source-driven-development` | The version pinned, the primary source cited |
 | `libra-subagent-driven-development` | Parallel tasks or five rough prototypes, parent keeps the commit |
-| `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.2 AA, reference matching, live tweak panel |
+| `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.2 AA, reference matching, live tweak panel, honest limits |
 | `libra-api-and-interface-design` | The contract before the handler |
 | `libra-debugging-and-error-recovery` | Five steps to a root-cause fix |
 | `libra-failure-guardrails` | The cheapest guard that makes a fixed failure fail loudly; misses are written back and saved as lessons |
@@ -198,7 +199,7 @@ old one with the prefix.
 
 ## Upgrading from 0.4
 
-Seven 0.4 names changed or merged into the 29 skills. Remove the old links
+Seven 0.4 names changed or merged into the libra set. Remove the old links
 before installing again, or both sets sit in the same flat directory.
 
 ```bash
@@ -228,17 +229,17 @@ pi remove npm:libra-agent-skills
 cmd skills remove libra-project-status
 ```
 
-The flat install removes the 29 links with:
+The flat install removes the 30 links with:
 
 ```bash
 cd /path/to/your/project
-for s in libra-api-and-interface-design libra-bootstrap-project libra-build libra-ci-cd-and-automation libra-code-review-and-quality libra-constraint-driven-development libra-context-engineering libra-debugging-and-error-recovery libra-decide libra-documentation-and-adrs libra-doubt-driven-development libra-failure-guardrails libra-frontend-ui-engineering libra-git-workflow-and-versioning libra-handling-untrusted-content libra-idea-refine libra-incremental-implementation libra-interview-me libra-office-docs libra-planning-and-task-breakdown libra-pr-review libra-project-status libra-ship-and-release libra-simplify-change libra-source-driven-development libra-spec-driven-development libra-start libra-subagent-driven-development libra-test-driven-development; do
+for s in libra-api-and-interface-design libra-bootstrap-project libra-build libra-ci-cd-and-automation libra-code-review-and-quality libra-constraint-driven-development libra-context-engineering libra-debugging-and-error-recovery libra-decide libra-documentation-and-adrs libra-doubt-driven-development libra-failure-guardrails libra-frontend-ui-engineering libra-git-workflow-and-versioning libra-handling-untrusted-content libra-idea-refine libra-incremental-implementation libra-interview-me libra-office-docs libra-planning-and-task-breakdown libra-pr-review libra-project-status libra-rewrite-request libra-ship-and-release libra-simplify-change libra-source-driven-development libra-spec-driven-development libra-start libra-subagent-driven-development libra-test-driven-development; do
   rm -rf ".agents/skills/$s" ".claude/skills/$s"
 done
 ```
 
 Do not delete `.agents/skills/` or `.claude/skills/` themselves — the project may have other skills there.
-The loop removes libra's 29 names: if a skill with one of these names was yours before installing, move it aside first.
+The loop removes libra's 30 names: if a skill with one of these names was yours before installing, move it aside first.
 
 ## Why not a fork of `agent-skills`
 

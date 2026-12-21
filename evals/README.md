@@ -78,7 +78,7 @@ bash evals/routing/run.sh              # sandbox + prompt
 bash evals/routing/run.sh --verify <sandbox>
 ```
 
-The routing set has 45 cases (38 mapped, 7 none). Each mapped request is graded
+The routing set has 46 cases (39 mapped, 7 none). Each mapped request is graded
 on the exact skill name; each `none` row expects `none`, so the prompt tells the
 model to answer `none` when no skill fits. They cover the Define ladder, Build,
 the Review skills that own a stress prompt, and the seven out-of-set domains. The
@@ -130,8 +130,9 @@ same prompt, is the cheapest claim worth making.
 The routing case grew from ten to eighteen requests when the Build phase gained
 eight skills, to nineteen when the git skill landed, to twenty-one with the two
 later interview-funnel cases, to twenty-five with the four stress prompts, to
-thirty-eight with the guardrail, menu and merged-review cases, and to forty-five
-with the seven out-of-set negative cases. Earlier passes do not count towards the
+thirty-eight with the guardrail, menu and merged-review cases, to forty-five
+with the seven out-of-set negative cases, and to forty-six with the rewrite
+request case. Earlier passes do not count towards the
 new requests: a case is only as strong as the requests in it. The three fresh
 runs on 2026-12-12 cover the twenty-five requests present then.
 

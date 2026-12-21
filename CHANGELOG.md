@@ -8,6 +8,19 @@ The Build pass closes through an independent review, closed features delete
 their task file, and the menu resolves every skill.
 
 ### Added
+- `libra-rewrite-request` is the 30th skill: a long, messy or angry message is
+  kept detail for detail, rewritten as a senior pro would write it, shown with
+  a kept list, and held until an explicit OK before `libra-start` routes it.
+- `libra-idea-refine` asks for 3 concrete ways to make the core better and lets
+  the human pick before widening; `references/honest-limits.md` and
+  `references/own-tools.md` are shared root references copied into their
+  owners; `libra-incremental-implementation` polishes one detail per pass and
+  per commit via `references/polish.md`.
+- `libra-bootstrap-project` writes or improves a README and points at good-first
+  tasks via `references/handoff.md`; `libra-build` proposes a small visual
+  picker when a choice repeats and, before Pass, lists every file and skill
+  created or changed and asks what single thing would improve
+  `docs/PROJECT.md` most.
 - `libra-frontend-ui-engineering` gains `references/match-reference.md` (the
   reference is the target; capture, compare side by side, list every
   difference, fix and repeat) and `references/tweak-panel.md` (live numbers in

@@ -10,7 +10,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { loadSkills } from "../lib/skills.mjs"
 
-// shortcut: the floor is the measured baseline (34/38 at #1); it only rises,
+// shortcut: the floor is the measured baseline (35/39 at #1); it only rises,
 // and lowering it needs a line in docs/CONSTRAINTS.md saying why.
 const FLOOR = 89
 

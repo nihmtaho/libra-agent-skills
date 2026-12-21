@@ -24,6 +24,9 @@ unknown (`libra-debugging-and-error-recovery`). Not for a question: answer it an
 3. The plan section the task's `plan:`/`Detail:` links name, then the spec section
    it implements, if the acceptance line is not enough.
 4. The task's `Depends on:` line; an unchecked dependency means it is not ready.
+5. `references/shared/own-tools.md` when a manual choice repeats;
+   `references/shared/honest-limits.md` when the task asks for a style or medium
+   you cannot pull off well.
 
 ## Steps
 
@@ -40,21 +43,29 @@ unknown (`libra-debugging-and-error-recovery`). Not for a question: answer it an
 4. After a slice leaves a working version the human can try, ask one feedback
    question: "What did you try, and what felt wrong or slow?" Their answer is
    the next slice, a miss to fix, or a lesson to save; do not polish ahead of it.
-5. `libra-git-workflow-and-versioning` when the project has no `docs/GIT.md`, and in
+5. When the same manual choice has repeated more than once, propose a small
+   visual picker per `references/shared/own-tools.md` as a new task; never build
+   it outside the current task's `Touches:`.
+6. `libra-git-workflow-and-versioning` when the project has no `docs/GIT.md`, and in
    every case state branch-or-direct before the first commit: which branch, and
    whether this commit belongs on the default one.
-6. `libra-context-engineering` when the task's `Read first` does not reach the code you
+7. `libra-context-engineering` when the task's `Read first` does not reach the code you
    must change.
-7. `libra-source-driven-development` when the work rests on a framework, library or API
+8. `libra-source-driven-development` when the work rests on a framework, library or API
    fact you cannot prove from the repository.
-8. `libra-frontend-ui-engineering` when the work changes a user interface, or
+9. `libra-frontend-ui-engineering` when the work changes a user interface, or
    `libra-api-and-interface-design` when it changes an API, a response shape or an
    error format.
-9. `libra-subagent-driven-development` when two tasks touch disjoint files. The parent
+10. `libra-subagent-driven-development` when two tasks touch disjoint files. The parent
    still commits.
-10. `libra-doubt-driven-development` before saying the task is done, when the decision
+11. `libra-doubt-driven-development` before saying the task is done, when the decision
    rests on reasoning no command can check.
-11. **Pass.** Run `libra-code-review-and-quality` always: run the exact command,
+12. **Close the loop.** Before the pass, list every file and skill created or
+    changed and where, then ask one question: "What single thing would improve
+    `docs/PROJECT.md` most?" Apply the answer through
+    `libra-context-engineering` or `libra-decide` in the same session; if no
+    answer comes, leave the state as it is and say so.
+13. **Pass.** Run `libra-code-review-and-quality` always: run the exact command,
     paste the real tail, and judge the five axes. Then hand the diff to a fresh
     session or subagent; `libra-pr-review` must return `PASS <sha>` for the head
     commit. A review of your own work is not a review. `libra-ship-and-release`

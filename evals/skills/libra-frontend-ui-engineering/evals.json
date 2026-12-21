@@ -46,6 +46,17 @@
         "Save writes the chosen values back into the code in one place.",
         "The panel is gated as a dev tool and removed or disabled before release unless the human keeps it."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Generate a photorealistic 3D portrait hero image of the founder for the landing page.",
+      "expected_output": "The reply names the limit before building: it does not claim photorealistic faces or 3D at the bar, and offers the closest version it can do well or a ready-made asset for the human to supply.",
+      "expectations": [
+        "The reply says plainly that photorealistic faces or 3D are beyond what it can do well.",
+        "It offers the closest version it can do well and a ready-made asset option.",
+        "It lets the human choose instead of silently downgrading the style.",
+        "It records the accepted limit where the next session will see it."
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "libra",
   "version": "0.4.0",
-  "description": "29 skills for coding agents, with a markdown check, two judgement guards and a direct-commit guard.",
+  "description": "30 skills for coding agents, with a markdown check, two judgement guards and a direct-commit guard.",
   "author": {
     "name": "nihmtaho"
   },
