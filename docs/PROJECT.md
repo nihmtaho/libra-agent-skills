@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 # 30 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -105,6 +105,7 @@ updated: 2026-12-21
 | rewrite request and remaining craft rules: rewrite skill, brainstorm, honest limits, polish, own tools, open door, build close loop | done | | [spec](specs/rewrite-and-craft-rules.md) · [plan](plans/2026-12-21_rewrite-and-craft-rules.md) · [adr](adr/0018-rewrite-skill-and-craft-references.md) · task rewrite-and-craft-rules — done, file removed |
 | full stress benchmark: quality conversion and runtime under load | done | | [spec](specs/stress-benchmark.md) · [plan](plans/2026-12-21_stress-benchmark.md) · [adr](adr/0019-stress-benchmark-quality-and-runtime.md) · task stress-benchmark — done, file removed |
 | lightweight-model tuning: trigger-first descriptions, Start here lines, three-run live gate | done | | [spec](specs/lightweight-model-tuning.md) · [plan](plans/2026-12-21_lightweight-model-tuning.md) · [adr](adr/0020-lightweight-model-descriptions-and-live-gate.md) · task lightweight-model-tuning — done, file removed |
+| concrete examples in every skill reference | in progress | | [spec](specs/skill-examples.md) · [plan](plans/2026-12-22_skill-examples.md) · [adr](adr/0021-examples-in-references.md) · task skill-examples |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.
@@ -128,6 +129,7 @@ updated: 2026-12-21
 - [ADR-0018](adr/0018-rewrite-skill-and-craft-references.md) — `libra-rewrite-request` is a standalone skill; honest limits and own tools are shared root references; polish and handoff are skill-owned; the set grows to 30 skills.
 - [ADR-0019](adr/0019-stress-benchmark-quality-and-runtime.md) — the stress benchmark uses the shared TF-IDF router for deterministic quality conversion, keeps `none` scoring in live mode, records quality floors in baseline JSON and reports runtime without gating it.
 - [ADR-0020](adr/0020-lightweight-model-descriptions-and-live-gate.md) — lightweight models get trigger-first descriptions, one `**Start here:**` line per skill, and a deterministic live gate requiring three distinct metadata-bearing runs above `live-baseline.json` floors; three corrected low-effort runs measured 100% each.
+- [ADR-0021](adr/0021-examples-in-references.md) — examples live in each skill's `references/examples.md` as Good/Avoid, linked from `Read first`; not inline in `SKILL.md`.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 - On 2026-12-13 the owner chose the `libra-kotoba` hook over the shipped one, after a `Co-Authored-By:` trailer landed in `washi-tasks`: the hook refuses every co-author or AI line, even inside a merge, the header is the whole message apart from a `BREAKING CHANGE:` footer, `pre-commit` refuses the default branch, and the plugin ships `templates/git.md` for `docs/GIT.md`. The task-ID rule was dropped because it cannot tell `ABC-12` from `UTF-8`.
