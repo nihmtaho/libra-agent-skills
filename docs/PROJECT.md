@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 # 29 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -100,6 +100,7 @@ updated: 2026-12-20
 | gate checklists, review dates and the done checklist's red flags | done | | [spec](specs/reference-style.md) · [plan](plans/2026-12-16_reference-style.md) · [adr](adr/0015-reference-presentation-conventions.md) · task reference-style — done, file removed |
 | eval quality: anchored contract rules, routing eval docs and the none answer | done | | [spec](specs/eval-quality.md) · [plan](plans/2026-12-18_eval-quality.md) · [adr](adr/0016-anchor-contract-eval-rules.md) · task eval-quality — done, file removed |
 | product craft loops: reference matching, tweak panel, taste and glossary, lessons and feedback, prototypes | done | | [spec](specs/craft-feedback-loops.md) · [plan](plans/2026-12-20_craft-feedback-loops.md) · [adr](adr/0017-craft-loops-in-existing-skills.md) · task craft-feedback-loops — done, file removed |
+| rewrite request and remaining craft rules: rewrite skill, brainstorm, honest limits, polish, own tools, open door, build close loop | in progress | | [spec](specs/rewrite-and-craft-rules.md) · [plan](plans/2026-12-21_rewrite-and-craft-rules.md) · [adr](adr/0018-rewrite-skill-and-craft-references.md) · task rewrite-and-craft-rules |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.
@@ -120,6 +121,7 @@ updated: 2026-12-20
 - [ADR-0014](adr/0014-align-names-with-upstream.md) — `libra-plan-work` becomes `libra-planning-and-task-breakdown`, `libra-root-cause` becomes `libra-debugging-and-error-recovery`, `libra-ship` and `libra-release` merge into `libra-ship-and-release`, `libra-github` becomes `libra-ci-cd-and-automation`, and `libra-change-review` and `libra-verify-work` merge into `libra-code-review-and-quality` while its process half splits into `libra-pr-review`, the read-only merge gate bound to the head sha; the set is 29 skills and every registry follows.
 - [ADR-0016](adr/0016-anchor-contract-eval-rules.md) — `has` and `has_unconditional` require pinned rules to end at a punctuation or closing boundary, so an appended qualifier fails; a semantic eval is rejected as non-deterministic.
 - [ADR-0017](adr/0017-craft-loops-in-existing-skills.md) — the craft loops live in existing skills and in `docs/PROJECT.md`; no new skill and no second state file.
+- [ADR-0018](adr/0018-rewrite-skill-and-craft-references.md) — `libra-rewrite-request` is a standalone skill; honest limits and own tools are shared root references; polish and handoff are skill-owned; the set grows to 30 skills.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 - On 2026-12-13 the owner chose the `libra-kotoba` hook over the shipped one, after a `Co-Authored-By:` trailer landed in `washi-tasks`: the hook refuses every co-author or AI line, even inside a merge, the header is the whole message apart from a `BREAKING CHANGE:` footer, `pre-commit` refuses the default branch, and the plugin ships `templates/git.md` for `docs/GIT.md`. The task-ID rule was dropped because it cannot tell `ABC-12` from `UTF-8`.
