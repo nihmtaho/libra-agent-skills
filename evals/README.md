@@ -1,6 +1,6 @@
 # evals
 
-Four layers, because a script can prove only some of it.
+Five layers, because a script can prove only some of it.
 
 ## 1. Contract evals
 
@@ -112,6 +112,16 @@ A live case counts as passing only after **three consecutive passes**. One pass
 is a sample, not a result: these runs depend on a model, and a model that got it
 right once can get it wrong tomorrow. Three in a row, on the same case and the
 same prompt, is the cheapest claim worth making.
+
+## 6. Stress benchmark
+
+`bash evals/stress/run.sh` scores quality conversion and runtime in one pass:
+base routing, 40 curated stress cases, generated noise/long/bilingual variants,
+eval coverage, router build time, load-test throughput with p50/p95/p99 latency,
+and with `--full` the wall-clock time of `scripts/test.sh` and the eval
+inventory. `--check` enforces the quality floors in
+`evals/stress/baseline.json`; `--prepare` / `--verify` run the same case set
+against a real model in a sandbox. See `evals/stress/README.md`.
 
 ## Runs
 

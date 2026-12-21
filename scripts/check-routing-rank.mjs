@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { loadSkills } from "../lib/skills.mjs"
+import { createRouter } from "../lib/routing.mjs"
 
 // shortcut: the floor is the measured baseline (35/39 at #1); it only rises,
 // and lowering it needs a line in docs/CONSTRAINTS.md saying why.
@@ -16,51 +17,10 @@ const FLOOR = 89
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const skills = loadSkills(root)
-const ids = skills.map((s) => s.id)
 if (!skills.length) throw new Error("no skills found")
-
-const tokenize = (text) => text.toLowerCase().match(/[a-z0-9]+/g) ?? []
-
-const docs = new Map()
-for (const skill of skills) {
-  const name = tokenize(skill.name.replace(/-/g, " "))
-  const tokens = [...name, ...name, ...tokenize(skill.description)]
-  const tf = new Map()
-  for (const t of tokens) tf.set(t, (tf.get(t) ?? 0) + 1)
-  docs.set(skill.id, tf)
-}
-const df = new Map()
-for (const tf of docs.values())
-  for (const t of tf.keys()) df.set(t, (df.get(t) ?? 0) + 1)
-const idf = (t) => Math.log(1 + docs.size / (1 + (df.get(t) ?? 0)))
-
-const vec = (tf) => {
-  const v = new Map()
-  let norm = 0
-  for (const [t, c] of tf) {
-    const w = (1 + Math.log(c)) * idf(t)
-    v.set(t, w)
-    norm += w * w
-  }
-  norm = Math.sqrt(norm) || 1
-  for (const [t, w] of v) v.set(t, w / norm)
-  return v
-}
-const docVecs = new Map([...docs].map(([id, tf]) => [id, vec(tf)]))
-
-function rank(request) {
-  const tf = new Map()
-  for (const t of tokenize(request)) tf.set(t, (tf.get(t) ?? 0) + 1)
-  const q = vec(tf)
-  return ids
-    .map((id) => {
-      const d = docVecs.get(id)
-      let dot = 0
-      for (const [t, w] of q) dot += w * (d.get(t) ?? 0)
-      return { id, score: dot }
-    })
-    .sort((a, b) => b.score - a.score)
-}
+const router = createRouter(skills)
+const ids = router.ids
+const rank = router.rank
 
 function loadCases() {
   return readFileSync(join(root, "evals/routing/cases.tsv"), "utf8")

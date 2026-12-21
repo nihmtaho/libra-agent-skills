@@ -8,6 +8,12 @@ The Build pass closes through an independent review, closed features delete
 their task file, and the menu resolves every skill.
 
 ### Added
+- `evals/stress/` full stress benchmark: shared TF-IDF router in
+  `lib/routing.mjs`, 40 curated stress cases across long, noisy, multi,
+  ambiguous, injection, rewrite and out-of-set, conversion/top-3/eval-coverage
+  quality metrics, load-test throughput and p50/p95/p99 runtime, a recorded
+  quality baseline with `--check`, `--full` suite and inventory timings, and a
+  live `--prepare` / `--verify` stress routing sandbox.
 - `libra-rewrite-request` is the 30th skill: a long, messy or angry message is
   kept detail for detail, rewritten as a senior pro would write it, shown with
   a kept list, and held until an explicit OK before `libra-start` routes it.

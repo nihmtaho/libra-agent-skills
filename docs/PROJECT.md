@@ -13,6 +13,7 @@ updated: 2026-12-21
 - `bash evals/run.sh` — contract evals for the Define and Build skills, one owner per artifact, and a mutation self-test that proves the suite can go red.
 - `bash evals/skills/run.sh --inventory` — build every per-skill eval sandbox; `run.sh <skill> <id> with|without` prepares one; `--record <sandbox>` stores a graded trace under `evals/results/` and `--regrade <record>` re-grades it against the current rubric without another run.
 - `bash evals/impact/run.sh` — list the delta cases with `--inventory`; `run.sh <case> prepare` builds one `with` and one `without` sandbox, and `--verify <dir>` grades both and prints the delta.
+- `bash evals/stress/run.sh` — full stress benchmark: conversion rates for base routing, 40 stress cases and generated variants, eval coverage, router and load-test timings; `--full` adds `scripts/test.sh` and eval inventory times; `--check` enforces quality floors in `evals/stress/baseline.json`; `--prepare` / `--verify` run a live routing stress sandbox.
 - `bash evals/behavior/run.sh <case>` — prepares a sandbox and prints the prompt; `--verify <dir>` grades it, `--self-test` proves the grader can fail.
 - `bash evals/routing/run.sh` — the requests a model must route to the right skill; `--verify <dir>` grades the answers, `--self-test` proves the grader can fail.
 - `bash scripts/test-plugins.sh` — the plugin package: 30 skills parsed, the commit, edit and state matrices, and the `npm pack` contents.
@@ -24,7 +25,7 @@ updated: 2026-12-21
 - `adapters/opencode/index.ts` — registers the 30 skills, the `groups` filter and the four guards.
 - `adapters/pi/index.ts` — the Pi extension: the commit block, the edit block, the state warning and the markdown feedback; skills come from `pi.skills`.
 - `hooks/hooks.json` — the Claude Code hook wiring; `hooks/guardrails/` holds the guard scripts. `edit-guard.mjs` blocks an unplanned edit; `git-guard.mjs` blocks a direct commit and warns on a stale state file.
-- `lib/` — `skills.mjs`, `guardrails.mjs` and `groups.mjs`, the one definition the adapters and hooks share.
+- `lib/` — `skills.mjs`, `guardrails.mjs`, `groups.mjs` and `routing.mjs`, the one definition the adapters, hooks, rank ratchet and stress benchmark share.
 - `scripts/test-plugins.sh` — parses 30 skills, table-tests the commit, edit and state rules, and checks `npm pack`; wired into `test.sh`.
 - `.claude-plugin/marketplace.json` — ships the one plugin entry; skills are discovered from `skills/`, so a rename needs no edit here.
 - `.github/workflows/check.yml` — the one CI workflow, the required check `test`; it runs `bash scripts/test.sh` unless the change touched only `docs/`, `README.md` or `CHANGELOG.md`; `plugin-macos` runs the plugin suite on macOS and `smoke` installs the real plugin through the Claude marketplace, both non-required.
@@ -60,6 +61,7 @@ updated: 2026-12-21
 - `evals/skills/run.sh` — prepares one case, `--inventory` builds one sandbox per case, `--record` saves a graded trace under `evals/results/`, and `--regrade` grades it against the current rubric.
 - `evals/skills/verify.sh` — grades a run's `grading.json` against the case expectations.
 - `evals/impact/` — the delta runner: `cases.json` names the Define and Build pairs, and `run.sh` prepares the `with` and `without` pair, grades both with `evals/skills/verify.sh`, and prints what the set added.
+- `evals/stress/` — 40 curated stress cases, `run.mjs` and `run.sh` for quality conversion and runtime benchmarking, `baseline.json` quality floors, the live `prompt.md`, and the usage readme.
 - `evals/self-test.sh` — mutations on a copied repo (contract, routing and regrade guards) that must turn the suite red.
 - `evals/routing/cases.tsv` — one row per request: its id, the request, and the one skill that answers it.
 
@@ -101,7 +103,7 @@ updated: 2026-12-21
 | eval quality: anchored contract rules, routing eval docs and the none answer | done | | [spec](specs/eval-quality.md) · [plan](plans/2026-12-18_eval-quality.md) · [adr](adr/0016-anchor-contract-eval-rules.md) · task eval-quality — done, file removed |
 | product craft loops: reference matching, tweak panel, taste and glossary, lessons and feedback, prototypes | done | | [spec](specs/craft-feedback-loops.md) · [plan](plans/2026-12-20_craft-feedback-loops.md) · [adr](adr/0017-craft-loops-in-existing-skills.md) · task craft-feedback-loops — done, file removed |
 | rewrite request and remaining craft rules: rewrite skill, brainstorm, honest limits, polish, own tools, open door, build close loop | done | | [spec](specs/rewrite-and-craft-rules.md) · [plan](plans/2026-12-21_rewrite-and-craft-rules.md) · [adr](adr/0018-rewrite-skill-and-craft-references.md) · task rewrite-and-craft-rules — done, file removed |
-| full stress benchmark: quality conversion and runtime under load | in progress | | [spec](specs/stress-benchmark.md) · [plan](plans/2026-12-21_stress-benchmark.md) · [adr](adr/0019-stress-benchmark-quality-and-runtime.md) · task stress-benchmark |
+| full stress benchmark: quality conversion and runtime under load | done | | [spec](specs/stress-benchmark.md) · [plan](plans/2026-12-21_stress-benchmark.md) · [adr](adr/0019-stress-benchmark-quality-and-runtime.md) · task stress-benchmark — done, file removed |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.
