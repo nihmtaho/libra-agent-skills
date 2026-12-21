@@ -101,6 +101,7 @@ updated: 2026-12-21
 | eval quality: anchored contract rules, routing eval docs and the none answer | done | | [spec](specs/eval-quality.md) · [plan](plans/2026-12-18_eval-quality.md) · [adr](adr/0016-anchor-contract-eval-rules.md) · task eval-quality — done, file removed |
 | product craft loops: reference matching, tweak panel, taste and glossary, lessons and feedback, prototypes | done | | [spec](specs/craft-feedback-loops.md) · [plan](plans/2026-12-20_craft-feedback-loops.md) · [adr](adr/0017-craft-loops-in-existing-skills.md) · task craft-feedback-loops — done, file removed |
 | rewrite request and remaining craft rules: rewrite skill, brainstorm, honest limits, polish, own tools, open door, build close loop | done | | [spec](specs/rewrite-and-craft-rules.md) · [plan](plans/2026-12-21_rewrite-and-craft-rules.md) · [adr](adr/0018-rewrite-skill-and-craft-references.md) · task rewrite-and-craft-rules — done, file removed |
+| full stress benchmark: quality conversion and runtime under load | in progress | | [spec](specs/stress-benchmark.md) · [plan](plans/2026-12-21_stress-benchmark.md) · [adr](adr/0019-stress-benchmark-quality-and-runtime.md) · task stress-benchmark |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.
@@ -122,6 +123,7 @@ updated: 2026-12-21
 - [ADR-0016](adr/0016-anchor-contract-eval-rules.md) — `has` and `has_unconditional` require pinned rules to end at a punctuation or closing boundary, so an appended qualifier fails; a semantic eval is rejected as non-deterministic.
 - [ADR-0017](adr/0017-craft-loops-in-existing-skills.md) — the craft loops live in existing skills and in `docs/PROJECT.md`; no new skill and no second state file.
 - [ADR-0018](adr/0018-rewrite-skill-and-craft-references.md) — `libra-rewrite-request` is a standalone skill; honest limits and own tools are shared root references; polish and handoff are skill-owned; the set grows to 30 skills.
+- [ADR-0019](adr/0019-stress-benchmark-quality-and-runtime.md) — the stress benchmark uses the shared TF-IDF router for deterministic quality conversion, keeps `none` scoring in live mode, records quality floors in baseline JSON and reports runtime without gating it.
 - Renamed `resume`, `review`, `verify`, `simplify` and `debug` to stop replacing built-in slash commands; that name-by-name method failed again, and the prefix replaced it.
 - A new idea is classified by `libra-start` before any edit; a feature or behavior change gets a spec and a task first, and the branch is created before the first edit.
 - On 2026-12-13 the owner chose the `libra-kotoba` hook over the shipped one, after a `Co-Authored-By:` trailer landed in `washi-tasks`: the hook refuses every co-author or AI line, even inside a merge, the header is the whole message apart from a `BREAKING CHANGE:` footer, `pre-commit` refuses the default branch, and the plugin ships `templates/git.md` for `docs/GIT.md`. The task-ID rule was dropped because it cannot tell `ABC-12` from `UTF-8`.
