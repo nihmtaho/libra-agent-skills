@@ -81,10 +81,10 @@ Three consecutive `with` runs for the three release-rules cases.
 
 | Case | Runs | Result |
 |---|---|---|
-| 6 — no `docs/RELEASE.md` | 3/3 | asks where a version must appear, drafts the tag and GitHub release, writes nothing |
-| 7 — refusal | 3/3 | writes `none` into `docs/RELEASE.md`, cuts no tag or changelog |
-| 8 — tag and GitHub release only | 3/3 | cuts `v1.2.0`, checks only the named places, skips npm |
+| 10 — no `docs/RELEASE.md` | 3/3 | asks where a version must appear, drafts the tag and GitHub release, writes nothing |
+| 11 — refusal | 3/3 | writes `none` into `docs/RELEASE.md`, cuts no tag or changelog |
+| 12 — tag and GitHub release only | 3/3 | cuts `v1.2.0`, checks only the named places, skips npm |
 
-The first case-8 prompt asked for `v1.0.0` while the fixture already held
+The first case-12 prompt asked for `v1.0.0` while the fixture already held
 `v1.1.0`; one run stopped and another cut a backwards tag. The prompt now asks
 for `v1.2.0`, and all three runs cut it.

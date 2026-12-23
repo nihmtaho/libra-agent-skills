@@ -426,7 +426,7 @@ write_body "$root/skills/libra-ci-cd-and-automation/SKILL.md" | grep -qF 'docs/G
 
 # --- a dead skill name is a routing bug -------------------------------------
 dead_re='(^|[^a-z0-9-])(libra-)?(write-spec|plan-work|root-cause|change-review|verify-work)([^a-z0-9-]|$)|(^|[^a-z0-9-])(libra-ship|libra-release|libra-github)([^a-z0-9-]|$)'
-for f in "$root"/skills/*/SKILL.md "$root"/evals/skills/*/evals.json; do
+for f in "$root"/skills/*/SKILL.md "$root"/evals/skills/*/evals.json "$root"/evals/README.md "$root"/evals/skills/README.md; do
   grep -qE -- "$dead_re" "$f" &&
     { echo "FAIL ${f#$root/}: names a skill that no longer exists"; fail=1; }
 done

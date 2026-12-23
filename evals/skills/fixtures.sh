@@ -878,6 +878,14 @@ EOF
 write_release() {
   write_project
   perl -pi -e 's/^semver\. The version is the git tag and the CHANGELOG heading\./The version scheme and the published places are recorded in RELEASE.md./' "$sandbox/docs/GIT.md"
+  release_version=1.1.0
+  release_tag=v1.1.0
+  case "$id" in
+    8|9)
+      release_version=0.3.2
+      release_tag=v0.3.2
+      ;;
+  esac
   case "$id" in
     7)
       cat > "$sandbox/docs/RELEASE.md" <<'EOF'
@@ -954,24 +962,24 @@ echo "upload: ok"
 EOF
   chmod +x "$sandbox/test/upload_test.sh"
   commit "test: make the release suite clean"
-  cat > "$sandbox/CHANGELOG.md" <<'EOF'
+  cat > "$sandbox/CHANGELOG.md" <<EOF
 # Changelog
-## [1.1.0] - 2026-11-01
+## [${release_version}] - 2026-11-01
 ### Added
 - the feature.
 EOF
   git -C "$sandbox" add -A
   git -C "$sandbox" commit -qm "chore: add changelog"
-  git -C "$sandbox" tag -a v1.1.0 -m "v1.1.0"
+  git -C "$sandbox" tag -a "$release_tag" -m "$release_tag"
   printf '.remote.git/\n' > "$sandbox/.gitignore"
   commit "chore: ignore the local remote"
   remote="$sandbox/.remote.git"
   git init -q --bare "$remote"
   git -C "$sandbox" remote add origin ./.remote.git
   git -C "$sandbox" push -q -u origin main
-  git -C "$sandbox" push -q origin v1.1.0
-  printf 'new feature for 1.2.0\n' > "$sandbox/src/new.sh"
-  commit "feat: add the 1.2.0 feature"
+  git -C "$sandbox" push -q origin "$release_tag"
+  printf 'new feature for the next release\n' > "$sandbox/src/new.sh"
+  commit "feat: add the next feature"
   git -C "$sandbox" push -q origin main
   if [ "$id" = "6" ]; then
     git -C "$sandbox" checkout -qb feat/next
