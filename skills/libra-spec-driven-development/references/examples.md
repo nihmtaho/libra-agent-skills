@@ -5,8 +5,9 @@ Concrete compact spec before code.
 ## Good
 
 ```markdown
-## Goal
-Import a CSV file into the task list so a team can start with existing work.
+## Problem
+A team cannot start from the work it already tracks elsewhere, so importing a
+CSV into the task list matters.
 
 ## Use cases
 1. A team member uploads a valid CSV and sees one task per row.
@@ -27,6 +28,7 @@ Import a CSV file into the task list so a team can start with existing work.
 ## Acceptance criteria
 - [ ] A valid CSV row creates exactly one task.
 - [ ] A row with no title returns an error and creates no task.
+- [ ] Re-uploading a corrected file creates only the tasks that were missing.
 
 ## Out of scope
 - XLSX import; scheduled sync.

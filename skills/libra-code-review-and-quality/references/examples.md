@@ -9,11 +9,10 @@ $ bash scripts/test.sh
 ...
 12 passed, 0 failed
 
-Content verdict: clear for merge (not a merge PASS; libra-pr-review gives that
-in a fresh session).
+Content verdict for 4f2a9c1b8e7d6a5f0e9d8c7b6a5f4e3d2c1b0a9f: clear for the
+merge gate (not a merge PASS; libra-pr-review gives that in a fresh session).
 
 Findings:
-- Required — tests: the new error branch has no failure-path test.
 - Nit — readability: `tmp` is the parsed response; rename it `transfer`.
 
 I ran the exact ## Run & verify command above. I did not edit code.
