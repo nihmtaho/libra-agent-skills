@@ -101,7 +101,7 @@ write_body "$root/skills/libra-idea-refine/SKILL.md" | grep -qF 'docs/ideas/' ||
   { echo "FAIL libra-idea-refine: Write does not name docs/ideas/"; fail=1; }
 
 # --- libra-spec-driven-development: the six parts, before code --------------------
-for part in 'Goal:' 'Structure:' 'Code style:' 'Test plan:' 'Limits:'; do
+for part in 'Problem:' 'Use cases:' 'Structure:' 'Code style:' 'Test plan:' 'Out of scope:'; do
   has libra-spec-driven-development "$part" "does not require the $part part"
 done
 has libra-spec-driven-development 'one line per use case, checkable by a command or an observation.' \

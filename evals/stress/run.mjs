@@ -18,6 +18,7 @@ const root = join(here, "../..")
 const baselinePath = join(here, "baseline.json")
 const liveBaselinePath = join(here, "live-baseline.json")
 const DEFAULT_LOAD = 10000
+const LIVE_METRIC_KEYS = new Set(["overallAccuracy", "mappedConversion", "noneRejection"])
 
 const VARIANT_BUILDERS = {
   prefix: (q) => `Before standup, quick question: ${q}`,
@@ -583,8 +584,19 @@ function liveVerify(dir, elapsedMs, asJson) {
 function evaluateLiveGate(dirs, baseline) {
   const errors = []
   const runs = []
-  if (!baseline || typeof baseline.runs !== "number" || !baseline.thresholds) {
+  if (!baseline || typeof baseline !== "object" || Array.isArray(baseline) ||
+      !Number.isInteger(baseline.runs) || baseline.runs < 1 ||
+      typeof baseline.model !== "string" || !baseline.model ||
+      typeof baseline.reasoningEffort !== "string" || !baseline.reasoningEffort ||
+      !baseline.thresholds || typeof baseline.thresholds !== "object" ||
+      Array.isArray(baseline.thresholds)) {
     return { ok: false, errors: ["invalid live baseline"], runs, model: null, reasoningEffort: null, runsRequired: null }
+  }
+  const thresholdEntries = Object.entries(baseline.thresholds)
+  if (thresholdEntries.length === 0) errors.push("invalid live baseline: thresholds are empty")
+  for (const [key, floor] of thresholdEntries) {
+    if (!LIVE_METRIC_KEYS.has(key)) errors.push(`invalid live baseline threshold: ${key}`)
+    else if (typeof floor !== "number" || !Number.isFinite(floor)) errors.push(`invalid live baseline floor for ${key}`)
   }
   if (dirs.length !== baseline.runs) errors.push(`live gate needs ${baseline.runs} consecutive runs, got ${dirs.length}`)
   const cases = [...loadBaseCases(), ...loadStressCases()]
@@ -616,6 +628,11 @@ function evaluateLiveGate(dirs, baseline) {
       runs.push({ dir, error: "bad meta.json" })
       continue
     }
+    if (!meta || typeof meta !== "object" || Array.isArray(meta)) {
+      errors.push(`${dir}: bad meta.json: expected a JSON object`)
+      runs.push({ dir, error: "bad meta.json" })
+      continue
+    }
     if (meta.model !== baseline.model || meta.reasoningEffort !== baseline.reasoningEffort) {
       errors.push(`${dir}: meta ${meta.model}#${meta.reasoningEffort} does not match required ${baseline.model}#${baseline.reasoningEffort}`)
       runs.push({ dir, error: "meta mismatch", model: meta.model ?? null, reasoningEffort: meta.reasoningEffort ?? null })
@@ -638,8 +655,9 @@ function evaluateLiveGate(dirs, baseline) {
       mappedConversion: result.conversionRate,
       noneRejection: result.rejectionRate,
     }
-    for (const [key, floor] of Object.entries(baseline.thresholds)) {
-      if (typeof metrics[key] === "number" && metrics[key] < floor) {
+    for (const [key, floor] of thresholdEntries) {
+      if (LIVE_METRIC_KEYS.has(key) && typeof floor === "number" && Number.isFinite(floor) &&
+          typeof metrics[key] === "number" && metrics[key] < floor) {
         errors.push(`${dir}: ${key} ${metrics[key]}% < floor ${floor}%`)
       }
     }
@@ -765,6 +783,32 @@ function selfTest() {
     writeFileSync(join(wrongMetaDir, "answers.tsv"), perfect)
     writeFileSync(join(wrongMetaDir, "meta.json"), JSON.stringify({ model: "other", reasoningEffort: "low" }) + "\n")
     if (evaluateLiveGate([wrongMetaDir, gateDirs[1], gateDirs[2]], gateBaseline).ok) die("self-test: a mismatched meta.json passed the gate")
+    const nullMetaDir = join(gateTemp, "null-meta")
+    mkdirSync(nullMetaDir, { recursive: true })
+    writeFileSync(join(nullMetaDir, "answers.tsv"), perfect)
+    writeFileSync(join(nullMetaDir, "meta.json"), "null\n")
+    const nullMetaResult = evaluateLiveGate([nullMetaDir, gateDirs[1], gateDirs[2]], gateBaseline)
+    if (nullMetaResult.ok || !nullMetaResult.errors.some((error) => error.includes("bad meta.json"))) {
+      die("self-test: null meta.json was not reported as bad meta.json")
+    }
+    const unknownThresholdBaseline = {
+      ...gateBaseline,
+      thresholds: { ...gateBaseline.thresholds, overalAccuracy: 100 },
+    }
+    if (evaluateLiveGate(gateDirs, unknownThresholdBaseline).ok) {
+      die("self-test: an unknown live baseline threshold passed")
+    }
+    const nonNumericThresholdBaseline = {
+      ...gateBaseline,
+      thresholds: { ...gateBaseline.thresholds, overallAccuracy: "100" },
+    }
+    if (evaluateLiveGate(gateDirs, nonNumericThresholdBaseline).ok) {
+      die("self-test: a non-numeric live baseline floor passed")
+    }
+    const emptyThresholdBaseline = { ...gateBaseline, thresholds: {} }
+    if (evaluateLiveGate(gateDirs, emptyThresholdBaseline).ok) {
+      die("self-test: an empty live baseline threshold set passed")
+    }
   } finally {
     rmSync(gateTemp, { recursive: true, force: true })
   }

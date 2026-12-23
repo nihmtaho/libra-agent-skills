@@ -26,8 +26,9 @@ reader cannot tell how old the numbers are.
   numbers. This is provenance, not a dated claim: the timeless-wording rule
   bans statements that rot about the project, and a review date asserts a
   fact about the file.
-- Every reference ends its opening paragraph with one line naming the skills
-  that read it, so no reference is an orphan page.
+- Every shared reference in the root `references/` ends its opening paragraph
+  with one line naming the skills that read it, and the done checklist names
+  its owning skill, so no shared reference is an orphan page.
 
 ## Rejected options
 

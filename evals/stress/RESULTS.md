@@ -1,8 +1,25 @@
 # Live stress benchmark results
 
 Live runs use `bash evals/stress/run.sh --prepare <dir> --model <id> --effort
-<level>`, then five parallel sub-agents answer `requests-<n>.tsv` from
-`descriptions.txt` only; the parent merges `answers-<n>.tsv` into `answers.tsv`.
+<level>`, which writes one `requests.tsv`. Split it into five chunks before
+handing one to each subagent:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+lines = Path("requests.tsv").read_text().splitlines()
+base, extra = divmod(len(lines), 5)
+start = 0
+for i in range(5):
+    size = base + (1 if i < extra else 0)
+    Path(f"requests-{i+1}.tsv").write_text("\n".join(lines[start:start + size]) + "\n")
+    start += size
+PY
+```
+
+Each subagent answers its `requests-<n>.tsv` from `descriptions.txt` only and
+writes `answers-<n>.tsv`; the parent merges them in order into `answers.tsv`
+with `cat answers-1.tsv answers-2.tsv answers-3.tsv answers-4.tsv answers-5.tsv > answers.tsv`.
 Each sandbox's `meta.json` records the model and reasoning effort.
 
 The gate accepts three distinct real directories whose `meta.json` matches

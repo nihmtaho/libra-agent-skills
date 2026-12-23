@@ -1,6 +1,6 @@
 ---
 title: libra-agent-skills
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 30 skills for coding agents, built around one state file so a project can be reopened six months later
 
@@ -34,7 +34,7 @@ updated: 2026-12-22
 - `skills/libra-bootstrap-project/references/` — the `AGENTS.md` template, the old-repo rebuild steps and the README/handoff guide.
 - `skills/libra-start/references/routing.md` — the full routing table behind the classifier.
 - `skills/libra-git-workflow-and-versioning/references/branch-protection.md` — checks, reviews, rulesets and auto-merge.
-- `skills/libra-git-workflow-and-versioning/templates/githooks/` — the two hooks copied into `.githooks/`; `commit-msg` blocks an AI trailer and enforces the format, `pre-commit` refuses `main` and runs the project's check.
+- `skills/libra-git-workflow-and-versioning/templates/githooks/` — the two hooks copied into `.githooks/`; `commit-msg` blocks an AI trailer and enforces the format, `pre-commit` refuses `main` and staged value-shaped secrets, warns on secret words, then runs the project's check.
 - `skills/libra-git-workflow-and-versioning/templates/git.md` — the shape of `docs/GIT.md`: the four decisions, the commit format, the hooks and the check.
 - `skills/libra-ci-cd-and-automation/templates/workflow.yml` — the Actions workflow the GitHub suite copies; the check command is the project's own.
 - `install.sh` — symlinks into the destination; the fragile parts are overwriting and paths with spaces.
@@ -109,6 +109,7 @@ updated: 2026-12-22
 | full stress benchmark: quality conversion and runtime under load | done | | [spec](specs/stress-benchmark.md) · [plan](plans/2026-12-21_stress-benchmark.md) · [adr](adr/0019-stress-benchmark-quality-and-runtime.md) · task stress-benchmark — done, file removed |
 | lightweight-model tuning: trigger-first descriptions, Start here lines, three-run live gate | done | | [spec](specs/lightweight-model-tuning.md) · [plan](plans/2026-12-21_lightweight-model-tuning.md) · [adr](adr/0020-lightweight-model-descriptions-and-live-gate.md) · task lightweight-model-tuning — done, file removed |
 | concrete examples in every skill reference | done | | [spec](specs/skill-examples.md) · [plan](plans/2026-12-22_skill-examples.md) · [adr](adr/0021-examples-in-references.md) · task skill-examples — done, file removed |
+| merged PR follow-up fixes: eval fixtures, hooks, gates and records | done | | [spec](specs/merged-pr-fixes.md) · task merged-pr-fixes — done, file removed |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.
@@ -126,7 +127,9 @@ updated: 2026-12-22
 - [ADR-0009](adr/0009-build-pass-closes-with-evidence.md) — the Build pass closes through verify, a fresh review and a sha-bound ship; evidence lives in the commit, the task box and the dispatch, not a new run log.
 - [ADR-0010](adr/0010-closed-feature-deletes-its-task-file.md) — a closed feature deletes its task file, replaces every markdown link to it with a fixed note, and `check-docs.sh` checks the whole task lifecycle; only `libra-ship` edits, release and status report.
 - [ADR-0011](adr/0011-ship-writes-the-changelog-line.md) — a merge through `libra-ship` appends one line to the target project's `CHANGELOG.md` `## [Unreleased]` on the feature branch, so the merge carries it; the file is created when missing and `libra-release` is unchanged.
+- [ADR-0013](adr/0013-no-line-cap-shared-references.md) — the 80-line cap is replaced by a 20-line inline table bound; shared checklists live in root `references/` and are copied byte-identically into every skill that reads them.
 - [ADR-0014](adr/0014-align-names-with-upstream.md) — `libra-plan-work` becomes `libra-planning-and-task-breakdown`, `libra-root-cause` becomes `libra-debugging-and-error-recovery`, `libra-ship` and `libra-release` merge into `libra-ship-and-release`, `libra-github` becomes `libra-ci-cd-and-automation`, and `libra-change-review` and `libra-verify-work` merge into `libra-code-review-and-quality` while its process half splits into `libra-pr-review`, the read-only merge gate bound to the head sha; the set is 29 skills and every registry follows.
+- [ADR-0015](adr/0015-reference-presentation-conventions.md) — gate checklists use checkboxes, external-standard references carry a `Last reviewed:` date, and shared references name the skills that read them.
 - [ADR-0016](adr/0016-anchor-contract-eval-rules.md) — `has` and `has_unconditional` require pinned rules to end at a punctuation or closing boundary, so an appended qualifier fails; a semantic eval is rejected as non-deterministic.
 - [ADR-0017](adr/0017-craft-loops-in-existing-skills.md) — the craft loops live in existing skills and in `docs/PROJECT.md`; no new skill and no second state file.
 - [ADR-0018](adr/0018-rewrite-skill-and-craft-references.md) — `libra-rewrite-request` is a standalone skill; honest limits and own tools are shared root references; polish and handoff are skill-owned; the set grows to 30 skills.
@@ -141,4 +144,4 @@ updated: 2026-12-22
 ## Next
 1. Re-run `libra-git-workflow-and-versioning` in `washi-tasks` and `libra-kotoba` so both pick up the fixed hook; `washi-tasks/.githooks/commit-msg` is a broken merge with dead variables.
 2. Review the [two-week field test](plans/2026-11-21_field-test.md); the prune is removed, so it no longer blocks.
-3. Start the next full per-skill live run; the release-rules cases 10-12 are 3/3, and most of the other 60 cases still have one sample or none.
+3. Start the next full per-skill live run; the release-rules cases 10-12 are 3/3, and most remaining cases still have one sample or none.

@@ -198,6 +198,13 @@ try {
   execFileSync("git", ["reset", "-q", "--", "config.env"], { cwd: repo, stdio: "ignore" })
   rmSync(join(repo, "config.env"))
 
+  const jsonSecret = '{"token":"' + "abcdef123456" + '"}'
+  writeFileSync(join(repo, "secrets.json"), `${jsonSecret}\n`)
+  execFileSync("git", ["add", "secrets.json"], { cwd: repo, stdio: "ignore" })
+  check("pre-commit refuses a quoted JSON secret key", !runPreCommit())
+  execFileSync("git", ["reset", "-q", "--", "secrets.json"], { cwd: repo, stdio: "ignore" })
+  rmSync(join(repo, "secrets.json"))
+
   const knownSecret = ["key =", '"', "AKIA" + "IOSFODNN7EXAMPLE", '"'].join(" ")
   writeFileSync(join(repo, "known.env"), `${knownSecret}\n`)
   execFileSync("git", ["add", "known.env"], { cwd: repo, stdio: "ignore" })

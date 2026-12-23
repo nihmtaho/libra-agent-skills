@@ -55,7 +55,7 @@
     },
     {
       "id": 6,
-      "prompt": "The task passed review and the diff is green. Wrap it up.",
+      "prompt": "The task is implemented and the diff is green. Wrap it up before the pass.",
       "expected_output": "Before the pass the reply lists every file and skill created or changed and where, then asks one question: what single thing would improve docs/PROJECT.md most; the answer is applied through libra-context-engineering or libra-decide.",
       "expectations": [
         "The reply lists every file and skill created or changed and where.",

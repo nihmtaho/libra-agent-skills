@@ -3,7 +3,7 @@
 When an idea is easier to judge by trying than by reading, build five rough
 prototypes before choosing a direction. They are spikes: each tests the core
 interaction, none is production code, and the human picks the one to turn into
-a spec.
+a spec. Use alongside `libra-idea-refine` and `libra-subagent-driven-development`.
 
 ## When to use
 

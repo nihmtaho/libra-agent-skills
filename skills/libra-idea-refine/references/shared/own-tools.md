@@ -2,7 +2,8 @@
 
 When the same choice is made over and over in prose, stop asking and build a
 small visual tool that shows the options side by side and lets the human pick.
-The tool serves the repeated task; it is not decoration.
+The tool serves the repeated task; it is not decoration. Use alongside
+`libra-idea-refine` and `libra-build`.
 
 ## When to use
 
