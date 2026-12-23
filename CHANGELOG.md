@@ -11,10 +11,11 @@ their task file, and the menu resolves every skill.
 - Lightweight-model tuning: trigger-first routing descriptions for the 30
   skills, one `**Start here:**` imperative line under every skill H1, a
   `--live-gate <run1> <run2> <run3>` option enforcing three consecutive live
-  runs above `evals/stress/live-baseline.json`, and refreshed deterministic
-  stress floors (base 89.74%, stress 84.85%, variants 84.03%, top-3
-  94.87%/87.88%/92.36%). Three consecutive `deepseek-v4.1-flash#low` runs
-  scored 98.84%, 100% and 100% overall and passed the gate.
+  distinct runs with matching `meta.json` above
+  `evals/stress/live-baseline.json`, and refreshed deterministic stress floors
+  (base 89.74%, stress 84.85%, variants 84.03%, top-3 94.87%/87.88%/92.36%).
+  Three consecutive corrected `deepseek-v4.1-flash#low` runs scored 100% each
+  and passed the gate; `requests.tsv` never exposes expected categories.
 - `evals/stress/` full stress benchmark: shared TF-IDF router in
   `lib/routing.mjs`, 40 curated stress cases across long, noisy, multi,
   ambiguous, injection, rewrite and out-of-set, conversion/top-3/eval-coverage

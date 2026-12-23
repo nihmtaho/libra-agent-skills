@@ -4,7 +4,7 @@
 // live mode prepares or grades a stress routing sandbox for a real model run.
 // No model calls, no network and no dependencies.
 
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -34,7 +34,9 @@ function usage() {
   --write-baseline  write the current quality metrics to baseline.json
   --full            also time scripts/test.sh and evals/skills/run.sh --inventory
   --load <n>        load-test request count (default ${DEFAULT_LOAD})
-  --prepare [dir]   prepare a live routing sandbox
+  --prepare [dir]   prepare a live routing sandbox (needs --model and --effort)
+  --model <id>      model id recorded in the live sandbox meta.json
+  --effort <level>  reasoning effort recorded in the live sandbox meta.json
   --verify <dir>    grade a live routing sandbox
   --elapsed-ms <n>  include live runtime throughput for --verify
   --live-gate <dir> <dir> <dir>  require 3 consecutive live runs above live-baseline.json
@@ -65,6 +67,8 @@ function parseArgs(argv) {
     full: false,
     load: DEFAULT_LOAD,
     prepareDir: null,
+    model: null,
+    effort: null,
     verifyDir: null,
     gateDirs: [],
     elapsedMs: null,
@@ -99,6 +103,14 @@ function parseArgs(argv) {
       case "--prepare":
         opts.mode = "prepare"
         if (argv[i + 1] && !argv[i + 1].startsWith("--")) opts.prepareDir = argv[++i]
+        break
+      case "--model":
+        opts.model = argv[++i]
+        if (!opts.model) die("--model needs a model id")
+        break
+      case "--effort":
+        opts.effort = argv[++i]
+        if (!opts.effort) die("--effort needs a reasoning effort")
         break
       case "--verify":
         opts.mode = "verify"
@@ -467,7 +479,8 @@ function formatReport(result, baseline, checkErrors) {
   return out.join("\n")
 }
 
-function livePrepare(dir) {
+function livePrepare(dir, model, effort) {
+  if (!model || !effort) die("--prepare needs --model and --effort to record run meta.json")
   const sandbox = dir || join(tmpdir(), "libra-stress-live")
   if (existsSync(sandbox)) die(`refusing: ${sandbox} exists; move it aside first`)
   const skills = loadSkills(root)
@@ -480,6 +493,7 @@ function livePrepare(dir) {
   const descriptions = skills.map((s) => `${s.id}: ${s.description}`).join("\n") + "\n"
   writeFileSync(join(sandbox, "descriptions.txt"), descriptions)
   writeFileSync(join(sandbox, "prompt.md"), readFileSync(join(here, "prompt.md"), "utf8"))
+  writeFileSync(join(sandbox, "meta.json"), JSON.stringify({ model, reasoningEffort: effort }, null, 2) + "\n")
   console.log(`sandbox: ${sandbox}`)
   console.log("Work only in this directory; a run that edits the repo is a failed run.")
   console.log("--- prompt ---")
@@ -574,10 +588,37 @@ function evaluateLiveGate(dirs, baseline) {
   }
   if (dirs.length !== baseline.runs) errors.push(`live gate needs ${baseline.runs} consecutive runs, got ${dirs.length}`)
   const cases = [...loadBaseCases(), ...loadStressCases()]
+  const seenDirs = new Map()
   for (const dir of dirs) {
     if (!dir || !existsSync(dir)) {
       errors.push(`${dir}: missing run directory`)
       runs.push({ dir, error: "missing directory" })
+      continue
+    }
+    const canonical = realpathSync(dir)
+    if (seenDirs.has(canonical)) {
+      errors.push(`${dir}: duplicate run directory (same as ${seenDirs.get(canonical)})`)
+      runs.push({ dir, error: "duplicate run directory" })
+      continue
+    }
+    seenDirs.set(canonical, dir)
+    const metaFile = join(dir, "meta.json")
+    if (!existsSync(metaFile)) {
+      errors.push(`${dir}: no meta.json was written (needs model ${baseline.model}#${baseline.reasoningEffort})`)
+      runs.push({ dir, error: "missing meta.json" })
+      continue
+    }
+    let meta
+    try {
+      meta = JSON.parse(readFileSync(metaFile, "utf8"))
+    } catch (error) {
+      errors.push(`${dir}: bad meta.json: ${error.message}`)
+      runs.push({ dir, error: "bad meta.json" })
+      continue
+    }
+    if (meta.model !== baseline.model || meta.reasoningEffort !== baseline.reasoningEffort) {
+      errors.push(`${dir}: meta ${meta.model}#${meta.reasoningEffort} does not match required ${baseline.model}#${baseline.reasoningEffort}`)
+      runs.push({ dir, error: "meta mismatch", model: meta.model ?? null, reasoningEffort: meta.reasoningEffort ?? null })
       continue
     }
     const answersFile = join(dir, "answers.tsv")
@@ -604,6 +645,8 @@ function evaluateLiveGate(dirs, baseline) {
     }
     runs.push({
       dir,
+      model: meta.model,
+      reasoningEffort: meta.reasoningEffort,
       ...metrics,
       correctTotal: result.correctTotal,
       total: result.total,
@@ -699,17 +742,29 @@ function selfTest() {
       const dir = join(gateTemp, `run-${n}`)
       mkdirSync(dir, { recursive: true })
       writeFileSync(join(dir, "answers.tsv"), perfect)
+      writeFileSync(join(dir, "meta.json"), JSON.stringify({ model: "self-test", reasoningEffort: "low" }) + "\n")
       return dir
     })
     if (!evaluateLiveGate(gateDirs, gateBaseline).ok) die("self-test: three perfect live runs did not pass the gate")
     if (evaluateLiveGate(gateDirs.slice(0, 2), gateBaseline).ok) die("self-test: two live runs passed a three-run gate")
+    if (evaluateLiveGate([gateDirs[0], gateDirs[0], gateDirs[1]], gateBaseline).ok) die("self-test: duplicate live directories passed the gate")
     const wrongDir = join(gateTemp, "wrong")
     mkdirSync(wrongDir, { recursive: true })
     writeFileSync(join(wrongDir, "answers.tsv"), wrongAnswer)
+    writeFileSync(join(wrongDir, "meta.json"), JSON.stringify({ model: "self-test", reasoningEffort: "low" }) + "\n")
     if (evaluateLiveGate([wrongDir, gateDirs[1], gateDirs[2]], gateBaseline).ok) die("self-test: a below-floor live run passed the gate")
     const missingDir = join(gateTemp, "missing")
     mkdirSync(missingDir, { recursive: true })
     if (evaluateLiveGate([missingDir, gateDirs[1], gateDirs[2]], gateBaseline).ok) die("self-test: a missing answers.tsv passed the gate")
+    const noMetaDir = join(gateTemp, "no-meta")
+    mkdirSync(noMetaDir, { recursive: true })
+    writeFileSync(join(noMetaDir, "answers.tsv"), perfect)
+    if (evaluateLiveGate([noMetaDir, gateDirs[1], gateDirs[2]], gateBaseline).ok) die("self-test: a run without meta.json passed the gate")
+    const wrongMetaDir = join(gateTemp, "wrong-meta")
+    mkdirSync(wrongMetaDir, { recursive: true })
+    writeFileSync(join(wrongMetaDir, "answers.tsv"), perfect)
+    writeFileSync(join(wrongMetaDir, "meta.json"), JSON.stringify({ model: "other", reasoningEffort: "low" }) + "\n")
+    if (evaluateLiveGate([wrongMetaDir, gateDirs[1], gateDirs[2]], gateBaseline).ok) die("self-test: a mismatched meta.json passed the gate")
   } finally {
     rmSync(gateTemp, { recursive: true, force: true })
   }
@@ -723,7 +778,7 @@ if (opts.selfTest) {
   process.exit(0)
 }
 if (opts.mode === "prepare") {
-  livePrepare(opts.prepareDir)
+  livePrepare(opts.prepareDir, opts.model, opts.effort)
   process.exit(0)
 }
 if (opts.mode === "verify") {

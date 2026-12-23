@@ -1,16 +1,16 @@
 ---
 title: Tune descriptions and skill starts for lightweight models, gate with 3 live runs
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # ADR-0020: Tune descriptions and skill starts for lightweight models, gate with 3 live runs
 
 ## Context
 
-The live stress benchmark with `deepseek-v4.1-flash#low` missed three of 86
-cases and `#high` missed six. Lightweight models decide routing from the skill
-descriptions before they read a skill body, and long prose that starts with
-rationale asks a low-effort model to wait for the first action. The repository
-had no gate for a live model run; one run proved only a sample.
+Lightweight models decide routing from the skill descriptions before they read
+a skill body, and long prose that starts with rationale asks a low-effort model
+to wait for the first action. An initial live stress benchmark exposed expected
+categories in its sandbox and was invalid. The repository had no gate for a
+live model run; one run proved only a sample.
 
 ## Decision
 
@@ -21,10 +21,14 @@ had no gate for a live model run; one run proved only a sample.
 - Keep all fixture-matched route phrases and add `**Start here:**` as one
   imperative line directly under every skill H1. Do not remove existing rules,
   headings or references.
+- `--prepare` writes only two columns (`id`, `request`) to `requests.tsv` and a
+  `meta.json` with the operator-supplied model and effort.
 - Add `evals/stress/run.mjs --live-gate <run1> <run2> <run3>` and
   `evals/stress/live-baseline.json` with model, effort, run count and quality
-  floors. The gate is deterministic over recorded answers and never calls a
-  model; sub-agents execute the live runs outside it.
+  floors. The gate requires three distinct real directories whose `meta.json`
+  matches the baseline and whose answers clear every floor. It is deterministic
+  over recorded answers and never calls a model; sub-agents execute the live
+  runs outside it.
 - Record the three consecutive lightweight live runs in
   `evals/stress/RESULTS.md` and keep deterministic baseline floors from
   regressing.
@@ -47,4 +51,6 @@ had no gate for a live model run; one run proved only a sample.
 - Descriptions stay one line with `Use when`, no `: ` and no out-of-set domain
   phrase; ranking and routing tests are the guard.
 - The gate has a real failure path and its self-test is part of `evals/run.sh`.
-- A live pass needs three consecutive runs, not one favorable model sample.
+- A live pass needs three distinct consecutive runs from the named model and
+  effort, not one favorable sample; `--self-test` proves duplicate directories,
+  missing or mismatched metadata, short lists and below-floor answers fail.

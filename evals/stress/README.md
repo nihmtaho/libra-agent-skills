@@ -53,7 +53,7 @@ The automated benchmark uses the deterministic TF-IDF proxy; a real-model stress
 run uses the same sandbox pattern as `evals/routing`:
 
 ```bash
-bash evals/stress/run.sh --prepare
+bash evals/stress/run.sh --prepare --model <model> --effort <level>
 # ... an agent session reads prompt.md, descriptions.txt and requests.tsv,
 #     then writes answers.tsv in the printed sandbox ...
 bash evals/stress/run.sh --verify <sandbox> --elapsed-ms <n>
@@ -64,6 +64,10 @@ mapped conversion, `none` rejection, overall accuracy and per-category counts;
 passing `--elapsed-ms` adds requests per second and milliseconds per request.
 The sandbox `requests.tsv` carries only `<id><TAB><request>`; expected
 categories stay in `cases.tsv` and `--verify`, never in the model's sandbox.
-`--elapsed-ms` must be positive.
+`--prepare` writes `meta.json` with the model and reasoning effort the operator
+ran; `--elapsed-ms` must be positive.
 After three consecutive runs, pass their directories to `--live-gate`.
+The gate requires three distinct real directories, each with `meta.json`
+matching `live-baseline.json`'s model and effort plus an `answers.tsv` above
+every floor; a missing or mismatched `meta.json` or a repeated directory fails.
 Recorded live runs live in `RESULTS.md`.

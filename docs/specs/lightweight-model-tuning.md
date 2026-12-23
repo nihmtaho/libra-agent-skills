@@ -1,18 +1,18 @@
 ---
 title: Tune routing descriptions and skill starts for lightweight models
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # Tune routing descriptions and skill starts for lightweight models
 
 ## Problem
 
-The live stress run with `opencode-go/deepseek-v4.1-flash` at low reasoning
-effort scored 96.51% overall (83/86) with misses on out-of-set rejection,
-rewrite-request priority and a multi-intent API request. A second run at high
-effort scored lower (93.02%). The 30 descriptions contain overlapping broad
-phrases, and long skills front-load rationale before the first action. A
-contributor has no gate that proves a lightweight model improves across three
-consecutive live runs.
+The 30 descriptions contain overlapping broad phrases, and long skills
+front-load rationale before the first action. An initial live run with
+`opencode-go/deepseek-v4.1-flash` exposed expected categories in the sandbox
+and was invalid. After fixing the sandbox, adding model/effort metadata and
+rewriting descriptions trigger-first, three corrected low-effort runs scored
+100% each. A contributor needs a gate that proves three consecutive distinct
+runs from the named model and effort.
 
 ## Use cases
 
@@ -23,7 +23,8 @@ consecutive live runs.
    model can follow before the detailed prose.
 3. A contributor runs
    `bash evals/stress/run.sh --live-gate <run1> <run2> <run3>` and fails unless
-   three consecutive live routing runs each meet the floors in
+   three distinct live routing run directories each carry matching
+   `meta.json` (model and effort) and meet the floors in
    `evals/stress/live-baseline.json`.
 4. Three consecutive live runs of `opencode-go/deepseek-v4.1-flash` at low
    reasoning effort pass the gate and are recorded in
@@ -39,9 +40,10 @@ consecutive live runs.
   consistency pass over all 30 descriptions.
 - `skills/*/SKILL.md` body — `**Start here:**` one-line first action under each
   H1, before the existing rationale and steps.
-- `evals/stress/run.mjs` — `--live-gate <dirs...>` grades 3 live runs against
-  `evals/stress/live-baseline.json`; self-test proves wrong runs or short runs
-  fail.
+- `evals/stress/run.mjs` — `--prepare` writes `meta.json` (model, effort) and
+  two-column `requests.tsv`; `--live-gate <dirs...>` grades 3 distinct live
+  runs against `evals/stress/live-baseline.json`; self-test proves duplicate
+  dirs, missing/mismatched meta, wrong runs and short lists fail.
 - `evals/stress/live-baseline.json` — model, reasoning effort, run count and
   quality floors for the lightweight live gate.
 - `evals/stress/README.md`, `evals/stress/RESULTS.md`, `evals/README.md` —
@@ -77,13 +79,14 @@ consecutive live runs.
 - [ ] Every one of the 30 skills starts with a single `**Start here:**` line.
 - [ ] The overlapping descriptions above are trigger-first and fixed for the
       known live misses while preserving routing tests and the rank floor.
-- [ ] `--live-gate` requires exactly three consecutive run directories and
-      fails when any run falls below `live-baseline.json`; `--self-test`
-      proves short and failing runs fail.
+- [ ] `--live-gate` requires exactly three distinct real run directories with
+      `meta.json` matching the baseline model and effort, and fails when any
+      run falls below `live-baseline.json`; `--self-test` proves short lists,
+      duplicate directories, missing/mismatched meta and failing runs fail.
 - [ ] Three consecutive live runs of `opencode-go/deepseek-v4.1-flash` at low
-      reasoning effort pass the gate with each run at or above 97.67% overall,
-      97.22% mapped conversion and 92.86% `none` rejection, and all three runs
-      are recorded in `RESULTS.md`.
+      reasoning effort pass the corrected gate at 100% overall, 100% mapped
+      conversion and 100% `none` rejection in each run, and all three runs are
+      recorded in `RESULTS.md`.
 - [ ] Deterministic quality floors do not regress; `bash scripts/test.sh`
       exits 0 with seven pass lines.
 
