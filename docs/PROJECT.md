@@ -109,7 +109,7 @@ updated: 2026-12-23
 | full stress benchmark: quality conversion and runtime under load | done | | [spec](specs/stress-benchmark.md) · [plan](plans/2026-12-21_stress-benchmark.md) · [adr](adr/0019-stress-benchmark-quality-and-runtime.md) · task stress-benchmark — done, file removed |
 | lightweight-model tuning: trigger-first descriptions, Start here lines, three-run live gate | done | | [spec](specs/lightweight-model-tuning.md) · [plan](plans/2026-12-21_lightweight-model-tuning.md) · [adr](adr/0020-lightweight-model-descriptions-and-live-gate.md) · task lightweight-model-tuning — done, file removed |
 | concrete examples in every skill reference | done | | [spec](specs/skill-examples.md) · [plan](plans/2026-12-22_skill-examples.md) · [adr](adr/0021-examples-in-references.md) · task skill-examples — done, file removed |
-| merged PR follow-up fixes: eval fixtures, hooks, gates and records | in progress | not started | [spec](specs/merged-pr-fixes.md) · task merged-pr-fixes |
+| merged PR follow-up fixes: eval fixtures, hooks, gates and records | done | | [spec](specs/merged-pr-fixes.md) · task merged-pr-fixes — done, file removed |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.
