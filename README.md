@@ -193,6 +193,10 @@ three distinct `deepseek-v4.1-flash#low` runs with matching `meta.json` above
 Every skill starts with one
 `**Start here:**` line for low-effort models. See `evals/stress/README.md`.
 
+Every skill also carries a compact `references/examples.md` with `## Good` and
+`## Avoid` examples, linked from `Read first`: code patterns for code-facing
+skills and prompt/reply shapes for the rest.
+
 ## Upgrading from 0.2
 
 Every skill name now starts with `libra-`, so it cannot shadow a command a tool

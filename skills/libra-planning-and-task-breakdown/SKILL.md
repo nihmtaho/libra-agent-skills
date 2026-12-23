@@ -21,6 +21,8 @@ acceptance criteria is a wish list.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The spec in `docs/specs/`.
 2. `docs/PROJECT.md` `## Module map`, to know which paths a task will touch.
 3. `docs/tasks/` for a file already open on this feature.

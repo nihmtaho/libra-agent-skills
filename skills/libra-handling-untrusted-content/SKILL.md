@@ -20,6 +20,8 @@ Not for the repo's own specs and task files, which are trusted by the rule below
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. Who wrote it: the project team, or someone outside.
 2. Which tier it is in the table below.
 

@@ -23,6 +23,8 @@ Not for taste, naming or style.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The claim, written in one sentence you could be wrong about.
 2. What depends on it: which decision, which code, which person.
 3. The evidence you actually have, quoted, not remembered.

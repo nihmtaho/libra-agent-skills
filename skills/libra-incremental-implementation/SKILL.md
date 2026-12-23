@@ -21,6 +21,8 @@ it.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/tasks/<feature>.md` — the task's `Done means:` and what is already
    ticked.
 2. `docs/specs/` — the shape the finished thing must have, so the slices add up

@@ -26,6 +26,8 @@ Not for simplifying working code: `libra-simplify-change`.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The task file and its spec, and the full head sha: `git rev-parse HEAD`.
 2. `docs/PROJECT.md` for the project's commands and current state.
 3. The diff against the branch base, not against the last commit.

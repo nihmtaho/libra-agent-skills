@@ -22,6 +22,8 @@ covers: run the suite, see green, then change shape.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The acceptance line in `docs/tasks/<feature>.md`. That line is the test.
 2. The tests nearest the change: their names, and how they build their data.
 3. `docs/PROJECT.md` `## Run & verify` — the one command that must go green.

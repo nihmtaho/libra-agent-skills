@@ -18,6 +18,8 @@ edit the state file in the session that changed it.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 New repo: nothing. Old repo: `git ls-files`, `git log --oneline -20`, README, and
 any existing `AGENTS.md`, `CLAUDE.md` or document (`.docs/`, `adr/`, `CHANGELOG.md`).
 Treat them as claims, not facts. `git rev-parse --is-inside-work-tree` says whether

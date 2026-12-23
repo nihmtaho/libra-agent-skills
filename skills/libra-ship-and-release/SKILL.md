@@ -23,6 +23,8 @@ release with nothing to record.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The verdict, including the full sha it was given for.
 2. `git rev-parse HEAD`, `git status --short`, and the remote line of
    `git status -sb`.

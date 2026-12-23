@@ -25,6 +25,8 @@ working code: `libra-simplify-change`.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md` `## Run & verify` — the project's own commands.
 2. The task file and the spec the change belongs to: the `Done means:` line and
    the diff against the branch base, not against the last commit.

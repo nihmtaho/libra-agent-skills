@@ -23,6 +23,8 @@ context.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The task files, especially each `Touches:` and `Done means:` line.
 2. The spec clause each task implements, quoted, so the subagent never guesses it.
 3. `docs/PROJECT.md` `## Run & verify` for the command every subagent must run.

@@ -45,6 +45,9 @@ updated: 2026-12-22
   `references/shared/` and checked by `sync-shared-references.sh --check`.
 - `skills/*/references/` and `skills/*/templates/` — each skill's own
   decision tables, checklists and document templates.
+- `skills/*/references/examples.md` — one Good/Avoid example per skill, linked
+  from `Read first`; code snippets for code skills, prompt/reply shapes for the
+  rest.
 - `scripts/check-docs.sh` — the document rules; the copy in `scripts/` and the one shipped in `skills/libra-bootstrap-project/scripts/` must stay byte-identical.
 - `scripts/test-check-docs.sh` — one broken fixture per rule, every shipped template and every document type the checker owns; pre-convention plans without `spec:` are grandfathered.
 - `scripts/test-install.sh` — symlink, run twice, refuse to overwrite, the Office-reading script must run from the installed destination.
@@ -105,7 +108,7 @@ updated: 2026-12-22
 | rewrite request and remaining craft rules: rewrite skill, brainstorm, honest limits, polish, own tools, open door, build close loop | done | | [spec](specs/rewrite-and-craft-rules.md) · [plan](plans/2026-12-21_rewrite-and-craft-rules.md) · [adr](adr/0018-rewrite-skill-and-craft-references.md) · task rewrite-and-craft-rules — done, file removed |
 | full stress benchmark: quality conversion and runtime under load | done | | [spec](specs/stress-benchmark.md) · [plan](plans/2026-12-21_stress-benchmark.md) · [adr](adr/0019-stress-benchmark-quality-and-runtime.md) · task stress-benchmark — done, file removed |
 | lightweight-model tuning: trigger-first descriptions, Start here lines, three-run live gate | done | | [spec](specs/lightweight-model-tuning.md) · [plan](plans/2026-12-21_lightweight-model-tuning.md) · [adr](adr/0020-lightweight-model-descriptions-and-live-gate.md) · task lightweight-model-tuning — done, file removed |
-| concrete examples in every skill reference | in progress | | [spec](specs/skill-examples.md) · [plan](plans/2026-12-22_skill-examples.md) · [adr](adr/0021-examples-in-references.md) · task skill-examples |
+| concrete examples in every skill reference | done | | [spec](specs/skill-examples.md) · [plan](plans/2026-12-22_skill-examples.md) · [adr](adr/0021-examples-in-references.md) · task skill-examples — done, file removed |
 
 ## Taste & glossary
 - Taste — checkable rules over moods; every change lands through a pull request into `main`; no co-author or AI signature in a commit; visual work starts from a reference and matches it. Update when the human reacts.

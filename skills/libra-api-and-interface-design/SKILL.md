@@ -18,6 +18,8 @@ Not for a change no caller outside the file can see: that is ordinary code.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/api/` for the contract this one must match, and the error format every
    endpoint already uses.
 2. The callers in this repository. What they read today is the contract, whatever

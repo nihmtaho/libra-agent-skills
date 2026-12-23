@@ -20,6 +20,8 @@ change that passed review, or cut a release: that is `libra-ship-and-release`.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `git rev-parse --abbrev-ref HEAD` and `git log --oneline -10` — what this
    project actually does, which beats what its README claims.
 2. `docs/PROJECT.md` `## Module map` and `## Decisions`.

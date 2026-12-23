@@ -19,6 +19,8 @@ Not for a one-line question inside code you are already working in.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md`. If it is missing, stop and run `libra-bootstrap-project`.
 2. The row for this feature in `## Features`, including the `Stopped at` column.
 3. The task file in `docs/tasks/` linked from that row, if there is one.

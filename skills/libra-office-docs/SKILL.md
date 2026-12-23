@@ -19,6 +19,8 @@ Not for reading the project's own documents; those are already markdown.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The file's extension and size. `.docm` and `.xlsm` are refused outright.
 2. `docs/imports/` — if the file was read before, read the `.md` instead.
 3. `libra-handling-untrusted-content`, before any text reaches your context: the file is

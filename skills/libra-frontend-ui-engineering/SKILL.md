@@ -20,6 +20,8 @@ Not for a copy change or a colour tweak that the design system already names.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/design-system.md` if it exists: tokens, existing components, where state
    lives.
 2. The component the change replaces or sits beside, to follow its shape.

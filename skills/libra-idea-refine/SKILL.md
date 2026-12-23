@@ -21,6 +21,8 @@ restates it first) or a direction already chosen (`libra-spec-driven-development
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md` — what exists, so the idea is not already built.
 2. `docs/ideas/` for an earlier pass at this idea. Extend that file; do not open
    a second one for the same idea.

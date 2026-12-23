@@ -20,6 +20,8 @@ new behaviour: those are `libra-debugging-and-error-recovery` and `libra-test-dr
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The reproduction or failing test, and the fix diff.
 2. `docs/CONSTRAINTS.md`, so the guard meets the bar instead of lowering it.
 3. The nearest existing test or check for the same surface, and the command that

@@ -19,6 +19,8 @@ spec, and not for deciding between options: that is `libra-decide`.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md`, the root `README.md`, and the files under `docs/` that
    describe code.
 2. `git log -1 --format=%cs -- <doc>` and the same for the code path it names.

@@ -21,6 +21,8 @@ line is already written (`libra-build`).
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md` — what already exists, so you do not ask what the file
    already answers.
 2. The sentence the human used, word for word. Quote it back before question one.

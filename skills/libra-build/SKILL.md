@@ -21,6 +21,8 @@ unknown (`libra-debugging-and-error-recovery`). Not for a question: answer it an
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The task file, especially the unchecked task's `Done means:` and `Touches:`.
 2. `docs/PROJECT.md` `## Run & verify` for the commands.
 3. The plan section the task's `plan:`/`Detail:` links name, then the spec section
