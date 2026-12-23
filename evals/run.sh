@@ -496,6 +496,8 @@ out=$(bash "$root/evals/impact/run.sh" --inventory 2>&1) ||
   { echo "FAIL impact inventory: $out"; fail=1; }
 out=$(bash "$root/evals/impact/run.sh" --self-test 2>&1) ||
   { echo "FAIL impact eval: $out"; fail=1; }
+out=$(bash "$root/evals/stress/run.sh" --self-test 2>&1) ||
+  { echo "FAIL stress benchmark: $out"; fail=1; }
 # The negative routing cases and the routing table must stay truthful: an
 # out-of-set request matches no description, and every skill has a positive row.
 neg_re=$(sed -n "s/^[[:space:]]*route '\([^']*\)'[[:space:]]*none\$/\1/p" "$root/scripts/test-routing.sh" | paste -sd'|' -)

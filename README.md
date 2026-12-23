@@ -180,6 +180,14 @@ links that resolve, and the sections that document type requires. One
 bash scripts/check-docs.sh docs/PROJECT.md docs/specs/<feature>.md
 ```
 
+## Stress benchmark
+
+`bash evals/stress/run.sh` measures quality conversion and runtime in one
+command: base routing, 40 curated stress cases, generated noise/long/bilingual
+variants, eval coverage, load-test throughput and p50/p95/p99 latency.
+`--full` also times `scripts/test.sh` and the eval inventory; `--check` enforces
+the quality floors in `evals/stress/baseline.json`. See `evals/stress/README.md`.
+
 ## Upgrading from 0.2
 
 Every skill name now starts with `libra-`, so it cannot shadow a command a tool

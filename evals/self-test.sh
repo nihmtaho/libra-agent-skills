@@ -10,7 +10,7 @@ root=$(cd "$here/.." && pwd)
 bad=0
 
 copy_repo() { # <dir>; the parts evals/run.sh and scripts/check.sh read, without the 758M docs/
-  cp -R "$root/skills" "$root/evals" "$root/scripts" "$root/references" "$1/"
+  cp -R "$root/skills" "$root/evals" "$root/scripts" "$root/references" "$root/lib" "$1/"
   cp -R "$root/.githooks" "$1/"
   cp "$root/AGENTS.md" "$root/README.md" "$1/"
   mkdir -p "$1/docs" && cp "$root/docs/GIT.md" "$1/docs/"
