@@ -23,6 +23,8 @@ Not for changing behavior, and not while a test is red.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The tests that cover the code. They are the contract; if they are missing,
    write them first and treat that as `libra-build`.
 2. `git log -3 -- <file>` and `git blame` on the lines you intend to delete, to

@@ -21,6 +21,8 @@ Not for a short clear instruction (`libra-start` classifies it), a pure question
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The human's message word for word, including examples, names, numbers, tone
    and every ask. Do not summarize it away before the rewrite.
 2. `docs/PROJECT.md` if it exists: the goal, constraints and

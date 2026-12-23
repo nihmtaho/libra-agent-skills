@@ -23,6 +23,8 @@ or for slicing work into tasks (`libra-planning-and-task-breakdown`).
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md` — module map, commands, features that already exist.
 2. `docs/ideas/<slug>.md` — the options already killed. Do not re-litigate them.
 3. `docs/CONSTRAINTS.md` — the quality bar this spec must not lower. If it is

@@ -22,6 +22,8 @@ Not when the behavior is merely undesigned; that is `libra-spec-driven-developme
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The failing command and its full output, not the summary.
 2. `docs/PROJECT.md` `## Run & verify`, to make sure you are running the
    project's own command and not a guess.

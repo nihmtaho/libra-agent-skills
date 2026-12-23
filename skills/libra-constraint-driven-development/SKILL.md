@@ -23,6 +23,8 @@ nobody will be held to is ceremony.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md` `## Run & verify` — what is checked today, and how.
 2. `docs/CONSTRAINTS.md` if it exists. Extend it; never rewrite a bar the human
    set.

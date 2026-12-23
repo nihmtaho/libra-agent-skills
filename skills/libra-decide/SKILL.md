@@ -23,6 +23,8 @@ Not for reversible choices inside one task; those belong in the commit message.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md` `## Decisions`, so a new ADR does not contradict an old one.
 2. The spec in `docs/specs/` this decision serves.
 3. `docs/adr/` for the highest existing number and the project's ADR convention

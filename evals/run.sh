@@ -569,6 +569,36 @@ skills/libra-start/references/behaviors.md|libra-start
 skills/libra-doubt-driven-development/templates/doubt-prompt.md|libra-doubt-driven-development
 skills/libra-doubt-driven-development/references/cross-model.md|libra-doubt-driven-development
 skills/libra-subagent-driven-development/references/orchestration.md|libra-subagent-driven-development
+skills/libra-api-and-interface-design/references/examples.md|libra-api-and-interface-design
+skills/libra-bootstrap-project/references/examples.md|libra-bootstrap-project
+skills/libra-build/references/examples.md|libra-build
+skills/libra-ci-cd-and-automation/references/examples.md|libra-ci-cd-and-automation
+skills/libra-code-review-and-quality/references/examples.md|libra-code-review-and-quality
+skills/libra-constraint-driven-development/references/examples.md|libra-constraint-driven-development
+skills/libra-context-engineering/references/examples.md|libra-context-engineering
+skills/libra-debugging-and-error-recovery/references/examples.md|libra-debugging-and-error-recovery
+skills/libra-decide/references/examples.md|libra-decide
+skills/libra-documentation-and-adrs/references/examples.md|libra-documentation-and-adrs
+skills/libra-doubt-driven-development/references/examples.md|libra-doubt-driven-development
+skills/libra-failure-guardrails/references/examples.md|libra-failure-guardrails
+skills/libra-frontend-ui-engineering/references/examples.md|libra-frontend-ui-engineering
+skills/libra-git-workflow-and-versioning/references/examples.md|libra-git-workflow-and-versioning
+skills/libra-handling-untrusted-content/references/examples.md|libra-handling-untrusted-content
+skills/libra-idea-refine/references/examples.md|libra-idea-refine
+skills/libra-incremental-implementation/references/examples.md|libra-incremental-implementation
+skills/libra-interview-me/references/examples.md|libra-interview-me
+skills/libra-office-docs/references/examples.md|libra-office-docs
+skills/libra-planning-and-task-breakdown/references/examples.md|libra-planning-and-task-breakdown
+skills/libra-pr-review/references/examples.md|libra-pr-review
+skills/libra-project-status/references/examples.md|libra-project-status
+skills/libra-rewrite-request/references/examples.md|libra-rewrite-request
+skills/libra-ship-and-release/references/examples.md|libra-ship-and-release
+skills/libra-simplify-change/references/examples.md|libra-simplify-change
+skills/libra-source-driven-development/references/examples.md|libra-source-driven-development
+skills/libra-spec-driven-development/references/examples.md|libra-spec-driven-development
+skills/libra-start/references/examples.md|libra-start
+skills/libra-subagent-driven-development/references/examples.md|libra-subagent-driven-development
+skills/libra-test-driven-development/references/examples.md|libra-test-driven-development
 EOF
 for pair in \
   'references/testing.md|Real > Fake > Stub > Mock' \
@@ -599,6 +629,13 @@ for pair in \
   f=${pair%%|*}; needle=${pair#*|}
   grep -qF -- "$needle" "$root/$f" ||
     { echo "FAIL $f: missing anchor '$needle'"; fail=1; }
+done
+
+for f in "$root"/skills/*/references/examples.md; do
+  grep -qx '## Good' "$f" ||
+    { echo "FAIL $f: missing '## Good' example"; fail=1; }
+  grep -qx '## Avoid' "$f" ||
+    { echo "FAIL $f: missing '## Avoid' example"; fail=1; }
 done
 
 # --- the contract suite must be able to fail --------------------------------

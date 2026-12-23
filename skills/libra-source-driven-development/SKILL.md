@@ -20,6 +20,8 @@ Not for the repository's own conventions: read its code, which is the source.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. The installed version: the manifest, the lockfile, the vendored tree. A
    document for another version is a different library.
 2. `docs/PROJECT.md` `## Module map`, so the answer lands where the code is.

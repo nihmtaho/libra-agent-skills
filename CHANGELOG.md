@@ -8,6 +8,11 @@ The Build pass closes through an independent review, closed features delete
 their task file, and the menu resolves every skill.
 
 ### Added
+- Every one of the 30 skills now links `references/examples.md` from
+  `Read first`: one compact `## Good` pattern and one `## Avoid`
+  counterexample, using code snippets for code-facing skills and prompt/reply
+  shapes for non-code skills; `evals/run.sh` requires every examples file and
+  both sections.
 - Lightweight-model tuning: trigger-first routing descriptions for the 30
   skills, one `**Start here:**` imperative line under every skill H1, a
   `--live-gate <run1> <run2> <run3>` option enforcing three consecutive live

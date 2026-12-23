@@ -21,6 +21,8 @@ the bug, not the fix.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 Load in this order and stop when the question is answered:
 1. Plan: `docs/tasks/<feature>.md` `Read first` and `Touches:`, `docs/PROJECT.md`
    `## Module map`, and `AGENTS.md` for rules that outlive one session.

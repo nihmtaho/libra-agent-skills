@@ -21,6 +21,8 @@ a release (`libra-ship-and-release`), or reviewing its content
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md` frontmatter, `docs/GIT.md`, and the existing `.github/`.
 2. `gh auth status`; no `gh` or no auth: say so and stop before promising a
    remote change.

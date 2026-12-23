@@ -19,6 +19,8 @@ Not for continuing work you are already inside; that is `libra-build`.
 
 ## Read first
 
+Read `references/examples.md` when you want a concrete good/avoid example of these steps.
+
 1. `docs/PROJECT.md` — the feature table and `Next`.
 2. The task file in `docs/tasks/` linked from any `in progress` row.
 3. `git log --oneline -10` for what changed most recently.

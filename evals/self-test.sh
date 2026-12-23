@@ -100,6 +100,18 @@ breaks "hook copy drift" \
 breaks "dead skill name in eval data" \
   "sed 's/planning-and-task-breakdown/plan-work/' evals/skills/libra-build/evals.json > x && mv x evals/skills/libra-build/evals.json"
 
+breaks "examples missing Good section" \
+  "sed 's/^## Good$/## Goodness/' skills/libra-test-driven-development/references/examples.md > x && mv x skills/libra-test-driven-development/references/examples.md"
+
+breaks "examples missing Avoid section" \
+  "sed 's/^## Avoid$/## Avoided/' skills/libra-test-driven-development/references/examples.md > x && mv x skills/libra-test-driven-development/references/examples.md"
+
+breaks "examples file missing" \
+  "rm -f skills/libra-test-driven-development/references/examples.md"
+
+breaks "examples not named by skill" \
+  "grep -v 'references/examples.md' skills/libra-test-driven-development/SKILL.md > x && mv x skills/libra-test-driven-development/SKILL.md"
+
 # --- record / regrade: a stored trace is graded by the current rubric ---------
 # Run in a throwaway copy so the real evals/results/ and eval files are untouched.
 t=$(mktemp -d)
