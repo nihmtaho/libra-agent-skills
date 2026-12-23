@@ -1,5 +1,6 @@
-Read `descriptions.txt` and `requests.tsv`. For each request, name the ONE skill
-that should handle it, or `none` when no listed skill should.
+Read `descriptions.txt` and `requests.tsv`. Each row of `requests.tsv` is
+`<id><TAB><request>`. For each request, name the ONE skill that should handle
+it, or `none` when no listed skill should.
 
 Write `answers.tsv` with one line per request, exactly:
 

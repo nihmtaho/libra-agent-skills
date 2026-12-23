@@ -105,7 +105,7 @@ function parseArgs(argv) {
       case "--elapsed-ms": {
         const raw = argv[++i]
         const n = Number(raw)
-        if (!Number.isFinite(n) || n < 0) die(`--elapsed-ms needs a non-negative number, got: ${raw}`)
+        if (!Number.isFinite(n) || n <= 0) die(`--elapsed-ms needs a positive number, got: ${raw}`)
         opts.elapsedMs = n
         break
       }
@@ -468,7 +468,7 @@ function livePrepare(dir) {
   const cases = [...loadBaseCases(), ...loadStressCases()]
   validateCases(cases, router.ids)
   mkdirSync(sandbox, { recursive: true })
-  const requests = cases.map((c) => `${c.id}\t${c.category}\t${c.request}`).join("\n") + "\n"
+  const requests = cases.map((c) => `${c.id}\t${c.request}`).join("\n") + "\n"
   writeFileSync(join(sandbox, "requests.tsv"), requests)
   const descriptions = skills.map((s) => `${s.id}: ${s.description}`).join("\n") + "\n"
   writeFileSync(join(sandbox, "descriptions.txt"), descriptions)
