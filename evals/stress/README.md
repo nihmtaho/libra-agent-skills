@@ -31,9 +31,9 @@ bash evals/stress/run.sh --self-test     # prove the metric and baseline checks 
 
 ## Baseline
 
-`baseline.json` records the quality floors measured on 2026-12-21:
+`baseline.json` records the quality floors measured on 2026-12-23:
 base 89.74%, stress 84.85%, variants 84.03%, top-3 94.87%/87.88%/92.36%,
-30/30 skills with evals, 105 cases, 410 expectations. `--check` fails when any
+30/30 skills with evals, 105 cases, 408 expectations. `--check` fails when any
 number drops. Update it deliberately with `--write-baseline` after an
 intentional change.
 
@@ -69,5 +69,6 @@ ran; `--elapsed-ms` must be positive.
 After three consecutive runs, pass their directories to `--live-gate`.
 The gate requires three distinct real directories, each with `meta.json`
 matching `live-baseline.json`'s model and effort plus an `answers.tsv` above
-every floor; a missing or mismatched `meta.json` or a repeated directory fails.
+every numeric floor; a missing, unreadable or mismatched `meta.json`, an
+invalid baseline or a repeated directory fails.
 Recorded live runs live in `RESULTS.md`.

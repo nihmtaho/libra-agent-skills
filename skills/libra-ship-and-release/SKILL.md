@@ -5,7 +5,7 @@ description: Merge and close a change whose verdict passed, keep the docs true, 
 
 # libra-ship-and-release
 
-**Start here:** Merge only on `PASS <sha>` or already-merged default-branch work; update the changelog, run release gates, then tag and publish per `docs/RELEASE.md`.
+**Start here:** On `PASS <sha>`, verify and merge, then make the docs and changelog true; run release gates, tag and publish only when the human requests a release on the default branch per `docs/RELEASE.md`.
 
 The last gate, and the version after it. Everything before this argued; ship
 checks the argument still holds at the commit being merged, and leaves the

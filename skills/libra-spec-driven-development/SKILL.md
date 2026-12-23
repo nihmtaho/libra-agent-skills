@@ -5,7 +5,7 @@ description: Write the spec before the code — goal, structure, code style, tes
 
 # libra-spec-driven-development
 
-**Start here:** Write `docs/specs/<slug>.md` with Goal, Use cases, Structure, Code style, Test plan, Limits and checkable acceptance before code.
+**Start here:** Write `docs/specs/<slug>.md` with Problem, Use cases, Structure, Code style, Test plan, Out of scope and checkable Acceptance criteria before code.
 
 The spec is the contract the code will be judged against, so it is written before
 the first line of code and it names the checks that will prove it. A spec that
@@ -41,7 +41,7 @@ Read `references/examples.md` when you want a concrete good/avoid example of the
 
 1. Fill the six parts in this order, and stop at the first one you cannot answer
    without guessing:
-   - Goal: the problem and who hurts, in two sentences. No feature names.
+   - Problem: the problem and who hurts, in two sentences. No feature names.
    - Use cases: three things a user does, in the order they do them.
    - Structure: which modules and files change, and what data crosses between
      them. Name the seams; no diagram.
@@ -49,8 +49,8 @@ Read `references/examples.md` when you want a concrete good/avoid example of the
      handling, one existing file to imitate.
    - Test plan: the command that proves it, plus one failure path that must be
      tested.
-   - Limits: what is deliberately not in this version, and what would make this
-     spec wrong. Out of scope is never empty.
+   - Out of scope: what is deliberately not in this version, and what would make
+     this spec wrong. Out of scope is never empty.
 2. Acceptance criteria: one line per use case, checkable by a command or an
    observation. "It works" is not a criterion.
 3. Name the biggest risk and the assumption behind it. If it is untested, say

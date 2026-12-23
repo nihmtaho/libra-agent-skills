@@ -59,8 +59,8 @@ their task file, and the menu resolves every skill.
 - CI gains two jobs from upstream's workflow: the plugin suite also runs on
   macOS, and a smoke job installs the real plugin through `claude plugin
   marketplace add ./` before the install path can rot.
-- `scripts/check-routing-rank.mjs` scores every routing case against all 29
-  skill descriptions with TF-IDF and fails the suite when the rank-1 rate
+- `scripts/check-routing-rank.mjs` scores every routing case against every
+  skill description with TF-IDF and fails the suite when the rank-1 rate
   drops below the checked-in floor of 89%; a flipped case proves the scorer
   can go red on every run.
 - the 80-line skill cap is replaced by a 20-line inline table bound: longer
@@ -72,27 +72,27 @@ their task file, and the menu resolves every skill.
 - the upstream laws one to three lines each in the skills that own them, plus
   per-skill references and templates; `libra-idea-refine/templates/idea.md`
   gains a required `## Not doing` section.
-- `libra-build` closes a task through `libra-verify-work`, an independent
-  `libra-change-review` bound to the head sha, and `libra-ship` on that sha; a
+- `libra-build` closes a task through `libra-code-review-and-quality`, an independent
+  `libra-pr-review` bound to the head sha, and `libra-ship-and-release` on that sha; a
   stale `PASS` does not ship.
-- the routing table lists all 30 skills once with how each is entered; ten
-  routing cases, a coverage guard and a mutation keep a typo or an orphan from
+- the routing table lists every skill once with how each is entered; routing
+  cases, a coverage guard and a mutation keep a typo or an orphan from
   surviving a green suite.
 - four Build disciplines leave evidence: the first red line in the commit body,
   the slice commit and ticked box, the quoted `Touches:` in a subagent dispatch,
   and the guard red on the parent commit.
-- `libra-change-review` checks authorization, secrets and untrusted input;
+- `libra-code-review-and-quality` checks authorization, secrets and untrusted input;
   `libra-incremental-implementation` names expand, backfill, contract and
   rollback for a schema or data migration.
-- closed features delete their task file; `libra-ship` leaves the note
+- closed features delete their task file; `libra-ship-and-release` leaves the note
   `task <slug> — done, file removed` at every removed task link,
   `check-docs.sh` fails on a closed feature that still has or links a task file
-  and on any docs link to a missing task, and `libra-release` and
+  and on any docs link to a missing task, and `libra-ship-and-release` and
   `libra-project-status` report that check without fixing it.
-- a merge through `libra-ship` appends one line to the target project's
+- a merge through `libra-ship-and-release` appends one line to the target project's
   `CHANGELOG.md` under `## [Unreleased]` — `Added` for `feat:`, `Fixed` for
   `fix:`, else `Changed` — creating the file when missing, written before the
-  merge so it lands with it; `libra-release` still owns the version section.
+  merge so it lands with it.
 - `references/agent-first.md` — the six gates a recommended command must pass
   (non-interactive, parseable, explicit exits, deterministic, safe to probe,
   maintained), the `rg`, git, `gh` and analyzer patterns and the preflight,
@@ -106,8 +106,9 @@ their task file, and the menu resolves every skill.
   security checklist gains upload laws (allowlist extension and content type,
   size limit before store, random name outside the web root, serve by id)
   and checkbox items of its own.
-- every reference ends its opening with one line naming the skills that
-  read it, and the two threshold bearers (performance, accessibility) carry
+- every shared reference ends its opening with one line naming the skills that
+  read it, the done checklist names its owning skill, and the two threshold
+  bearers (performance, accessibility) carry
   a `Last reviewed:` date recording when a human last verified their numbers
   — provenance, not a dated claim, decided in
   [ADR-0015](docs/adr/0015-reference-presentation-conventions.md).
@@ -129,12 +130,17 @@ their task file, and the menu resolves every skill.
   changed; three rulesets protect the default branch, `release/**` branches and
   `v*` tags from deletion and force pushes, and every merge into `main` is a
   merge commit titled `Merge #N: <short description>`.
-- `libra-build` is three stages: enter, cook, pass. The duplicate question and
-  spike rules were removed to stay within 80 lines.
+- `libra-build` is three stages: enter, cook, pass; the duplicate question was
+  removed and spike mode stays.
 - `libra-documentation-and-adrs` is named before the review when a change makes a
   document false; `libra-failure-guardrails` follows a class that returned twice.
 
 ### Fixed
+- follow-up review fixes: eval fixtures match their prompts, release fixtures
+  pass `check-docs`, the pre-commit hook catches quoted JSON keys, Start-here
+  lines match their templates and scope, the live gate rejects malformed
+  metadata and invalid baseline floors, and active counts, dates and links are
+  current.
 - `evals/routing/prompt.md` never told the model to answer `none` for the
   out-of-set cases, so the seven negative rows could not be graded in a live
   routing run; the prompt now names `none`, `evals/README.md` states the real

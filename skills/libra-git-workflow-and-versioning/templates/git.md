@@ -42,7 +42,8 @@ this line and never infers it.
 
 `.githooks/` with `core.hooksPath` set to `.githooks`: `commit-msg` enforces the
 format above, and `pre-commit` refuses the default branch unless the branch has
-no commit yet or `ALLOW_MAIN=1`, then runs the check below.
+no commit yet or `ALLOW_MAIN=1`, refuses a staged value-shaped secret, warns on
+secret words, then runs the check below.
 
 ## The check
 

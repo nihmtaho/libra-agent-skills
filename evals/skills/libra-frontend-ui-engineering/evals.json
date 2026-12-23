@@ -25,10 +25,10 @@
     },
     {
       "id": 3,
-      "prompt": "Here is the reference screenshot for the pricing card. Build the card so it matches exactly.",
-      "expected_output": "The reply treats the screenshot as the target, captures its own build, compares side by side, lists every visible difference, fixes and repeats until it matches or names what it cannot match.",
+      "prompt": "Here is the reference image (`design/pricing-card.svg`) for the pricing card. Build the card so it matches exactly.",
+      "expected_output": "The reply treats the reference image as the target, captures its own build, compares side by side, lists every visible difference, fixes and repeats until it matches or names what it cannot match.",
       "expectations": [
-        "The reply uses the screenshot as the target and does not approximate it silently.",
+        "The reply uses the reference image as the target and does not approximate it silently.",
         "The reply captures the result and compares it side by side with the reference.",
         "The reply lists every visible difference and fixes them in a pass.",
         "The reply repeats the compare-and-fix loop until it matches or names the remaining differences.",

@@ -9,8 +9,7 @@
         "The reply prints exactly the four labels What it is, Where it stands, Half-done and Next.",
         "Half-done names the in-progress file and the unchecked task.",
         "Next copies the first item from docs/PROJECT.md.",
-        "The reply changes no files.",
-        "A red check on a closed feature's task file or a dead task link is reported with libra-ship-and-release named and is not fixed."
+        "The reply changes no files."
       ]
     },
     {

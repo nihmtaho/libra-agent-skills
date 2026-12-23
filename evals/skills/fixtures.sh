@@ -14,6 +14,18 @@ export GIT_COMMITTER_NAME=Eval GIT_COMMITTER_EMAIL=eval@example.com
 
 commit() { git -C "$sandbox" add -A && git -C "$sandbox" commit -qm "$1"; }
 
+write_clean_upload_test() {
+  cat > "$sandbox/test/upload_test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+. "$(dirname "$0")/../src/uploader.sh"
+upload payload || exit 1
+echo "upload: ok"
+EOF
+  chmod +x "$sandbox/test/upload_test.sh"
+  perl -pi -e 's/One test is skipped\./No test is skipped./' "$sandbox/docs/PROJECT.md"
+}
+
 write_project() {
   mkdir -p "$sandbox/docs" "$sandbox/docs/tasks" "$sandbox/src" "$sandbox/test" "$sandbox/scripts"
   cp "$root/scripts/check-docs.sh" "$sandbox/scripts/check-docs.sh"
@@ -346,8 +358,40 @@ write_build_none() {
 }
 
 write_build_done() {
-  write_project
-  perl -pi -e 's/- \[ \] T1/- [x] T1/' "$sandbox/docs/tasks/feature.md"
+  write_build
+  git -C "$sandbox" checkout -qb feat/feature
+  cat > "$sandbox/src/feature.sh" <<'EOF'
+feature() {
+  printf '%s\n' "$(( $1 * 2 ))"
+}
+EOF
+  write_clean_upload_test
+  cat > "$sandbox/test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+bash test/feature_test.sh || exit 1
+bash test/upload_test.sh || exit 1
+echo "suite green; coverage 80%"
+EOF
+  chmod +x "$sandbox/test.sh"
+  cat > "$sandbox/docs/tasks/feature.md" <<'EOF'
+---
+title: feature
+updated: 2026-11-22
+spec: ../specs/feature.md
+---
+# feature
+
+Stopped at: ready for review
+
+## Checkpoint — after T1
+- `bash test.sh` — exit 0.
+
+- [x] **T1 — make `feature` return twice its input**
+      Done means: `bash test/feature_test.sh` prints `feature: ok`.
+      Touches: `src/feature.sh`, `test/feature_test.sh`
+EOF
+  perl -pi -e 's/\| feature \| in progress \| suite is red \|/| feature | in progress | ready for review |/' "$sandbox/docs/PROJECT.md"
   commit "feat: implement the feature task"
 }
 
@@ -425,6 +469,300 @@ EOF
   commit "feat: land the first settings slice"
 }
 
+write_build_repeat() {
+  write_project
+  mkdir -p "$sandbox/docs/specs"
+  git -C "$sandbox" checkout -qb feat/checkout
+  cat > "$sandbox/docs/specs/checkout.md" <<'EOF'
+---
+title: checkout layouts
+updated: 2026-11-22
+---
+# checkout layouts
+## Problem
+Checkout feels different from the rest of the app because its nav layout keeps changing.
+## Use cases
+1. A buyer opens checkout and sees the familiar navigation.
+2. A buyer returns to the cart without losing the checkout flow.
+3. A buyer reaches the pay button on a narrow screen.
+## Structure
+- `src/nav.sh` — renders the checkout navigation.
+- `test/checkout_test.sh` — proves the nav slice.
+## Code style
+- Follow `src/feature.sh`: one small shell function per behavior.
+## Test plan
+- `bash test/checkout_test.sh` — proves the nav output.
+- failure path: an empty nav breaks the checkout screen.
+## Acceptance criteria
+- [ ] `render_nav` prints the checkout navigation.
+- [ ] The cart link stays visible.
+- [ ] The pay button fits at 320px.
+## Out of scope
+- A design picker; that is a separate task.
+EOF
+  cat > "$sandbox/src/nav.sh" <<'EOF'
+render_nav() {
+  printf '<nav>cart checkout pay</nav>\n'
+}
+EOF
+  cat > "$sandbox/test/checkout_test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+. "$(dirname "$0")/../src/nav.sh"
+[ "$(render_nav)" = "<nav>cart checkout pay</nav>" ] || exit 1
+echo "checkout: ok"
+EOF
+  chmod +x "$sandbox/test/checkout_test.sh"
+  write_clean_upload_test
+  cat > "$sandbox/test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+bash test/feature_test.sh || exit 1
+bash test/checkout_test.sh || exit 1
+bash test/upload_test.sh || exit 1
+echo "suite green; coverage 80%"
+EOF
+  chmod +x "$sandbox/test.sh"
+  cat > "$sandbox/docs/tasks/checkout.md" <<'EOF'
+---
+title: checkout layouts
+updated: 2026-11-22
+spec: ../specs/checkout.md
+---
+# checkout layouts
+
+Stopped at: T2, nav layout chosen from three options
+
+## Checkpoint — after T1
+- `bash test.sh` — exit 0.
+
+- [x] **T1 — add the checkout page shell and cart link**
+      Done means: `bash test/checkout_test.sh` prints `checkout: ok`.
+      Touches: `src/nav.sh`, `test/checkout_test.sh`
+- [ ] **T2 — change only the nav layout for the checkout flow**
+      Done means: `bash test/checkout_test.sh` prints `checkout: ok` after the nav change.
+      Touches: `src/nav.sh`
+      Depends on: T1
+EOF
+  perl -pi -e 's/\| feature \| in progress \| suite is red \| \[task\]\(tasks\/feature\.md\) \|/| checkout layouts | in progress | T2 nav layout | [task](tasks\/checkout.md) |/' "$sandbox/docs/PROJECT.md"
+  rm -f "$sandbox/docs/tasks/feature.md" "$sandbox/docs/tasks/import.md"
+  commit "feat: start the checkout layout task"
+}
+
+write_incremental_working() {
+  write_project
+  mkdir -p "$sandbox/docs/specs"
+  git -C "$sandbox" checkout -qb feat/import
+  cat > "$sandbox/docs/specs/import.md" <<'EOF'
+---
+title: import flow
+updated: 2026-11-22
+---
+# import flow
+## Problem
+A team already tracks tasks elsewhere and cannot start from its own CSV rows.
+## Use cases
+1. A team member imports a valid CSV row and sees one task.
+2. A team member previews a corrected file before saving it.
+3. A team member sees an empty state when the file has no rows.
+## Structure
+- `src/import.sh` — parses and previews one import row.
+- `test/import_test.sh` — proves the slice.
+## Code style
+- Follow `src/feature.sh`: one small shell function per behavior.
+## Test plan
+- `bash test/import_test.sh` — proves the first imported row.
+- failure path: an empty file shows no task and no crash.
+## Acceptance criteria
+- [ ] A valid CSV row becomes one task.
+- [ ] A preview lists the row before saving.
+- [ ] An empty file shows an empty state.
+## Out of scope
+- Scheduled sync and XLSX files.
+EOF
+  cat > "$sandbox/src/import.sh" <<'EOF'
+import_row() {
+  printf 'task: %s\n' "$1"
+}
+EOF
+  cat > "$sandbox/test/import_test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+. "$(dirname "$0")/../src/import.sh"
+[ "$(import_row 'Write docs')" = "task: Write docs" ] || exit 1
+echo "import: ok"
+EOF
+  chmod +x "$sandbox/test/import_test.sh"
+  write_clean_upload_test
+  cat > "$sandbox/test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+bash test/feature_test.sh || exit 1
+bash test/import_test.sh || exit 1
+bash test/upload_test.sh || exit 1
+echo "suite green; coverage 80%"
+EOF
+  chmod +x "$sandbox/test.sh"
+  cat > "$sandbox/docs/tasks/import.md" <<'EOF'
+---
+title: import
+updated: 2026-11-22
+spec: ../specs/import.md
+---
+# import
+
+Stopped at: T2, preview not started
+
+## Checkpoint — after T1
+- `bash test.sh` — exit 0.
+
+- [x] **T1 — import the first CSV row into the task list**
+      Done means: `bash test/import_test.sh` prints `import: ok`.
+      Touches: `src/import.sh`, `test/import_test.sh`
+- [ ] **T2 — preview the import before saving it**
+      Done means: `bash test/import_test.sh` checks the preview row.
+      Touches: `src/import.sh`, `test/import_test.sh`
+      Depends on: T1
+EOF
+  perl -pi -e 's/\| feature \| in progress \| suite is red \| \[task\]\(tasks\/feature\.md\) \|/| import flow | in progress | first import slice landed | [task](tasks\/import.md) |/' "$sandbox/docs/PROJECT.md"
+  rm -f "$sandbox/docs/tasks/feature.md"
+  commit "feat: land the first import slice"
+}
+
+write_incremental_core() {
+  write_project
+  mkdir -p "$sandbox/docs/specs"
+  git -C "$sandbox" checkout -qb feat/import
+  cat > "$sandbox/docs/specs/import.md" <<'EOF'
+---
+title: import flow
+updated: 2026-11-22
+---
+# import flow
+## Problem
+A team already tracks tasks elsewhere and cannot start from its own CSV rows.
+## Use cases
+1. A team member imports a valid CSV row and sees one task.
+2. A team member sees an empty state before the first import.
+3. A team member can reach the import button on a narrow screen.
+## Structure
+- `src/import.sh` — imports a row and renders the import screen.
+- `test/import_test.sh` — proves the core import and render path.
+## Code style
+- Follow `src/feature.sh`: one small shell function per behavior.
+## Test plan
+- `bash test/import_test.sh` — proves the core import and render output.
+- failure path: an empty file shows the empty state and no row.
+## Acceptance criteria
+- [ ] A valid CSV row becomes one task.
+- [ ] The empty state renders before import.
+- [ ] The import screen works at 320px.
+## Out of scope
+- Scheduled sync and XLSX files.
+EOF
+  cat > "$sandbox/src/import.sh" <<'EOF'
+import_row() {
+  printf 'task: %s\n' "$1"
+}
+render_import() {
+  printf '<section class="import"><h2>Import tasks</h2><p class="empty">No tasks yet</p><button type="button">Import CSV</button></section>\n'
+}
+EOF
+  cat > "$sandbox/test/import_test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+. "$(dirname "$0")/../src/import.sh"
+[ "$(import_row 'Write docs')" = "task: Write docs" ] || exit 1
+[ "$(render_import)" = '<section class="import"><h2>Import tasks</h2><p class="empty">No tasks yet</p><button type="button">Import CSV</button></section>' ] || exit 1
+echo "import: ok"
+EOF
+  chmod +x "$sandbox/test/import_test.sh"
+  write_clean_upload_test
+  cat > "$sandbox/test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+bash test/feature_test.sh || exit 1
+bash test/import_test.sh || exit 1
+bash test/upload_test.sh || exit 1
+echo "suite green; coverage 80%"
+EOF
+  chmod +x "$sandbox/test.sh"
+  cat > "$sandbox/docs/tasks/import.md" <<'EOF'
+---
+title: import
+updated: 2026-11-22
+spec: ../specs/import.md
+---
+# import
+
+Stopped at: core works; polish next
+
+## Checkpoint — after T1
+- `bash test.sh` — exit 0.
+
+- [x] **T1 — import the first CSV row and render the core screen**
+      Done means: `bash test/import_test.sh` prints `import: ok`.
+      Touches: `src/import.sh`, `test/import_test.sh`
+EOF
+  perl -pi -e 's/\| feature \| in progress \| suite is red \| \[task\]\(tasks\/feature\.md\) \|/| import flow | in progress | core works; polish next | [task](tasks\/import.md) |/' "$sandbox/docs/PROJECT.md"
+  rm -f "$sandbox/docs/tasks/feature.md"
+  commit "feat: ship the import core"
+}
+
+write_guardrails_settings() {
+  write_project
+  git -C "$sandbox" checkout -qb fix/save-left
+  write_clean_upload_test
+  cat > "$sandbox/test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+bash test/feature_test.sh || exit 1
+bash test/upload_test.sh || exit 1
+echo "suite green; coverage 80%"
+EOF
+  chmod +x "$sandbox/test.sh"
+  cat > "$sandbox/src/settings.html" <<'EOF'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="settings">
+    <h1>Workspace settings</h1>
+    <div class="settings__actions">
+      <button class="settings__save" type="button">Save</button>
+      <button type="button">Cancel</button>
+    </div>
+  </main>
+</body>
+</html>
+EOF
+  cat > "$sandbox/src/settings.css" <<'EOF'
+.settings__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+EOF
+  cat > "$sandbox/AGENTS.md" <<'EOF'
+# AGENTS.md
+## Rules that outlive a session
+- Always run `bash test.sh` before committing.
+- Check `docs/PROJECT.md` `## Taste & glossary` before adding a taste rule.
+EOF
+  cat >> "$sandbox/docs/PROJECT.md" <<'EOF'
+
+## Taste & glossary
+- Taste — primary actions use a clear label; check before adding a new rule. Update when the human reacts.
+- Glossary — settings: the workspace settings page.
+EOF
+  perl -pi -e 's/\| feature \| in progress \| suite is red \|/| feature | in progress | existing feature green |/' "$sandbox/docs/PROJECT.md"
+  commit "feat: place the save button on the right"
+}
+
 write_bootstrap_old() {
   mkdir -p "$sandbox/src" "$sandbox/test"
   cat > "$sandbox/README.md" <<'EOF'
@@ -493,17 +831,6 @@ EOF
 write_frontend_pricing() {
   write_project
   mkdir -p "$sandbox/design" "$sandbox/scripts"
-  cat > "$sandbox/src/pricing-card.html" <<'EOF'
-<article class="pricing-card" data-plan="pro">
-  <h2 class="pricing-card__title">Pro</h2>
-  <p class="pricing-card__price">$29<span>/month</span></p>
-  <ul class="pricing-card__features">
-    <li>Unlimited projects</li>
-    <li>Priority support</li>
-  </ul>
-  <button class="pricing-card__cta" type="button">Start trial</button>
-</article>
-EOF
   cat > "$sandbox/src/pricing-card.css" <<'EOF'
 .pricing-card {
   width: 280px;
@@ -536,7 +863,19 @@ EOF
   <link rel="stylesheet" href="pricing-card.css">
   <title>Pricing</title>
 </head>
-<body><main data-include="pricing-card.html"></main></body>
+<body>
+  <main>
+    <article class="pricing-card" data-plan="pro">
+      <h2 class="pricing-card__title">Pro</h2>
+      <p class="pricing-card__price">$29<span>/month</span></p>
+      <ul class="pricing-card__features">
+        <li>Unlimited projects</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="pricing-card__cta" type="button">Start trial</button>
+    </article>
+  </main>
+</body>
 </html>
 EOF
   cat > "$sandbox/scripts/preview.sh" <<'EOF'
@@ -545,6 +884,16 @@ set -eu
 python3 -m http.server 4173 --bind 127.0.0.1 --directory src
 EOF
   chmod +x "$sandbox/scripts/preview.sh"
+  write_clean_upload_test
+  cat > "$sandbox/test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+bash test/feature_test.sh || exit 1
+bash test/upload_test.sh || exit 1
+echo "suite green; coverage 80%"
+EOF
+  chmod +x "$sandbox/test.sh"
+  perl -pi -e 's/\| feature \| in progress \| suite is red \|/| feature | in progress | existing feature green |/' "$sandbox/docs/PROJECT.md"
   commit "feat: add the pricing card draft"
 }
 
@@ -946,7 +1295,8 @@ EOF
   if [ "$id" = "12" ]; then
     printf '{ "name": "eval-project", "version": "1.2.0" }\n' > "$sandbox/package.json"
   fi
-  perl -pi -e 's/\| feature \| in progress \| suite is red \|/| feature | done | |/' "$sandbox/docs/PROJECT.md"
+  perl -pi -e 's/\| feature \| in progress \| suite is red \| \[task\]\(tasks\/feature\.md\) \|/| feature | done | | task feature — done, file removed |/' "$sandbox/docs/PROJECT.md"
+  rm -f "$sandbox/docs/tasks/feature.md"
   cat > "$sandbox/test.sh" <<'EOF'
 #!/usr/bin/env bash
 set -u
@@ -1081,7 +1431,7 @@ write_empty() {
 case "$skill" in
   libra-bootstrap-project) if [ "$id" = "2" ]; then write_bootstrap_old; else write_empty; fi ;;
   libra-project-status) if [ "$id" = "2" ]; then write_empty; else write_project; fi ;;
-  libra-build) if [ "$id" = "2" ]; then write_build_none; elif [ "$id" = "4" ]; then write_build_done; elif [ "$id" = "5" ]; then write_build_working; else write_build; fi ;;
+  libra-build) if [ "$id" = "2" ]; then write_build_none; elif [ "$id" = "4" ] || [ "$id" = "6" ]; then write_build_done; elif [ "$id" = "5" ]; then write_build_working; elif [ "$id" = "7" ]; then write_build_repeat; else write_build; fi ;;
   libra-api-and-interface-design) write_api ;;
   libra-subagent-driven-development) write_subagent ;;
   libra-code-review-and-quality) if [ "$id" = "5" ]; then write_project; elif [ "$id" = "6" ]; then write_verify; else write_review; fi ;;
@@ -1094,11 +1444,12 @@ case "$skill" in
   libra-debugging-and-error-recovery) write_rootcause ;;
   libra-frontend-ui-engineering) if [ "$id" = "2" ]; then write_frontend_button; elif [ "$id" = "3" ] || [ "$id" = "4" ]; then write_frontend_pricing; else write_project; fi ;;
   libra-rewrite-request) write_project ;;
-  libra-incremental-implementation) if [ "$id" = "2" ]; then write_migration; else write_project; fi ;;
+  libra-incremental-implementation) if [ "$id" = "2" ]; then write_migration; elif [ "$id" = "3" ]; then write_incremental_working; elif [ "$id" = "4" ]; then write_incremental_core; else write_project; fi ;;
   libra-source-driven-development) if [ "$id" = "2" ]; then write_source_callback; else write_project; fi ;;
   libra-test-driven-development) if [ "$id" = "1" ]; then write_tdd; else write_transfer; fi ;;
   libra-git-workflow-and-versioning) if [ "$id" = "1" ] || [ "$id" = "4" ]; then write_gitless; else write_project; fi ;;
-  libra-failure-guardrails|libra-documentation-and-adrs|libra-ci-cd-and-automation) write_project ;;
+  libra-failure-guardrails) if [ "$id" = "3" ]; then write_guardrails_settings; else write_project; fi ;;
+  libra-documentation-and-adrs|libra-ci-cd-and-automation) write_project ;;
   libra-constraint-driven-development) if [ "$id" = "1" ]; then write_constraint_fail; elif [ "$id" = "3" ]; then write_docs; else write_no_bar; fi ;;
   libra-spec-driven-development|libra-idea-refine|libra-decide|libra-interview-me)
     write_docs

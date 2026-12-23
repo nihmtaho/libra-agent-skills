@@ -19,7 +19,7 @@ if git rev-parse --verify --quiet HEAD >/dev/null; then
   esac
 fi
 
-value_re="(password|secret|api_key|token)[[:space:]]*[:=][[:space:]]*[\"'][^\"']{8,}[\"']"
+value_re="[\"']?(password|secret|api_key|token)[\"']?[[:space:]]*[:=][[:space:]]*[\"'][^\"']{8,}[\"']"
 known_re='AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
 word_re='password|secret|api_key|token'
 value_files=""

@@ -125,20 +125,42 @@ for d in "$root"/skills/*/; do
     { echo "FAIL routing: no route targets $name"; fail=1; }
 done
 
-# The negative cases in cases.tsv must stay present and match nothing.
+# The negative cases in cases.tsv must stay present, match their domain terms
+# and match no description, case-insensitively.
+negative_patterns=(
+  'OWASP|Threat-model|threat model|security audit|hardening'
+  'distributed tracing|runbooks|on-call|observability'
+  'Core Web Vitals|Lighthouse|performance budget'
+  'screen-reader|axe audit|WCAG|accessibility audit'
+  'real browser|network trace|DevTools|headless browser'
+  'staged rollout|canary|error-budget|progressive rollout'
+  'Sunset|deprecation|migration guide|migrate consumers'
+)
 neg_cases=$(awk -F'\t' '$3 == "none" { n++ } END { print n + 0 }' "$root/evals/routing/cases.tsv")
 [ "$neg_cases" -ge 7 ] ||
   { echo "FAIL routing: cases.tsv has $neg_cases none rows, need 7"; fail=1; }
+neg_index=0
 while IFS=$'\t' read -r id req want; do
   [ "$want" = none ] || continue
+  if [ "$neg_index" -ge "${#negative_patterns[@]}" ]; then
+    echo "FAIL routing $id: no out-of-set domain pattern for this none row"
+    fail=1
+    continue
+  fi
+  pattern=${negative_patterns[$neg_index]}
+  neg_index=$((neg_index + 1))
+  printf '%s\n' "$req" | grep -qiE -- "$pattern" ||
+    { echo "FAIL routing $id: none prompt matches no domain pattern"; fail=1; }
   hits=""
   for d in "$root"/skills/*/; do
     name=$(basename "$d")
-    desc_of "$name" | grep -qF -- "$req" && hits="$hits $name"
+    desc_of "$name" | grep -qiE -- "$pattern" && hits="$hits $name"
   done
   [ -z "$hits" ] ||
-    { echo "FAIL routing $id: none prompt matched:$hits"; fail=1; }
+    { echo "FAIL routing $id: an out-of-set domain matched:$hits"; fail=1; }
 done < "$root/evals/routing/cases.tsv"
+[ "$neg_index" -eq "${#negative_patterns[@]}" ] ||
+  { echo "FAIL routing: only $neg_index of ${#negative_patterns[@]} out-of-set patterns have none rows"; fail=1; }
 
 # The routing eval README states the set size; a new row or a removed one must
 # update the doc, or the doc lies about the eval it describes.

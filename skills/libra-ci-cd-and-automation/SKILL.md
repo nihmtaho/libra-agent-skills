@@ -5,7 +5,7 @@ description: Write the project's GitHub issues, pull requests and Actions so the
 
 # libra-ci-cd-and-automation
 
-**Start here:** Write `docs/GITHUB.md` and the Actions workflow for the project's issues, PRs, CI checks and release steps.
+**Start here:** Write `docs/GITHUB.md` and the Actions workflow for the project's issues, PRs and CI checks only; release, deploy and rollout stay out of scope.
 
 GitHub is three surfaces with one policy each: issues say what is being done,
 pull requests carry the evidence, Actions run the gate. This skill writes the

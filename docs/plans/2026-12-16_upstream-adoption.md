@@ -133,7 +133,7 @@ holding the judgment, `libra-pr-review` holding the gate, and the set at 29.
 <a id="task-4"></a>
 ### Task 4: Routing truth - the beyond-the-set rows and negative cases
 
-**Interfaces:** Consumes: the 28-skill routing table. Produces: the `Beyond the set` section,
+**Interfaces:** Consumes: the 29-skill routing table. Produces: the `Beyond the set` section,
 negative routing cases, and a mutation that proves they can fail.
 
 1. Add the `Beyond the set` section to `skills/libra-start/references/routing.md`: seven rows
@@ -198,7 +198,8 @@ shared checklists, and the closed record.
    design-quality and accessibility-audit; add the spec-delta template and the not-doing section
    to the idea template.
 2. Fill the root `references/` with the shared checklists (code review, testing, security,
-   performance, accessibility, observability) and sync them into every skill that reads one.
+   performance, accessibility), leaving observability as an out-of-set routing domain, and sync
+   them into every skill that reads one.
 3. Add an eval case for each new reference a routing row points at.
 4. Update `CHANGELOG.md` under `Unreleased` and the `docs/PROJECT.md` rows; run
    `bash scripts/test.sh` and `bash evals/skills/run.sh --inventory`.

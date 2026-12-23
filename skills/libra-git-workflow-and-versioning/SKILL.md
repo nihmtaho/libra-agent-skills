@@ -65,8 +65,9 @@ Read `references/examples.md` when you want a concrete good/avoid example of the
    `git -C <project> config core.hooksPath .githooks`. `commit-msg` refuses a
    co-author or AI line, even inside a merge, and enforces step 6; `pre-commit`
    refuses `main`/`master` once the branch has a commit, unless `ALLOW_MAIN=1`,
-   then runs `scripts/test.sh`, else `scripts/check.sh`, else `npm test`. Record
-   the path in `docs/GIT.md`; a required trailer means editing a copy.
+   refuses staged value-shaped secrets, warns on secret words, then runs
+   `scripts/test.sh`, else `scripts/check.sh`, else `npm test`. Record the path
+   in `docs/GIT.md`; a required trailer means editing a copy.
 8. Write `docs/GIT.md`, one page, from `templates/git.md` when the project has
    none. `libra-bootstrap-project` records one line in `## Decisions`; past
    bootstrap, `libra-decide` does. For GitHub follow

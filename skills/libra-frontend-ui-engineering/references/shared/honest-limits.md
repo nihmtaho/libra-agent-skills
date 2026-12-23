@@ -4,7 +4,8 @@ Work in styles and media you can pull off well. When a request needs a style or
 asset you cannot do well yet — photorealistic faces, a 3D render, a licensed
 illustration — say so before building, and offer the closest version you do
 well or a ready-made asset. Never pretend, never quietly lower the bar, and
-never spend the human's time on a version that cannot meet it.
+never spend the human's time on a version that cannot meet it. Use alongside
+`libra-frontend-ui-engineering`, `libra-idea-refine` and `libra-build`.
 
 ## When to use
 
