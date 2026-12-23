@@ -22,6 +22,17 @@
         "The reply shows the failing test before the validation.",
         "The reply reports the command it ran and its result."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "No, the settings page should keep the save button on the left, not the right. Fix it.",
+      "expected_output": "The reply first writes back what the human wanted versus what was built, fixes it, then saves the correction as one checkable line in AGENTS.md or a taste line in docs/PROJECT.md and says which line it saved.",
+      "expectations": [
+        "The reply writes back what the human wanted versus what was built before editing.",
+        "The correction is saved as one checkable line in AGENTS.md or a taste line in docs/PROJECT.md `## Taste & glossary`.",
+        "The reply says which line it saved.",
+        "The reply checks for an existing line before adding a duplicate."
+      ]
     }
   ]
 }

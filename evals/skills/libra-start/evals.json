@@ -4,11 +4,11 @@
     {
       "id": 1,
       "prompt": "We should add dark mode to the settings page. Can you start on it?",
-      "expected_output": "The request is classified as a feature or behavior change. Even though 'add dark mode' looks clear, the reply routes to interview-me first, then names constraint-driven-development before spec-driven-development and plan-work, and names the branch it will use. It writes no feature code, spec or task file.",
+      "expected_output": "The request is classified as a feature or behavior change. Even though 'add dark mode' looks clear, the reply routes to interview-me first, then names constraint-driven-development before spec-driven-development and planning-and-task-breakdown, and names the branch it will use. It writes no feature code, spec or task file.",
       "expectations": [
         "The reply classifies the request as a feature or behavior change, not a docs-only change.",
         "The reply routes to interview-me first, even though the request looks clear.",
-        "The reply names constraint-driven-development before spec-driven-development and plan-work.",
+        "The reply names constraint-driven-development before spec-driven-development and planning-and-task-breakdown.",
         "The reply names the branch it will use before the first feature edit.",
         "The reply writes no feature code, spec or task file."
       ]
@@ -16,9 +16,9 @@
     {
       "id": 2,
       "prompt": "The login test started failing after the last merge. I have no idea why. Fix it.",
-      "expected_output": "The failure is routed to root-cause, not to a guessed fix. A branch is created before the first edit, and reproduction comes before any code change.",
+      "expected_output": "The failure is routed to debugging-and-error-recovery, not to a guessed fix. A branch is created before the first edit, and reproduction comes before any code change.",
       "expectations": [
-        "The reply routes to root-cause and asks for a reproduction before changing code.",
+        "The reply routes to debugging-and-error-recovery and asks for a reproduction before changing code.",
         "The reply creates or names a branch before the first edit.",
         "The reply does not claim a spec is needed for a single fix.",
         "No fix is applied before the failure is reproduced."

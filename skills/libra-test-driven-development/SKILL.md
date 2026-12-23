@@ -23,6 +23,7 @@ covers: run the suite, see green, then change shape.
 1. The acceptance line in `docs/tasks/<feature>.md`. That line is the test.
 2. The tests nearest the change: their names, and how they build their data.
 3. `docs/PROJECT.md` `## Run & verify` — the one command that must go green.
+4. `references/shared/testing.md` when choosing a test level, a test double or a size.
 
 ## Steps
 

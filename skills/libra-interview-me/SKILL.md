@@ -30,7 +30,9 @@ line is already written (`libra-build`).
 1. Write the one sentence you think they want, in your own words, and ask them to
    correct it. That is question zero; it costs a turn and saves five.
 2. Ask one question at a time. Never a list, never "and also": a list gets one
-   answer for five questions.
+   answer for five questions. Every question carries a one-line guess with its
+   reason (`GUESS: ... — because ...`): a wrong guess gets a faster answer than a
+   right one.
 3. Ask the question whose answer changes the most. Order: who is hurt, what they
    do today, what would prove it worked, what must not change, what the budget is
    (time, money, people).
@@ -58,3 +60,5 @@ comes after the bar. `libra-decide` takes a choice between options.
 Stop when an answer would change scope and only the human can give it, when the
 question is really a decision (hand it to `libra-decide`), or at the eight-question cap.
 Never fill a missing answer with a plausible one.
+Only an explicit yes closes the interview; "whatever you think" is delegation —
+re-ask with exactly two concrete options.

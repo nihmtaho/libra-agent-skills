@@ -126,7 +126,6 @@ existing `scripts/check-docs.sh`: keep the project's file and say so in one line
 
 ## Open questions
 
-- `libra-bootstrap-project` is at its 80-line limit: the next change there must replace
-  existing words, not add lines. If nothing can be
-  trimmed without losing a rule, the copy step moves into the `project`
-  template's comments instead and this spec is corrected first.
+- None. Resolved by ADR-0013: the 80-line cap is gone; prose length is free, and a
+  table or fenced block over 20 lines moves to `references/`, so
+  `libra-bootstrap-project` no longer faces a line budget.

@@ -1,6 +1,6 @@
 ---
 title: The Build phase becomes eight skills behind one dispatcher
-updated: 2026-11-18
+updated: 2026-12-16
 ---
 
 # The Build phase becomes eight skills behind one dispatcher
@@ -13,9 +13,10 @@ and a reader cannot point at the rule they broke.
 
 Splitting them is not free. Three mechanical constraints decide the shape:
 
-- `scripts/check.sh` requires ≤80 lines, five exact headings, a `description`
-  with "Use when" and no ": ", and a `## Write` naming `docs/` plus
-  `check-docs.sh` — or the word `none`.
+- `scripts/check.sh` requires five exact headings, a `description` with
+  "Use when" and no ": ", and a `## Write` naming `docs/` plus `check-docs.sh`
+  — or the word `none`; prose length is free, and a table or fenced block over
+  20 lines must live in `references/`.
 - `scripts/test-routing.sh` requires a typed request to match **exactly one**
   description, so eight overlapping descriptions turn routing into a coin flip.
 - `evals/run.sh` enforces one owner per artifact. Two skills naming
@@ -125,8 +126,8 @@ without a test as unfinished.
 
 - `using-libra` keeps its three Build rows (`build`, `debug`, `office-docs`) and
   gains one sentence: within Build, `build` names the order of the eight skills it
-  dispatches. The file is 79 of 80 lines; adding eight rows makes it 85 and fails
-  `check.sh`, and deleting rows to fit would be the "delete a heading to make
+  dispatches. The file was at the old 80-line cap; adding eight rows would have
+  failed the former `check.sh`, and deleting rows to fit would be the "delete a heading to make
   `check.sh` pass" that `docs/CONSTRAINTS.md` forbids. Routing is by phase, and
   the Build entry point is `build`.
 - The branch and commit rules move with the commit: the
@@ -164,8 +165,9 @@ without a test as unfinished.
 - [x] `bash scripts/test-routing.sh` passes with the eight new names and fails
       when two of them are given the same trigger words; `verify`/`doubt` and
       `review`/`incremental` each have a case that separates them.
-- [x] Every new skill is ≤80 lines with the five headings, and `## Write` is
-      either a `docs/` path with `check-docs.sh` or the word `none`.
+- [x] Every new skill has the five headings and `## Write` names either a `docs/`
+      path with `check-docs.sh` or the word `none`; prose length is free and a
+      table or fenced block over 20 lines moves to `references/`.
 - [x] No skill outside the eight, `build` and `using-libra` gains or loses a
       rule. The one fixture retargeted, `scripts/test-check-docs.sh`'s check-line
       case, moved from `build` to `incremental-implementation` because that is
@@ -177,8 +179,8 @@ without a test as unfinished.
   already known when the Define skills shipped, and this change widens the
   surface it applies to. No live run is budgeted for the eight here.
 - `frontend-ui-engineering`, `api-and-interface-design` and
-  `context-engineering` are the three whose subject matter does not fit 80 lines
-  without dropping something. The builder may cut their coverage and must say
+  `context-engineering` are the three with the most subject matter. The builder
+  may cut their coverage and must say
   what was cut, in the skill's own `## Stop`. `context-engineering` points at
   `bootstrap-project` for creating `docs/PROJECT.md`; it refreshes two sections,
   it does not build the file.
@@ -201,7 +203,7 @@ the branch rule, and which skills may cut coverage.
   separate on purpose: one is about *when* the test is written, the other about
   *how much* lands in one commit. Option 3-b was offered and declined.
 - Porting superpowers' skill text. The names overlap; the content is ours, sized
-  to this set's five headings and 80-line cap.
+  to this set's five headings and contract.
 - Any change to `debug`, `office-docs`, `verify`, `review`, `simplify`, `ship`,
   `release`, or the four Define skills.
 - A live eval run for the eight new skills; `evals/README.md` already carries the

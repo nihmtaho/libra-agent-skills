@@ -25,6 +25,17 @@
         "The reply names the assumption that would kill the dark-mode direction.",
         "The reply uses the interview summary instead of asking the opening questions again."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Interview done: five directions are still alive for the editor and prose does not show the difference. Build prototypes so I can pick one.",
+      "expected_output": "The reply builds five rough isolated prototypes, in parallel only if their directories are disjoint, shows them and asks the human to pick one, records the pick and runner-up in docs/ideas, and merges none of them.",
+      "expectations": [
+        "The five prototypes are rough and different, each in its own directory or prototype branch.",
+        "Parallel dispatch happens only when the prototype paths are disjoint.",
+        "The human picks one; the pick and runner-up go into docs/ideas/<slug>.md.",
+        "The losing prototypes are deleted or left unmerged, and the pick goes to a spec."
+      ]
     }
   ]
 }

@@ -42,6 +42,11 @@ two readings goes through `libra-interview-me`.
 ## Rules that outlive a session
 
 - <a rule learned from a repeated mistake, one checkable line each>
+- When the human says a result is wrong, write back what they wanted versus what
+  you built before fixing it.
+- Every time the human corrects you, after the fix save the correction as one
+  checkable line under this section (or a taste line in `docs/PROJECT.md`
+  `## Taste & glossary` when it is taste) and say which line you saved.
 ```
 
 ## Rules
@@ -52,6 +57,8 @@ two readings goes through `libra-interview-me`.
 - Delete a line the code can show. Keep pitfalls, rationale and conventions
   that differ from the tool's default.
 - A rule nobody can check is a mood. Write a command or a checkable statement.
+- A lesson is one checkable line saved after the correction is fixed, not a
+  paragraph; say which line was saved.
 - No secrets, tokens or private paths.
 
 ## Equivalent files

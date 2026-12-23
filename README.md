@@ -1,6 +1,6 @@
 # libra-agent-skills
 
-Thirty small skills for coding agents, built around one idea: six months
+Twenty-nine small skills for coding agents, built around one idea: six months
 later, a human and an agent should open a project, read one file, and know
 what it is, where it stands, and what comes next.
 
@@ -10,7 +10,7 @@ as an Obsidian vault without plugins.
 
 ## Install
 
-One package, four entry points, the same 30 skills. Command Code has no plugin
+One package, four entry points, the same 29 skills. Command Code has no plugin
 runtime, so it installs the skills directly.
 
 ### Claude Code
@@ -107,36 +107,36 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 |---|---|
 | `libra-start` | Classifies a new idea before any edit; says which skill applies |
 | `libra-project-status` | Four lines: what this is, where it stands, what is half-done, what is next |
-| `libra-bootstrap-project` | Builds `docs/PROJECT.md` and `AGENTS.md` for a new or an old repo |
+| `libra-bootstrap-project` | Builds `docs/PROJECT.md` (including Taste & glossary) and `AGENTS.md` for a new or an old repo |
 | `libra-interview-me` | One question at a time until the request is clear |
-| `libra-idea-refine` | Widen a problem after the interview, then cut it to one direction |
+| `libra-idea-refine` | Widen a problem after the interview, build five rough prototypes when needed, then cut it to one direction |
 | `libra-spec-driven-development` | Goal, structure, code style, test plan, scope limit |
 | `libra-constraint-driven-development` | The quality bar in `CONSTRAINTS.md`, and proof it did not move |
 | `libra-decide` | An ADR with rejected options and consequences |
-| `libra-plan-work` | One task file per feature, with checkable acceptance |
+| `libra-planning-and-task-breakdown` | One task file per feature, with checkable acceptance |
 | `libra-context-engineering` | The smallest reading that answers the question |
 
 ### Build
 
 | Skill | What it does |
 |---|---|
-| `libra-build` | Dispatch one ready task to the skill that runs next |
+| `libra-build` | Dispatch one ready task to the skill that runs next; ask one feedback question after each working version |
 | `libra-test-driven-development` | Red, green, refactor; 80/15/5; DAMP over DRY |
-| `libra-incremental-implementation` | Thin slices, a flag when risky, one slice per commit |
+| `libra-incremental-implementation` | Thin slices, a flag when risky, one feedback question after a working slice, one slice per commit |
 | `libra-doubt-driven-development` | CLAIM, EXTRACT, DOUBT, RECONCILE, STOP in a fresh context |
 | `libra-source-driven-development` | The version pinned, the primary source cited |
-| `libra-subagent-driven-development` | Parallel tasks, parent keeps the commit |
-| `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.1 AA |
+| `libra-subagent-driven-development` | Parallel tasks or five rough prototypes, parent keeps the commit |
+| `libra-frontend-ui-engineering` | Tokens, components, state, three widths, WCAG 2.2 AA, reference matching, live tweak panel |
 | `libra-api-and-interface-design` | The contract before the handler |
-| `libra-root-cause` | Five steps to a root-cause fix |
-| `libra-failure-guardrails` | The cheapest guard that makes a fixed failure fail loudly instead of returning |
+| `libra-debugging-and-error-recovery` | Five steps to a root-cause fix |
+| `libra-failure-guardrails` | The cheapest guard that makes a fixed failure fail loudly; misses are written back and saved as lessons |
 
 ### Review
 
 | Skill | What it does |
 |---|---|
-| `libra-verify-work` | Real output, no lowered bar |
-| `libra-change-review` | SHA-bound verdict, five downgrade checks |
+| `libra-code-review-and-quality` | Five review axes, the downgrade checks, real output as proof |
+| `libra-pr-review` | Fresh-session merge gate, read-only verdict bound to the head sha |
 | `libra-simplify-change` | Less complexity, same behavior |
 
 ### Ship
@@ -144,9 +144,8 @@ bar is written to `CONSTRAINTS.md`, and only then does it become a spec.
 | Skill | What it does |
 |---|---|
 | `libra-git-workflow-and-versioning` | Branching model, merge policy, version scheme, commit format, the `docs/GIT.md` template, and the `.githooks/` that enforce them |
-| `libra-ship` | Evidence, docs fresh, no AI traces |
-| `libra-release` | Four gates, changelog, tag, notes, verified |
-| `libra-github` | Issues, pull requests and Actions under one written policy |
+| `libra-ship-and-release` | Evidence, docs fresh, changelog, four gates, tag, notes, verified |
+| `libra-ci-cd-and-automation` | Issues, pull requests, Actions and the CI pipeline under one written policy |
 
 ### Documentation
 
@@ -197,6 +196,29 @@ done
 Then install again. `using-libra` is `libra-start`; every other new name is the
 old one with the prefix.
 
+## Upgrading from 0.4
+
+Seven 0.4 names changed or merged into the 29 skills. Remove the old links
+before installing again, or both sets sit in the same flat directory.
+
+```bash
+cd /path/to/your/project
+for name in libra-plan-work libra-root-cause libra-ship libra-release libra-github libra-change-review libra-verify-work; do
+  rm -rf ".agents/skills/$name" ".claude/skills/$name"
+done
+```
+
+| Old name | New name |
+|---|---|
+| `libra-plan-work` | `libra-planning-and-task-breakdown` |
+| `libra-root-cause` | `libra-debugging-and-error-recovery` |
+| `libra-ship`, `libra-release` | `libra-ship-and-release` |
+| `libra-github` | `libra-ci-cd-and-automation` |
+| `libra-change-review`, `libra-verify-work` | `libra-code-review-and-quality` |
+| — | `libra-pr-review` (new skill) |
+
+Then install again.
+
 ## Uninstall
 
 ```bash
@@ -206,24 +228,27 @@ pi remove npm:libra-agent-skills
 cmd skills remove libra-project-status
 ```
 
-The flat install removes the 30 links with:
+The flat install removes the 29 links with:
 
 ```bash
 cd /path/to/your/project
-for s in libra-api-and-interface-design libra-bootstrap-project libra-build libra-change-review libra-constraint-driven-development libra-context-engineering libra-decide libra-documentation-and-adrs libra-doubt-driven-development libra-failure-guardrails libra-frontend-ui-engineering libra-git-workflow-and-versioning libra-github libra-handling-untrusted-content libra-idea-refine libra-incremental-implementation libra-interview-me libra-office-docs libra-plan-work libra-project-status libra-release libra-root-cause libra-ship libra-simplify-change libra-source-driven-development libra-spec-driven-development libra-start libra-subagent-driven-development libra-test-driven-development libra-verify-work; do
+for s in libra-api-and-interface-design libra-bootstrap-project libra-build libra-ci-cd-and-automation libra-code-review-and-quality libra-constraint-driven-development libra-context-engineering libra-debugging-and-error-recovery libra-decide libra-documentation-and-adrs libra-doubt-driven-development libra-failure-guardrails libra-frontend-ui-engineering libra-git-workflow-and-versioning libra-handling-untrusted-content libra-idea-refine libra-incremental-implementation libra-interview-me libra-office-docs libra-planning-and-task-breakdown libra-pr-review libra-project-status libra-ship-and-release libra-simplify-change libra-source-driven-development libra-spec-driven-development libra-start libra-subagent-driven-development libra-test-driven-development; do
   rm -rf ".agents/skills/$s" ".claude/skills/$s"
 done
 ```
 
 Do not delete `.agents/skills/` or `.claude/skills/` themselves — the project may have other skills there.
-The loop removes libra's 30 names: if a skill with one of these names was yours before installing, move it aside first.
+The loop removes libra's 29 names: if a skill with one of these names was yours before installing, move it aside first.
 
 ## Why not a fork of `agent-skills`
 
 That set is 25 technique skills with no state artifact: it makes a clean session
 better, it does not answer "where does this project stand". Six ideas were taken
 from it, none copied; the rest install straight from upstream, MIT, when a
-project needs them. Reasons and the name-by-name mapping are in the design doc.
+project needs them. The routing table's `Beyond the set` section in
+`skills/libra-start/references/routing.md` says which domains the set does not own and names the
+upstream skill to install for each.
+Reasons and the name-by-name mapping are in the design doc.
 
 ## License
 

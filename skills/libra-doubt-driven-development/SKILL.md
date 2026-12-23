@@ -16,7 +16,7 @@ that was never tested. Also use for 'Find all implicit invariants, formally prov
 them or find counterexamples'; scope it with `libra-interview-me` first — the
 domain, the proof system, and what 'all' covers. 'Formally' without a proof system
 is a wish; 'all' without a scope is unbounded.
-Not for a fact a command can settle: run the command, and let `libra-verify-work` report it.
+Not for a fact a command can settle: run the command, and let `libra-code-review-and-quality` report it.
 Not for taste, naming or style.
 
 ## Read first
@@ -24,6 +24,7 @@ Not for taste, naming or style.
 1. The claim, written in one sentence you could be wrong about.
 2. What depends on it: which decision, which code, which person.
 3. The evidence you actually have, quoted, not remembered.
+4. `templates/doubt-prompt.md` for the adversarial prompt; `references/cross-model.md` when a second model is offered or objections return.
 
 ## Steps
 

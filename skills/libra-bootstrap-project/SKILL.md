@@ -31,8 +31,10 @@ before you use a line of it.
 1. Ask exactly three questions: what is this, who is it for, and does it use git
    — and with which workflow. If the request already answers one, do not ask it
    again. No repository: say how to start one.
-2. Write `docs/PROJECT.md`: frontmatter, one-sentence title, five sections, one
-   honest line each; `## Next` says "no git history yet" or names a spec.
+2. Write `docs/PROJECT.md`: frontmatter, one-sentence title, six sections, one
+   honest line each; `## Taste & glossary` starts from what the human said and,
+   if nothing is recorded yet, says so in one honest line instead of staying
+   empty; `## Next` says "no git history yet" or names a spec.
 3. Write `AGENTS.md` from `references/agents-md.md`, under 200 lines. Create
    `CLAUDE.md` with `@AGENTS.md`, and another tool's file only if that tool is used.
 
@@ -43,6 +45,9 @@ before you use a line of it.
    cut stale commands, duplicates of `PROJECT.md`, secrets and lines over 200.
    Improve it in a diff; never overwrite a rule the human wrote. Missing: create
    it and say so.
+
+Taste and glossary are written only from what the human said or chose, and
+updated in the session where they react. Never infer taste from the code.
 
 ## Write
 

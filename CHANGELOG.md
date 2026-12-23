@@ -8,13 +8,38 @@ The Build pass closes through an independent review, closed features delete
 their task file, and the menu resolves every skill.
 
 ### Added
+- `libra-frontend-ui-engineering` gains `references/match-reference.md` (the
+  reference is the target; capture, compare side by side, list every
+  difference, fix and repeat) and `references/tweak-panel.md` (live numbers in
+  a hidden F5 panel, Save writes the chosen values back into one module).
+- `docs/PROJECT.md` gains a `## Taste & glossary` section in the bootstrap
+  template and the old-repo rebuild, filled only from what the human said; the
+  `AGENTS.md` template gains the miss write-back and lesson rules.
+- `libra-failure-guardrails` writes back wanted versus built before fixing a
+  miss and saves the correction as one checkable line in `AGENTS.md` or a taste
+  line in `docs/PROJECT.md`; `libra-build` and
+  `libra-incremental-implementation` ask one feedback question after a working
+  version or slice.
+- `references/prototypes.md` ships the five-rough-prototypes pass and is copied
+  byte-identically into `libra-idea-refine` and
+  `libra-subagent-driven-development`; prototypes are isolated, parallel only
+  when their paths are disjoint, and the human picks one.
 - CI gains two jobs from upstream's workflow: the plugin suite also runs on
   macOS, and a smoke job installs the real plugin through `claude plugin
   marketplace add ./` before the install path can rot.
-- `scripts/check-routing-rank.mjs` scores every routing case against all 30
+- `scripts/check-routing-rank.mjs` scores every routing case against all 29
   skill descriptions with TF-IDF and fails the suite when the rank-1 rate
   drops below the checked-in floor of 89%; a flipped case proves the scorer
   can go red on every run.
+- the 80-line skill cap is replaced by a 20-line inline table bound: longer
+  tables and fences move to `references/`, and shared checklists in the root
+  `references/` are copied byte-identically into every skill that reads them.
+- `evals/impact/run.sh` prints a with-skill versus without-skill delta, and
+  `evals/skills/run.sh` records a graded sandbox once with `--record` and
+  regrades it against a new rubric with `--regrade` without a second run.
+- the upstream laws one to three lines each in the skills that own them, plus
+  per-skill references and templates; `libra-idea-refine/templates/idea.md`
+  gains a required `## Not doing` section.
 - `libra-build` closes a task through `libra-verify-work`, an independent
   `libra-change-review` bound to the head sha, and `libra-ship` on that sha; a
   stale `PASS` does not ship.
@@ -36,8 +61,38 @@ their task file, and the menu resolves every skill.
   `CHANGELOG.md` under `## [Unreleased]` — `Added` for `feat:`, `Fixed` for
   `fix:`, else `Changed` — creating the file when missing, written before the
   merge so it lands with it; `libra-release` still owns the version section.
+- `references/agent-first.md` — the six gates a recommended command must pass
+  (non-interactive, parseable, explicit exits, deterministic, safe to probe,
+  maintained), the `rg`, git, `gh` and analyzer patterns and the preflight,
+  shared byte-identically by the four skills that recommend or read commands;
+  and the orchestration patterns behind `libra-subagent-driven-development`:
+  five patterns, four anti-patterns and one decision flow, with no
+  host-only mechanics.
+- the done checklist becomes a gate: checkbox items walked at every task
+  close, a red-flags section quoting the rationalizations that end runs
+  early, and the acceptance-criteria distinction in its opening; the
+  security checklist gains upload laws (allowlist extension and content type,
+  size limit before store, random name outside the web root, serve by id)
+  and checkbox items of its own.
+- every reference ends its opening with one line naming the skills that
+  read it, and the two threshold bearers (performance, accessibility) carry
+  a `Last reviewed:` date recording when a human last verified their numbers
+  — provenance, not a dated claim, decided in
+  [ADR-0015](docs/adr/0015-reference-presentation-conventions.md).
 
 ### Changed
+- the set is 29 skills: `libra-plan-work` becomes
+  `libra-planning-and-task-breakdown`, `libra-root-cause` becomes
+  `libra-debugging-and-error-recovery`, `libra-ship` and `libra-release` merge
+  into `libra-ship-and-release`, `libra-github` becomes
+  `libra-ci-cd-and-automation`, and `libra-change-review` and
+  `libra-verify-work` merge into `libra-code-review-and-quality`, with
+  `libra-pr-review` added as the fresh-session merge gate (ADR-0014).
+- the routing table's `Beyond the set` section names the seven out-of-set
+  domains, and routing cases now include negative requests no description may
+  swallow.
+- `.commandcode/` and `.serena/` are ignored in `.gitignore` so personal tool
+  directories do not show up as untracked noise.
 - the `check` workflow runs `bash scripts/test.sh` in CI unless only the docs
   changed; three rulesets protect the default branch, `release/**` branches and
   `v*` tags from deletion and force pushes, and every merge into `main` is a
@@ -48,6 +103,19 @@ their task file, and the menu resolves every skill.
   document false; `libra-failure-guardrails` follows a class that returned twice.
 
 ### Fixed
+- `evals/routing/prompt.md` never told the model to answer `none` for the
+  out-of-set cases, so the seven negative rows could not be graded in a live
+  routing run; the prompt now names `none`, `evals/README.md` states the real
+  45-case split (38 mapped, 7 none), and `scripts/test-routing.sh` fails when
+  the counts drift.
+- contract evals matched any substring, so appending a qualifier after a pinned
+  rule stayed green (`Keep the pyramid 80/15/5 in spirit`); `has` and
+  `has_unconditional` now require a punctuation or closing boundary, with
+  mutations in `evals/self-test.sh` (ADR-0016).
+- the upstream adoption spec still named observability among the adopted
+  shared checklists; the file was never shipped, the routing table already
+  sends that domain to the upstream skill, and the spec now lists exactly the
+  five files in `references/`.
 - `libra-git-workflow-and-versioning` shipped a `commit-msg` that never looked at
   the trailer, so `Co-Authored-By:` landed in two projects. It now refuses every
   co-author or AI trailer, whatever the vendor and even inside a merge, refuses a

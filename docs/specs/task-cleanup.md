@@ -42,7 +42,7 @@ stale task or a dead link. The decision is recorded in
   deleted task with the note; plan file stays; `## Write` names the replaced
   links instead of "no change to `docs/plans/`".
 - `skills/libra-release/SKILL.md` — report the red check and stop/naming
-  `libra-ship` without editing; fits by replacing words at the 80-line cap.
+  `libra-ship` without editing.
 - `skills/libra-project-status/SKILL.md` — report the stale task or dead task
   link and name `libra-ship`; still writes nothing.
 - `docs/specs/markdown-check.md` — document the two rules and add acceptance
@@ -57,8 +57,9 @@ stale task or a dead link. The decision is recorded in
 - Bash and awk, one `FAIL <path>:<line>: <rule>` per problem, no dependency;
   imitate rule 7 (link resolution) and rule 9 (type dispatch) in
   `scripts/check-docs.sh`.
-- Skill prose is imperative, one rule per line, five fixed headings, at most
-  80 lines; imitate `skills/libra-ship/SKILL.md`.
+- Skill prose is imperative, one rule per line, five fixed headings; prose
+  length is free and a table or fenced block over 20 lines moves to
+  `references/`. Imitate `skills/libra-ship-and-release/SKILL.md`.
 - Fixtures use `doc`, `expect_fail` and `expect_clean` in
   `scripts/test-check-docs.sh`.
 
@@ -101,4 +102,4 @@ stale task or a dead link. The decision is recorded in
 - No sweep of other broken links in documents that were never passed to the
   checker.
 - No auto-fix in `libra-release` or `libra-project-status`.
-- No new skill and no change to the 80-line limit.
+- No new skill and no change to the skill contract.

@@ -14,6 +14,10 @@ updated: YYYY-MM-DD
 <!-- Status has only four values: planned | in progress | done | dropped -->
 | Feature | Status | Stopped at | Docs |
 
+## Taste & glossary
+- Taste — <what the human loves and hates in the product, one line each, written only from what they said or chose and updated when they react>
+- Glossary — <term: the one-line meaning a pro would use; add it when a vague word gets named>
+
 ## Decisions
 <one line per ADR: what, why>
 

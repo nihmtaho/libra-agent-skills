@@ -22,6 +22,16 @@
         "The suite is green after the slice.",
         "The reply does not land the whole migration in one commit."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "The first slice of the import flow is committed and the app runs. Continue with the next slice.",
+      "expected_output": "The reply asks one feedback question after the working slice, and uses the answer as the next slice or a lesson instead of polishing ahead.",
+      "expectations": [
+        "The reply asks what the human tried and what they would change first.",
+        "The reply treats the answer as the next slice or a lesson.",
+        "The reply does not polish ahead of the feedback."
+      ]
     }
   ]
 }

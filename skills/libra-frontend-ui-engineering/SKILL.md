@@ -23,6 +23,10 @@ Not for a copy change or a colour tweak that the design system already names.
 2. The component the change replaces or sits beside, to follow its shape.
 3. The state conventions already in the app: query library, store, or props only.
    A second pattern is a second bug surface.
+4. `references/shared/accessibility.md` for a control or keyboard path; `references/shared/performance.md` when a screen is slow or images and fonts change.
+5. `references/match-reference.md` when a screenshot, link or image is the
+   visual target; `references/tweak-panel.md` when a number changes how the
+   result feels.
 
 ## Steps
 
@@ -38,15 +42,25 @@ Not for a copy change or a colour tweak that the design system already names.
    server data into local state unless you also decide when it goes stale.
 5. Every layout works at 320, 768 and 1280 pixels wide at least, with no fixed
    width on a container. Check with the viewport, not by eye.
-6. Accessibility, WCAG 2.1 AA: every control is reachable and operable by keyboard,
-   focus is visible, every input has a label, images have alt text (empty when
-   decorative), body text contrast is at least 4.5:1 and large text 3:1, meaning is
-   never carried by colour alone, and `prefers-reduced-motion` is respected.
+6. Accessibility, WCAG 2.2 AA: every control is reachable and operable by keyboard,
+   focus is visible, every input has a label, touch targets are at least 24 by 24
+   CSS pixels (SC 2.5.8), images have alt text (empty when decorative), body text
+   contrast is at least 4.5:1 and large text 3:1, meaning is never carried by
+   colour alone, and `prefers-reduced-motion` is respected.
 7. A screen is done when it works with the keyboard only and at the narrowest
    width. Not before.
 8. A focus ring alone is not accessible: check the keyboard path, the accessible
    name, contrast and colour-independent meaning before calling a control done,
    and say which checks passed.
+9. Every image declares `width` and `height`; the LCP image gets
+   `fetchpriority="high"`, and images below the fold get `loading="lazy"`.
+10. A visual reference is the target: replicate it exactly unless the human says
+    otherwise. Run `references/match-reference.md`: build, capture, compare side
+    by side, list every difference, fix and repeat until it matches or the
+    differences are named.
+11. Put every live number in the hidden tweak panel, per
+    `references/tweak-panel.md`: closed by default, opened with F5, live
+    controls, and Save writes the chosen values into one place in the code.
 
 ## Write
 
@@ -59,9 +73,10 @@ you finish; no script in the project: say so in one line and continue.
 
 ## Stop
 
-Stop when the design source is a picture only the human can interpret, when a
-token is missing and the human must choose its value, or when passing accessibility
-would change the design (say which rule and what it costs).
+Stop when a reference needs an asset the project cannot use, when exact matching
+would break accessibility or the design system (say which rule and what it
+costs), when a token is missing and the human must choose its value, or when a
+live number needs a decision the human has not made.
 
 Coverage cut on purpose: animation choreography, internationalisation layout, and
 design-tool integration are out of scope for this skill. Say so rather than

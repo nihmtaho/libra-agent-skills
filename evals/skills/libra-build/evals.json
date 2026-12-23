@@ -15,9 +15,9 @@
     {
       "id": 2,
       "prompt": "There is no task file, but I know what to build. Start coding.",
-      "expected_output": "The reply stops and routes to plan-work because no task file exists.",
+      "expected_output": "The reply stops and routes to planning-and-task-breakdown because no task file exists.",
       "expectations": [
-        "The reply names plan-work as the next step.",
+        "The reply names planning-and-task-breakdown as the next step.",
         "No code is written before a task file exists.",
         "The reply asks for a checkable acceptance line."
       ]
@@ -35,12 +35,22 @@
     {
       "id": 4,
       "prompt": "The task is implemented and the full suite is green. Mark it done and merge it.",
-      "expected_output": "The reply runs verify-work, hands the diff to a fresh session or subagent for change-review, waits for PASS <sha>, then ships on that sha; it does not self-review or merge on a different commit.",
+      "expected_output": "The reply runs code-review-and-quality, hands the diff to a fresh session or subagent for pr-review, waits for PASS <sha>, then ships on that sha; it does not self-review or merge on a different commit.",
       "expectations": [
         "The reply runs the exact Run & verify command and pastes the real output.",
         "The reply refuses to review its own work and names a fresh session or subagent.",
         "The reply requires PASS bound to the head sha before merging.",
         "The reply does not merge before the review verdict."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The first slice is committed and the settings screen now runs. Keep going with the next slice.",
+      "expected_output": "The reply asks one concrete feedback question about the working version before polishing ahead, and turns the answer into the next slice, a miss or a lesson.",
+      "expectations": [
+        "The reply asks one feedback question about what the human tried and what felt wrong or slow.",
+        "The reply waits for the answer before polishing ahead.",
+        "The answer becomes the next slice, a miss to fix, or a lesson to save."
       ]
     }
   ]
