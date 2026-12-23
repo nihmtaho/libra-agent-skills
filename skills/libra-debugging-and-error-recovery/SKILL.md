@@ -1,9 +1,11 @@
 ---
 name: libra-debugging-and-error-recovery
-description: Diagnose a failure whose cause is unknown, then fix the cause once. Use when a test fails, a build breaks, behavior contradicts expectation, or the request is a performance target such as 'Make this 100x faster'.
+description: Diagnose a failure whose cause is unknown, then fix the cause once. Use when a test fails, a build breaks, behavior contradicts expectation, or a performance target asks for 100x faster; use after a long or angry report is rewritten.
 ---
 
 # libra-debugging-and-error-recovery
+
+**Start here:** Reproduce the failure, find the cause, fix it once, prove it with the test or benchmark, then add a guard.
 
 Five steps, in order. The point is that the fix follows the cause, not the
 symptom, and that the same defect cannot come back quietly. A performance target

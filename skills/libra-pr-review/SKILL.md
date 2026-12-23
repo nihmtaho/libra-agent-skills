@@ -5,6 +5,8 @@ description: Gate a merge with a read-only verdict from a fresh session or subag
 
 # libra-pr-review
 
+**Start here:** In a fresh session, read the diff read-only and return `PASS <full sha>` or `FAIL` with findings.
+
 A verdict is bound to a commit, otherwise it means nothing. This skill is the
 merge gate: a fresh session or subagent reads the diff, applies the judgement
 rules, and answers `PASS <full sha>` or `FAIL` plus findings. It changes no

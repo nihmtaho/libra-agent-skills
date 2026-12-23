@@ -5,6 +5,8 @@ description: Find documentation that no longer matches the code and decide what 
 
 # libra-documentation-and-adrs
 
+**Start here:** Compare stale docs and the README with the code they claim, correct false claims, and hand decisions to `libra-decide`.
+
 A document is a claim about code at a moment. This skill finds the claims that
 have expired and either corrects them or records the decision that made them
 expire.

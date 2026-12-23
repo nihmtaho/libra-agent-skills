@@ -1,9 +1,11 @@
 ---
 name: libra-rewrite-request
-description: Rewrite a long, messy or angry request the way a senior pro in the field would write it, keep every detail, and wait for an explicit OK before acting. Use when a message is long, disorganized or emotionally charged, or when the human asks to rewrite a prompt or request before work starts.
+description: First rewrite and confirm a long, messy or angry request before any other skill runs — keep every detail in senior pro wording even if it mentions a bug or fix, and wait for explicit OK. Use when the human asks to rewrite a prompt, or when a message is rambling, emotionally charged or mixes asks so it needs restating first.
 ---
 
 # libra-rewrite-request
+
+**Start here:** For a long, messy or angry message, keep every detail, rewrite it as a senior pro would, show the kept list, and wait for explicit OK before any other work.
 
 A long, messy or angry message is information, not noise. This skill turns it
 into the request a senior pro in the field would write, keeps every detail,

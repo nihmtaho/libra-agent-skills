@@ -5,6 +5,8 @@ description: Add the cheapest guard that stops a fixed failure from returning. U
 
 # libra-failure-guardrails
 
+**Start here:** Name the failure class, add the cheapest guard that fails without the fix, prove it red then green, and save human corrections as one checkable lesson.
+
 A fix removes today's symptom. A guard makes the next occurrence fail loudly
 instead of reaching a human. The cheapest guard that catches the class wins.
 

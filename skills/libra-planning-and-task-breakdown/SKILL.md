@@ -1,9 +1,11 @@
 ---
 name: libra-planning-and-task-breakdown
-description: Cut an approved spec into three to seven ordered tasks, before any code exists. Use when the spec is accepted and implementation has not started.
+description: Cut an approved spec into three to seven ordered tasks before any code exists. Use when the spec is accepted and implementation has not started.
 ---
 
 # libra-planning-and-task-breakdown
+
+**Start here:** Turn an accepted spec into one plan and one task file with three to seven tasks, each with `Done means:` and `Touches:`.
 
 A plan is not a list of chores. It is the smallest set of pieces that each leave
 the project working, in an order where nothing is blocked. One feature gets one

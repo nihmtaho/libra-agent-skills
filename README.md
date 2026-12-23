@@ -186,7 +186,12 @@ bash scripts/check-docs.sh docs/PROJECT.md docs/specs/<feature>.md
 command: base routing, 40 curated stress cases, generated noise/long/bilingual
 variants, eval coverage, load-test throughput and p50/p95/p99 latency.
 `--full` also times `scripts/test.sh` and the eval inventory; `--check` enforces
-the quality floors in `evals/stress/baseline.json`. See `evals/stress/README.md`.
+the quality floors in `evals/stress/baseline.json`. `--prepare` / `--verify`
+run a live routing sandbox, and `--live-gate <run1> <run2> <run3>` requires
+three distinct `deepseek-v4.1-flash#low` runs with matching `meta.json` above
+`evals/stress/live-baseline.json`; three corrected runs measured 100% each.
+Every skill starts with one
+`**Start here:**` line for low-effort models. See `evals/stress/README.md`.
 
 ## Upgrading from 0.2
 

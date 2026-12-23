@@ -1,9 +1,11 @@
 ---
 name: libra-interview-me
-description: Ask one question per turn until a request has one reading, and write nothing. Use when a feature request or app improvement starts, when a request is ambiguous, when a request names a problem but not the concrete change, when a vague idea or hunch has no shape yet, or when the human says you know what I mean.
+description: Ask one question per turn until an ambiguous request has one reading, and write nothing. Use when a feature request or app improvement starts, when a request is ambiguous, when a request names a problem but not the concrete change, when a vague idea or hunch has no shape yet, or when the human says you know what I mean. Use before any option widening.
 ---
 
 # libra-interview-me
+
+**Start here:** Ask one question per turn with a one-line guess and reason until the request has one reading; write nothing.
 
 One question per turn. The interview ends when you can predict the answer to the
 next question, not when you run out of questions.

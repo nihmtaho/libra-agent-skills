@@ -1,9 +1,11 @@
 ---
 name: libra-project-status
-description: Read the state file and report where work stands in four lines. Use when a session starts in a project with docs/PROJECT.md, or when returning after a break.
+description: Read docs/PROJECT.md and report where work stands in four lines. Use when a session starts in a project with docs/PROJECT.md, or when returning after a break.
 ---
 
 # libra-project-status
+
+**Start here:** Read `docs/PROJECT.md` and the in-progress task, then print exactly four lines; change nothing.
 
 The four lines this skill prints are the whole point of this set: what this is,
 where it stands, what is half-done, what is next. It reads and reports; it

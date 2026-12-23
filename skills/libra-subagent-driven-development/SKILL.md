@@ -5,6 +5,8 @@ description: Run independent tasks in parallel, each in a fresh context, and kee
 
 # libra-subagent-driven-development
 
+**Start here:** Build the overlap table first; dispatch only disjoint paths with a quoted limit; the parent runs the suite and commits.
+
 Parallel work is a bet that the pieces do not touch. Make the bet by path, before
 dispatch, not by hope afterwards. A subagent that commits is a branch nobody
 reviewed.

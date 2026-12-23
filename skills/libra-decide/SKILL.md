@@ -5,6 +5,8 @@ description: Record a real decision as an ADR with rejected options and conseque
 
 # libra-decide
 
+**Start here:** Write an ADR under `docs/adr/` with the decision, rejected options and consequences.
+
 An ADR is ten minutes that prevent a two-hour argument six months later. It
 records what was rejected, because that is what the next reader cannot recover
 from the code.

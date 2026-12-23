@@ -1,9 +1,11 @@
 ---
 name: libra-spec-driven-development
-description: Write the spec before the code — goal, structure, code style, test plan and scope limit. Use when the direction is chosen and the next action would be opening an editor.
+description: Write the spec before the code — goal, structure, code style, test plan and scope limit. Use when the direction is chosen and the next action is opening an editor.
 ---
 
 # libra-spec-driven-development
+
+**Start here:** Write `docs/specs/<slug>.md` with Goal, Use cases, Structure, Code style, Test plan, Limits and checkable acceptance before code.
 
 The spec is the contract the code will be judged against, so it is written before
 the first line of code and it names the checks that will prove it. A spec that

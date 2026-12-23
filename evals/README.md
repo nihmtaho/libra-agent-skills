@@ -121,7 +121,11 @@ eval coverage, router build time, load-test throughput with p50/p95/p99 latency,
 and with `--full` the wall-clock time of `scripts/test.sh` and the eval
 inventory. `--check` enforces the quality floors in
 `evals/stress/baseline.json`; `--prepare` / `--verify` run the same case set
-against a real model in a sandbox. See `evals/stress/README.md`.
+against a real model in a sandbox. `--live-gate <run1> <run2> <run3>` requires
+three distinct live run directories with matching `meta.json` to meet
+`evals/stress/live-baseline.json`; the lightweight gate targets
+`deepseek-v4.1-flash` at low effort. Three corrected runs measured 100% each.
+See `evals/stress/README.md`.
 
 ## Runs
 

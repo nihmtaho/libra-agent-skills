@@ -5,6 +5,8 @@ description: Remove complexity while keeping behavior identical. Use when code w
 
 # libra-simplify-change
 
+**Start here:** Remove complexity with behavior unchanged, prove it with the same tests, and land one small change at a time.
+
 Less code, same behavior, proven by the same tests. Understanding why something
 exists comes before deciding it should not. A bulk deletion is the same rule at
 scale: evidence decides what is dead, not a percentage.

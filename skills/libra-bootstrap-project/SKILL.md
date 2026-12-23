@@ -1,9 +1,11 @@
 ---
 name: libra-bootstrap-project
-description: Build docs/PROJECT.md and AGENTS.md for a brand-new repo or rebuild them from an old one. Use when a project has no state file, or when the state file is stale beyond repair.
+description: Build docs/PROJECT.md, AGENTS.md and a handoff README for a brand-new repo, or rebuild them from an old one. Use when a project has no state file, or when the state file is stale beyond repair.
 ---
 
 # libra-bootstrap-project
+
+**Start here:** When `docs/PROJECT.md` is missing, ask what this is, who it is for and how git is used; then write `docs/PROJECT.md`, `AGENTS.md` and `README.md`.
 
 `docs/PROJECT.md` is the only file that must stay fresh. This skill creates it from
 evidence — an idea, or code and history — and never invents a feature.

@@ -5,6 +5,8 @@ description: Land work in thin slices that each leave the project working, behin
 
 # libra-incremental-implementation
 
+**Start here:** Cut work into thin green slices, one commit each; ask feedback after a working slice, polish one detail per pass, and keep risky partials behind a flag.
+
 A change that can only land whole cannot be reviewed, cannot be rolled back, and
 teaches nothing until it is done. This skill cuts it so every slice is a working
 project.
