@@ -60,7 +60,7 @@ out.
 - `bash evals/run.sh` — the owner rows and the anchor pairs pass.
 - failure path: an owner `SKILL.md` that does not name its reference, a
   drifted shared copy, or a missing anchor each turn the suite red.
-- `bash scripts/test.sh` — exit 0, six pass lines.
+- `bash scripts/test.sh` — exit 0, seven pass lines.
 
 ## Acceptance criteria
 - [ ] `references/agent-first.md` exists, the four owners name it in
@@ -69,7 +69,7 @@ out.
       exists and its owner names it.
 - [ ] `docs/specs/upstream-adoption.md` lists exactly the five shipped
       checklists.
-- [ ] `bash scripts/test.sh` exits 0 with the six pass lines.
+- [ ] `bash scripts/test.sh` exits 0 with the seven pass lines.
 
 ## Out of scope
 - No new skill and no routing change: the seven out-of-set domains keep their

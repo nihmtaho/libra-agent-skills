@@ -97,6 +97,9 @@ breaks "pre-commit secret refusal removed" \
 breaks "hook copy drift" \
   "printf '\n# drift\n' >> .githooks/pre-commit"
 
+breaks "dead skill name in eval data" \
+  "sed 's/planning-and-task-breakdown/plan-work/' evals/skills/libra-build/evals.json > x && mv x evals/skills/libra-build/evals.json"
+
 # --- record / regrade: a stored trace is graded by the current rubric ---------
 # Run in a throwaway copy so the real evals/results/ and eval files are untouched.
 t=$(mktemp -d)

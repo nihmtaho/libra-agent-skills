@@ -2,7 +2,7 @@
 title: The skill contract drops the line cap, bounds inline tables, and adds shared references
 updated: 2026-12-16
 ---
-# ADR-0012: The skill contract drops the line cap, bounds inline tables, and adds shared references
+# ADR-0013: The skill contract drops the line cap, bounds inline tables, and adds shared references
 
 ## Context
 

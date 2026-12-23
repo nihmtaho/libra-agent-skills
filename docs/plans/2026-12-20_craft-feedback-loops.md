@@ -50,9 +50,9 @@ cases.
 ## File Structure
 
 - `docs/specs/craft-feedback-loops.md` — the contract.
-- `docs/plans/2026-12-19_craft-feedback-loops.md` — this plan.
+- `docs/plans/2026-12-20_craft-feedback-loops.md` — this plan.
 - `docs/tasks/craft-feedback-loops.md` — task entry and status.
-- `docs/adr/0016-craft-loops-in-existing-skills.md` — the ownership decision.
+- `docs/adr/0017-craft-loops-in-existing-skills.md` — the ownership decision.
 - `skills/libra-frontend-ui-engineering/` — match-reference and tweak-panel.
 - `skills/libra-bootstrap-project/` — taste and glossary, lessons and misses.
 - `skills/libra-failure-guardrails/`, `skills/libra-build/`,

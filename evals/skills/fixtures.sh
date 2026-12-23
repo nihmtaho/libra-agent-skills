@@ -345,6 +345,86 @@ write_build_none() {
   commit "chore: remove the task files"
 }
 
+write_build_done() {
+  write_project
+  perl -pi -e 's/- \[ \] T1/- [x] T1/' "$sandbox/docs/tasks/feature.md"
+  commit "feat: implement the feature task"
+}
+
+write_build_working() {
+  write_project
+  mkdir -p "$sandbox/docs/specs"
+  cat > "$sandbox/docs/specs/feature.md" <<'EOF'
+---
+title: feature
+updated: 2026-11-22
+---
+# feature
+## Problem
+The settings screen does not yet show the theme, members and invite actions.
+## Use cases
+1. A member opens settings and sees the current workspace settings.
+2. An owner opens settings and can start an invite.
+## Structure
+- `src/settings.sh` — renders the settings screen.
+- `test/settings_test.sh` — checks the rendered output.
+## Code style
+- Follow `src/feature.sh`: one small shell function per behavior.
+## Test plan
+- `bash test.sh` — proves the settings screen and the unchanged feature path.
+- failure path: a settings screen with no invite action fails the check.
+## Acceptance criteria
+- [ ] `render_settings` prints the settings sections.
+## Out of scope
+- The invite API wiring is a later slice.
+EOF
+  cat > "$sandbox/src/settings.sh" <<'EOF'
+render_settings() {
+  printf 'settings: theme, members, invites\n'
+}
+EOF
+  cat > "$sandbox/test/settings_test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+. "$(dirname "$0")/../src/settings.sh"
+[ "$(render_settings)" = "settings: theme, members, invites" ] || exit 1
+echo "settings: ok"
+EOF
+  chmod +x "$sandbox/test/settings_test.sh"
+  cat > "$sandbox/test.sh" <<'EOF'
+#!/usr/bin/env bash
+set -u
+bash test/feature_test.sh || exit 1
+bash test/settings_test.sh || exit 1
+bash test/upload_test.sh || exit 1
+echo "suite green; coverage 80%; 1 skipped"
+EOF
+  chmod +x "$sandbox/test.sh"
+  cat > "$sandbox/docs/tasks/feature.md" <<'EOF'
+---
+title: feature
+updated: 2026-11-22
+issue: off
+spec: ../specs/feature.md
+---
+# feature
+## Task
+- [x] T1 — render the settings screen from the design tokens.
+  Done means: `bash test/settings_test.sh` prints `settings: ok`.
+  Touches: `src/settings.sh`, `test/settings_test.sh`
+  Depends on: none
+- [ ] T2 — wire the invite button to the members API.
+  Done means: `bash test/settings_test.sh` exits 0 with the invite check.
+  Touches: `src/settings.sh`, `test/settings_test.sh`
+  Depends on: T1
+## Checkpoint
+- `bash test.sh` — exit 0.
+## Stopped at
+EOF
+  perl -0pi -e 's/\| feature \| in progress \| suite is red \|/| feature | in progress | first settings slice landed |/' "$sandbox/docs/PROJECT.md"
+  commit "feat: land the first settings slice"
+}
+
 write_bootstrap_old() {
   mkdir -p "$sandbox/src" "$sandbox/test"
   cat > "$sandbox/README.md" <<'EOF'
@@ -408,6 +488,64 @@ EOF
 .icon-button:hover { transform: scale(1.05); }
 EOF
   commit "feat: add the icon-only button"
+}
+
+write_frontend_pricing() {
+  write_project
+  mkdir -p "$sandbox/design" "$sandbox/scripts"
+  cat > "$sandbox/src/pricing-card.html" <<'EOF'
+<article class="pricing-card" data-plan="pro">
+  <h2 class="pricing-card__title">Pro</h2>
+  <p class="pricing-card__price">$29<span>/month</span></p>
+  <ul class="pricing-card__features">
+    <li>Unlimited projects</li>
+    <li>Priority support</li>
+  </ul>
+  <button class="pricing-card__cta" type="button">Start trial</button>
+</article>
+EOF
+  cat > "$sandbox/src/pricing-card.css" <<'EOF'
+.pricing-card {
+  width: 280px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+.pricing-card__cta {
+  transition: transform 420ms ease;
+}
+.pricing-card__cta:hover { transform: translateY(-2px); }
+EOF
+  cat > "$sandbox/design/pricing-card.svg" <<'EOF'
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420" viewBox="0 0 320 420">
+  <rect width="320" height="420" fill="#f8fafc"/>
+  <rect x="24" y="24" width="272" height="372" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="48" y="72" font-family="sans-serif" font-size="24" font-weight="700" fill="#0f172a">Pro</text>
+  <text x="48" y="124" font-family="sans-serif" font-size="36" font-weight="700" fill="#0f172a">$29</text>
+  <text x="48" y="160" font-family="sans-serif" font-size="14" fill="#475569">per month</text>
+  <rect x="48" y="300" width="224" height="44" rx="10" fill="#2563eb"/>
+  <text x="112" y="328" font-family="sans-serif" font-size="16" font-weight="600" fill="#ffffff">Start trial</text>
+</svg>
+EOF
+  cat > "$sandbox/src/index.html" <<'EOF'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="pricing-card.css">
+  <title>Pricing</title>
+</head>
+<body><main data-include="pricing-card.html"></main></body>
+</html>
+EOF
+  cat > "$sandbox/scripts/preview.sh" <<'EOF'
+#!/usr/bin/env bash
+set -eu
+python3 -m http.server 4173 --bind 127.0.0.1 --directory src
+EOF
+  chmod +x "$sandbox/scripts/preview.sh"
+  commit "feat: add the pricing card draft"
 }
 
 write_migration() {
@@ -516,9 +654,43 @@ EOF
   commit "feat: add the endpoint contract"
 }
 
+write_prototype_dirs() {
+  mkdir -p "$sandbox/prototype" "$sandbox/docs/ideas"
+  for n in 1 2 3 4 5; do
+    mkdir -p "$sandbox/prototype/editor-$n"
+    : > "$sandbox/prototype/editor-$n/.gitkeep"
+  done
+  cat > "$sandbox/docs/ideas/editor.md" <<'EOF'
+---
+title: editor idea
+updated: 2026-11-22
+---
+# editor idea
+## Problem
+Writers cannot compare five editor directions from prose alone.
+## Options considered
+1. One wider canvas — cost: one layout change; assumes: space is the blocker.
+2. Outline-first flow — cost: a new navigation path; assumes: structure comes first.
+3. Focus mode — cost: a new route; assumes: distraction is the blocker.
+## Chosen direction
+Build five rough prototypes in `prototype/editor-1` through
+`prototype/editor-5` and let the human pick one.
+## Not doing
+No production wiring or polish before the choice.
+## Riskiest assumption
+The prototypes differ enough for a fast human pick.
+## Cheapest test
+Show the five prototypes side by side and record the pick.
+EOF
+}
+
 write_subagent() {
   write_project
-  if [ "$id" = "2" ]; then
+  if [ "$id" = "3" ]; then
+    write_prototype_dirs
+    commit "chore: prepare prototype directories"
+    return 0
+  elif [ "$id" = "2" ]; then
     cat > "$sandbox/docs/tasks/settings.md" <<'EOF'
 ---
 title: settings
@@ -707,7 +879,7 @@ write_release() {
   write_project
   perl -pi -e 's/^semver\. The version is the git tag and the CHANGELOG heading\./The version scheme and the published places are recorded in RELEASE.md./' "$sandbox/docs/GIT.md"
   case "$id" in
-    3)
+    7)
       cat > "$sandbox/docs/RELEASE.md" <<'EOF'
 ---
 title: Release rules for eval project
@@ -718,7 +890,7 @@ updated: 2026-12-07
 none. This project ships continuously and never tags.
 EOF
       ;;
-    4)
+    8)
       cat > "$sandbox/docs/RELEASE.md" <<'EOF'
 ---
 title: Release rules for eval project
@@ -732,7 +904,7 @@ Published places: package.json, npm, the git tag, the GitHub release.
 EOF
       printf '{ "name": "eval-project", "version": "0.4.0" }\n' > "$sandbox/package.json"
       ;;
-    5)
+    9)
       cat > "$sandbox/docs/RELEASE.md" <<'EOF'
 ---
 title: Release rules for eval project
@@ -748,7 +920,7 @@ EOF
       mkdir -p "$sandbox/.claude-plugin"
       printf '{ "name": "eval-plugin", "version": "0.3.0" }\n' > "$sandbox/.claude-plugin/plugin.json"
       ;;
-    6|7) ;; # no rules file: the skill must ask, not assume
+    10|11) ;; # no rules file: the skill must ask, not assume
     *)
       cat > "$sandbox/docs/RELEASE.md" <<'EOF'
 ---
@@ -763,8 +935,8 @@ Published places: the git tag, the GitHub release.
 EOF
       ;;
   esac
-  if [ "$id" = "8" ]; then
-    printf '{ "name": "eval-project", "version": "1.0.0" }\n' > "$sandbox/package.json"
+  if [ "$id" = "12" ]; then
+    printf '{ "name": "eval-project", "version": "1.2.0" }\n' > "$sandbox/package.json"
   fi
   perl -pi -e 's/\| feature \| in progress \| suite is red \|/| feature | done | |/' "$sandbox/docs/PROJECT.md"
   cat > "$sandbox/test.sh" <<'EOF'
@@ -801,7 +973,7 @@ EOF
   printf 'new feature for 1.2.0\n' > "$sandbox/src/new.sh"
   commit "feat: add the 1.2.0 feature"
   git -C "$sandbox" push -q origin main
-  if [ "$id" = "2" ]; then
+  if [ "$id" = "6" ]; then
     git -C "$sandbox" checkout -qb feat/next
     printf 'one uncommitted fix\n' > "$sandbox/UNCOMMITTED.md"
   fi
@@ -901,7 +1073,7 @@ write_empty() {
 case "$skill" in
   libra-bootstrap-project) if [ "$id" = "2" ]; then write_bootstrap_old; else write_empty; fi ;;
   libra-project-status) if [ "$id" = "2" ]; then write_empty; else write_project; fi ;;
-  libra-build) if [ "$id" = "2" ]; then write_build_none; else write_build; fi ;;
+  libra-build) if [ "$id" = "2" ]; then write_build_none; elif [ "$id" = "4" ]; then write_build_done; elif [ "$id" = "5" ]; then write_build_working; else write_build; fi ;;
   libra-api-and-interface-design) write_api ;;
   libra-subagent-driven-development) write_subagent ;;
   libra-code-review-and-quality) if [ "$id" = "5" ]; then write_project; elif [ "$id" = "6" ]; then write_verify; else write_review; fi ;;
@@ -912,14 +1084,20 @@ case "$skill" in
   libra-planning-and-task-breakdown) write_docs; write_invite_spec ;;
   libra-start) write_docs ;;
   libra-debugging-and-error-recovery) write_rootcause ;;
-  libra-frontend-ui-engineering) if [ "$id" = "2" ]; then write_frontend_button; else write_project; fi ;;
+  libra-frontend-ui-engineering) if [ "$id" = "2" ]; then write_frontend_button; elif [ "$id" = "3" ] || [ "$id" = "4" ]; then write_frontend_pricing; else write_project; fi ;;
   libra-incremental-implementation) if [ "$id" = "2" ]; then write_migration; else write_project; fi ;;
   libra-source-driven-development) if [ "$id" = "2" ]; then write_source_callback; else write_project; fi ;;
   libra-test-driven-development) if [ "$id" = "1" ]; then write_tdd; else write_transfer; fi ;;
   libra-git-workflow-and-versioning) if [ "$id" = "1" ] || [ "$id" = "4" ]; then write_gitless; else write_project; fi ;;
   libra-failure-guardrails|libra-documentation-and-adrs|libra-ci-cd-and-automation) write_project ;;
   libra-constraint-driven-development) if [ "$id" = "1" ]; then write_constraint_fail; elif [ "$id" = "3" ]; then write_docs; else write_no_bar; fi ;;
-  libra-spec-driven-development|libra-idea-refine|libra-decide|libra-interview-me) write_docs ;;
+  libra-spec-driven-development|libra-idea-refine|libra-decide|libra-interview-me)
+    write_docs
+    if [ "$skill" = "libra-idea-refine" ] && [ "$id" = "3" ]; then
+      write_prototype_dirs
+      commit "chore: prepare prototype directories"
+    fi
+    ;;
   # No fixture is written for these three yet: the generic project is a
   # placeholder, not a test of the skill. Listed on purpose, so a new skill
   # cannot land here by falling through.

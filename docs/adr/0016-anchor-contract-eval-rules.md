@@ -2,7 +2,7 @@
 title: Anchor contract-eval rules at punctuation boundaries
 updated: 2026-12-18
 ---
-# ADR-0015: Anchor contract-eval rules at punctuation boundaries
+# ADR-0016: Anchor contract-eval rules at punctuation boundaries
 
 ## Context
 

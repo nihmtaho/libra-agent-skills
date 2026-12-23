@@ -38,8 +38,8 @@ Give the agent the exact failing CI line and command, not a summary. A lint
 failure goes back to lint fixes; a test failure goes to
 `libra-debugging-and-error-recovery`.
 
-## Rollback
+## Artifact builds
 
-Roll back a deployment by its immutable version or image, passed through an
-environment variable or build argument — never by interpolating shell input
-into a command.
+Build each version once and keep the artifact immutable, so a rollback points
+at the same build instead of rebuilding it. Deploying and staged rollout stay
+outside this skill and route to the upstream `ci-cd-and-automation` skill.

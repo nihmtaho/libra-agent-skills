@@ -78,7 +78,7 @@ their task file, and the menu resolves every skill.
   read it, and the two threshold bearers (performance, accessibility) carry
   a `Last reviewed:` date recording when a human last verified their numbers
   — provenance, not a dated claim, decided in
-  [ADR-0014](docs/adr/0014-reference-presentation-conventions.md).
+  [ADR-0015](docs/adr/0015-reference-presentation-conventions.md).
 
 ### Changed
 - the set is 29 skills: `libra-plan-work` becomes
@@ -87,7 +87,7 @@ their task file, and the menu resolves every skill.
   into `libra-ship-and-release`, `libra-github` becomes
   `libra-ci-cd-and-automation`, and `libra-change-review` and
   `libra-verify-work` merge into `libra-code-review-and-quality`, with
-  `libra-pr-review` added as the fresh-session merge gate (ADR-0013).
+  `libra-pr-review` added as the fresh-session merge gate (ADR-0014).
 - the routing table's `Beyond the set` section names the seven out-of-set
   domains, and routing cases now include negative requests no description may
   swallow.
@@ -111,7 +111,7 @@ their task file, and the menu resolves every skill.
 - contract evals matched any substring, so appending a qualifier after a pinned
   rule stayed green (`Keep the pyramid 80/15/5 in spirit`); `has` and
   `has_unconditional` now require a punctuation or closing boundary, with
-  mutations in `evals/self-test.sh` (ADR-0015).
+  mutations in `evals/self-test.sh` (ADR-0016).
 - the upstream adoption spec still named observability among the adopted
   shared checklists; the file was never shipped, the routing table already
   sends that domain to the upstream skill, and the spec now lists exactly the

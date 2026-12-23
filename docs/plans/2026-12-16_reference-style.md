@@ -10,7 +10,7 @@ spec: ../specs/reference-style.md
 The done checklist names the rationalizations that end runs early and is
 walked as checkboxes; the security checklist gains the upload laws it lacked;
 every reference names its readers and the threshold bearers carry a review
-date. The three presentation conventions are decided once, in ADR-0014.
+date. The three presentation conventions are decided once, in ADR-0015.
 
 ## Architecture
 
@@ -49,10 +49,10 @@ Markdown references in the house law style, the per-skill done checklist,
 - `docs/plans/2026-12-16_reference-style.md` — this plan.
 - `docs/tasks/reference-style.md` — the task entry and status; deleted when
   it ships.
-- `docs/adr/0014-reference-presentation-conventions.md` — the conventions.
+- `docs/adr/0015-reference-presentation-conventions.md` — the conventions.
 - `skills/libra-incremental-implementation/references/definition-of-done.md`
   — checkboxes, red flags, the acceptance-criteria distinction.
-- `references/security.md` and its four byte-identical copies — the upload
+- `references/security.md` and its byte-identical copy — the upload
   section and checkbox items.
 - `references/code-review.md`, `references/testing.md`,
   `references/performance.md`, `references/accessibility.md`,
@@ -91,7 +91,7 @@ section.
 <a id="task-3"></a>
 ### Task 3: Owner lines, review dates and the record
 
-**Interfaces:** Consumes: ADR-0014. Produces: no orphan references, two
+**Interfaces:** Consumes: ADR-0015. Produces: no orphan references, two
 stamped thresholds, and the feature record.
 
 1. End each opening paragraph with one line naming the readers: code-review,

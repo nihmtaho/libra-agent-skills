@@ -17,8 +17,8 @@ asked: review and verify are one question answered by two entries, ship and rele
 corridor, and `libra-github` is CI. The owner decided on 2026-12-16: drop the cap, adopt
 shared references, restructure into 29 skills aligned with upstream names, and adopt the routing
 and measurement work. The decisions are recorded in
-[ADR-0012](../adr/0012-no-line-cap-shared-references.md) and
-[ADR-0013](../adr/0013-align-names-with-upstream.md).
+[ADR-0013](../adr/0013-no-line-cap-shared-references.md) and
+[ADR-0014](../adr/0014-align-names-with-upstream.md).
 
 ## Use cases
 
@@ -78,8 +78,8 @@ and measurement work. The decisions are recorded in
 
 ## Test plan
 
-- `bash scripts/test.sh` — the six green lines over 29 skills.
-- `bash scripts/test-routing.sh` — positive and negative cases, coverage over 28.
+- `bash scripts/test.sh` — the seven green lines over 29 skills.
+- `bash scripts/test-routing.sh` — positive and negative cases, coverage over 29.
 - `bash evals/run.sh` — the contract assertions, including the inline-table and shared-copy
   rules.
 - failure path: an oversized inline table, a drifted shared copy, an old name surviving in the
@@ -87,7 +87,7 @@ and measurement work. The decisions are recorded in
 
 ## Acceptance criteria
 
-- [ ] `bash scripts/test.sh` exits 0 and prints the six green lines over 29 skills.
+- [ ] `bash scripts/test.sh` exits 0 and prints the seven green lines over 29 skills.
 - [ ] A `SKILL.md` over 80 lines passes `scripts/check.sh`; the same file with a 25-line inline
       table fails it.
 - [ ] `bash evals/impact/run.sh` reports a delta for its cases, and a recorded case regrades

@@ -55,8 +55,8 @@ with generated per-skill copies.
 
 ## File Structure
 
-- `docs/adr/0012-no-line-cap-shared-references.md`,
-  `docs/adr/0013-align-names-with-upstream.md` — the decisions.
+- `docs/adr/0013-no-line-cap-shared-references.md`,
+  `docs/adr/0014-align-names-with-upstream.md` — the decisions.
 - `docs/specs/upstream-adoption.md` — the feature contract.
 - `docs/plans/2026-12-16_upstream-adoption.md` — this plan.
 - `docs/tasks/upstream-adoption.md` — the entry and status; deleted when the feature ships.
@@ -102,8 +102,8 @@ every registry updated from 30 to 29.
    five headings, the `release-gate.md` and `release-rules.md` references move under it, the
    changelog rule and the release gates both stay.
 3. Turn `libra-github` into `libra-ci-cd-and-automation`: the issues, PR and Actions habits plus
-   the pipeline method (gate order, the ten-minute budget, deploy and rollback); the
-   `templates/workflow.yml` moves with it.
+   the CI method (gate order, the ten-minute budget, automated checks); deploy, staged rollout
+   and canary stay out-of-set; the `templates/workflow.yml` moves with it.
 4. Update every registry: the routing rows and `cases.tsv` targets, both adapters,
    `lib/skills.mjs`, `package.json`, the marketplace, `scripts/test-plugins.sh`, the README install
    and uninstall loops, the `docs/PROJECT.md` title and module map; record the renames in
@@ -193,7 +193,7 @@ own them, each load-bearing one with an assertion.
 shared checklists, and the closed record.
 
 1. Write the per-skill references: definition-of-done, review-rules, triage and
-   fallback-instrumentation, deprecation, rollout, ci-checks, capability-map, criteria,
+   fallback-instrumentation, deprecation, ci-checks, capability-map, criteria,
    testing-patterns, floor-guard, tool-table, behaviors, doubt-prompt, cross-model,
    design-quality and accessibility-audit; add the spec-delta template and the not-doing section
    to the idea template.

@@ -2,7 +2,7 @@
 title: Reference presentation - gate checkboxes, review dates, and owner cross-links
 updated: 2026-12-16
 ---
-# ADR-0014: Reference presentation - gate checkboxes, review dates, and owner cross-links
+# ADR-0015: Reference presentation - gate checkboxes, review dates, and owner cross-links
 
 ## Context
 

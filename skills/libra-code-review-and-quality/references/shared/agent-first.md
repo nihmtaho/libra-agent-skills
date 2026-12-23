@@ -2,8 +2,9 @@
 
 A command a skill recommends must run without a human and speak a form the
 caller can parse. Use this when a step names a CLI tool, changes its flags, or
-hands its output to another command. Use alongside the four skills that name
-this file in `## Read first`.
+hands its output to another command. Use alongside `libra-code-review-and-quality`,
+`libra-context-engineering`, `libra-debugging-and-error-recovery` and
+`libra-git-workflow-and-versioning`, which name this file in `## Read first`.
 
 ## Six gates for a default command
 

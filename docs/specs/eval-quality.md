@@ -43,7 +43,7 @@ every status.
 - `scripts/test-routing.sh` — a guard comparing the counts stated in
   `evals/README.md` with `evals/routing/cases.tsv`.
 - `.gitignore` — `.commandcode/` and `.serena/`.
-- `docs/adr/0015-anchor-contract-eval-rules.md` — the punctuation boundary and
+- `docs/adr/0016-anchor-contract-eval-rules.md` — the punctuation boundary and
   the rejected semantic eval.
 - `docs/PROJECT.md`, `CHANGELOG.md` — the feature row, the decision and the
   Unreleased entries.

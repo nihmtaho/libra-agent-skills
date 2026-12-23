@@ -27,7 +27,7 @@ is a negation, the negation travels with it (`never infer it`, `not permission t
 tag`).
 
 `has` and `has_unconditional` anchor a pinned rule at a punctuation or closing
-boundary (see [ADR-0015](../docs/adr/0015-anchor-contract-eval-rules.md)): a
+boundary (see [ADR-0016](../docs/adr/0016-anchor-contract-eval-rules.md)): a
 fragment that ends with punctuation or a closing delimiter is complete, and one
 that ends with a word must be followed by punctuation, a closing delimiter, an
 em dash or an opening parenthesis. A rule softened by

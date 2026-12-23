@@ -425,9 +425,10 @@ write_body "$root/skills/libra-ci-cd-and-automation/SKILL.md" | grep -qF 'docs/G
   { echo "FAIL libra-ci-cd-and-automation: Write does not name docs/GITHUB.md"; fail=1; }
 
 # --- a dead skill name is a routing bug -------------------------------------
-for f in "$root"/skills/*/SKILL.md; do
-  grep -q 'write-spec' "$f" &&
-    { echo "FAIL $(basename "$(dirname "$f")"): names a skill that no longer exists"; fail=1; }
+dead_re='(^|[^a-z0-9-])(libra-)?(write-spec|plan-work|root-cause|change-review|verify-work)([^a-z0-9-]|$)|(^|[^a-z0-9-])(libra-ship|libra-release|libra-github)([^a-z0-9-]|$)'
+for f in "$root"/skills/*/SKILL.md "$root"/evals/skills/*/evals.json; do
+  grep -qE -- "$dead_re" "$f" &&
+    { echo "FAIL ${f#$root/}: names a skill that no longer exists"; fail=1; }
 done
 
 # --- the routing table is the full menu, and every name resolves ------------
@@ -529,7 +530,6 @@ skills/libra-incremental-implementation/references/definition-of-done.md|libra-i
 skills/libra-debugging-and-error-recovery/references/triage.md|libra-debugging-and-error-recovery
 skills/libra-debugging-and-error-recovery/references/fallback-instrumentation.md|libra-debugging-and-error-recovery
 skills/libra-api-and-interface-design/references/deprecation.md|libra-api-and-interface-design
-skills/libra-ship-and-release/references/rollout.md|libra-ship-and-release
 skills/libra-ci-cd-and-automation/references/ci-checks.md|libra-ci-cd-and-automation
 skills/libra-spec-driven-development/references/capability-map.md|libra-spec-driven-development
 skills/libra-spec-driven-development/templates/spec-delta.md|libra-spec-driven-development
@@ -551,6 +551,18 @@ for pair in \
   'skills/libra-frontend-ui-engineering/references/match-reference.md|side by side' \
   'skills/libra-frontend-ui-engineering/references/tweak-panel.md|F5' \
   'skills/libra-subagent-driven-development/references/orchestration.md|Route, then stop'; do
+  f=${pair%%|*}; needle=${pair#*|}
+  grep -qF -- "$needle" "$root/$f" ||
+    { echo "FAIL $f: missing anchor '$needle'"; fail=1; }
+done
+
+for pair in \
+  'skills/libra-incremental-implementation/references/definition-of-done.md|- [ ] "Done, I just have not run it yet" — unverified work is not done.' \
+  'skills/libra-incremental-implementation/references/definition-of-done.md|- [ ] A bar that moves with deadline pressure; done is done at any speed.' \
+  'references/security.md|- [ ] Allowlist extension and content type, and refuse on a mismatch; never' \
+  'references/security.md|- [ ] Enforce the size limit before the file is stored.' \
+  'references/security.md|- [ ] Store under a random name outside the web root, with no execute' \
+  'references/security.md|- [ ] Serve by a generated id, never by the stored path; no user filename'; do
   f=${pair%%|*}; needle=${pair#*|}
   grep -qF -- "$needle" "$root/$f" ||
     { echo "FAIL $f: missing anchor '$needle'"; fail=1; }

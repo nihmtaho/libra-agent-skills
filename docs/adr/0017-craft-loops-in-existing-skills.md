@@ -2,7 +2,7 @@
 title: Put the craft loops in existing skills
 updated: 2026-12-20
 ---
-# ADR-0016: Put the craft loops in existing skills
+# ADR-0017: Put the craft loops in existing skills
 
 ## Context
 

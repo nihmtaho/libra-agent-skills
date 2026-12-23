@@ -32,8 +32,9 @@ before you use a line of it.
    — and with which workflow. If the request already answers one, do not ask it
    again. No repository: say how to start one.
 2. Write `docs/PROJECT.md`: frontmatter, one-sentence title, six sections, one
-   honest line each; `## Taste & glossary` starts from what the human said and
-   stays empty otherwise; `## Next` says "no git history yet" or names a spec.
+   honest line each; `## Taste & glossary` starts from what the human said and,
+   if nothing is recorded yet, says so in one honest line instead of staying
+   empty; `## Next` says "no git history yet" or names a spec.
 3. Write `AGENTS.md` from `references/agents-md.md`, under 200 lines. Create
    `CLAUDE.md` with `@AGENTS.md`, and another tool's file only if that tool is used.
 

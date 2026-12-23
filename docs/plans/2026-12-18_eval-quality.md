@@ -17,7 +17,7 @@ boundaries, and hide the two personal tool directories from `git status`.
 `has_unconditional`; the fragments that ended mid-clause grow to their clause
 end. `scripts/test-routing.sh` reads `cases.tsv` and checks the counts stated
 in `evals/README.md`. The routing prompt gains the `none` instruction and
-`.gitignore` ignores the two tool directories. ADR-0015 records the boundary
+`.gitignore` ignores the two tool directories. ADR-0016 records the boundary
 choice.
 
 ## Tech Stack
@@ -47,7 +47,7 @@ Bash and awk in the existing eval scripts, markdown in `evals/README.md` and
 - `docs/plans/2026-12-18_eval-quality.md` — this plan.
 - `docs/tasks/eval-quality.md` — the task entry and status; deleted when it
   ships.
-- `docs/adr/0015-anchor-contract-eval-rules.md` — the boundary decision.
+- `docs/adr/0016-anchor-contract-eval-rules.md` — the boundary decision.
 - `evals/README.md`, `evals/routing/prompt.md` — the docs and prompt.
 - `scripts/test-routing.sh` — the README count guard.
 - `evals/run.sh`, `evals/self-test.sh` — the anchor and its mutations.

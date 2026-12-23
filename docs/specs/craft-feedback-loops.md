@@ -51,7 +51,7 @@ correction that repeats every session is never written down as a rule.
 - `evals/run.sh` and `evals/skills/*/evals.json` — anchored contract rules and
   eval cases for the new behavior.
 - `docs/PROJECT.md`, `CHANGELOG.md`, `README.md` and
-  `docs/adr/0016-craft-loops-in-existing-skills.md` — the feature record.
+  `docs/adr/0017-craft-loops-in-existing-skills.md` — the feature record.
 
 ## Code style
 
@@ -93,8 +93,8 @@ correction that repeats every session is never written down as a rule.
 
 ## Out of scope
 
-- No new skill: the craft loops belong to existing owners (ADR-0016).
+- No new skill: the craft loops belong to existing owners (ADR-0017).
 - No screenshot or browser automation command is shipped; the reference uses
   the project's own command and says what to do when none exists.
-- No separate `bible.md` or second state file (ADR-0016).
+- No separate `bible.md` or second state file (ADR-0017).
 - No persisted user preferences beyond the repository's markdown files.

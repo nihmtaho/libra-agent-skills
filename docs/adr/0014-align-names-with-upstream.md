@@ -2,7 +2,7 @@
 title: Skill names align with upstream - three renames, two merges, one split
 updated: 2026-12-16
 ---
-# ADR-0013: Skill names align with upstream - three renames, two merges, one split
+# ADR-0014: Skill names align with upstream - three renames, two merges, one split
 
 ## Context
 

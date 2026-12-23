@@ -126,6 +126,6 @@ existing `scripts/check-docs.sh`: keep the project's file and say so in one line
 
 ## Open questions
 
-- None. Resolved by ADR-0012: the 80-line cap is gone; prose length is free, and a
+- None. Resolved by ADR-0013: the 80-line cap is gone; prose length is free, and a
   table or fenced block over 20 lines moves to `references/`, so
   `libra-bootstrap-project` no longer faces a line budget.
