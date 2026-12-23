@@ -10,7 +10,7 @@
         "The rewrite is ordered as a senior pro would write it and marks any assumption.",
         "The reply shows the rewrite and a kept list before doing any work.",
         "The reply waits for an explicit OK and writes nothing before it.",
-        "After OK the accepted rewrite goes to libra-start."
+        "After OK the accepted rewrite goes to libra-start; this skill writes no file, and any state update happens after libra-start routes it."
       ]
     },
     {

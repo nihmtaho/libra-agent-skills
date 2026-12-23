@@ -35,8 +35,8 @@ Not for a short clear instruction (`libra-start` classifies it), a pure question
    emotion behind them. Do not drop, merge or flatten a detail.
 2. Name the field and the senior pro who would write the request. Use their
    plain, precise terms; when a vague phrase has a pro term, put it in
-   parentheses and keep the human's phrase beside it. Add a glossary term only
-   after the human accepts the rewrite.
+   parentheses and keep the human's phrase beside it; name the term for the
+   glossary the routed skill may update after the human accepts the rewrite.
 3. Rewrite in the short, ordered form a senior pro would send: goal, context,
    constraints, what done looks like, what is out of scope, and open questions.
    Keep the human's exact words where precision matters. Mark anything you
@@ -52,11 +52,9 @@ Not for a short clear instruction (`libra-start` classifies it), a pure question
 
 ## Write
 
-none before OK — the rewrite is a reply. After OK, write only a glossary term
-the human accepted into `docs/PROJECT.md` `## Taste & glossary`; run
-`bash scripts/check-docs.sh docs/PROJECT.md` and fix every FAIL; no script in the
-project: say so in one line and continue. The accepted request then follows
-`libra-start` into the skill that owns the work.
+`none` — the rewrite is a reply; this skill writes no file before or after OK.
+After explicit OK, hand the accepted request to `libra-start`; any glossary
+term belongs to the routed skill after classification and the branch exist.
 
 ## Stop
 

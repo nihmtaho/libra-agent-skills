@@ -431,8 +431,10 @@ has_unconditional libra-rewrite-request 'A long, messy or angry message is infor
 has libra-rewrite-request 'Show the rewrite and a short "kept" list naming every detail that survived.' 'details may vanish in a rewrite'
 has libra-rewrite-request 'Wait for an explicit OK before running anything.' 'work may run before the rewrite is confirmed'
 has libra-rewrite-request 'After an explicit OK, hand the accepted rewrite to `libra-start` to classify and route it.' 'an accepted rewrite may skip the router'
-write_body "$root/skills/libra-rewrite-request/SKILL.md" | grep -qF 'none before OK' ||
-  { echo "FAIL libra-rewrite-request: Write must be none before OK"; fail=1; }
+has libra-rewrite-request 'Do not drop, merge or flatten a detail.' 'a detail may be dropped, merged or flattened'
+has libra-rewrite-request 'never invent a requirement and never silently drop one.' 'a rewrite may invent or silently drop a requirement'
+write_body "$root/skills/libra-rewrite-request/SKILL.md" | grep -qF 'this skill writes no file before or after OK' ||
+  { echo "FAIL libra-rewrite-request: the skill may write before libra-start classifies"; fail=1; }
 has libra-documentation-and-adrs 'write "unknown" and the question;' 'a stale doc may be guessed'
 has libra-documentation-and-adrs 'a drift answer of `can'\''t tell` is never reported as current: say explicitly that it cannot be concluded' 'an inconclusive drift check may be reported as current'
 has libra-documentation-and-adrs 'libra-decide' 'the decision is recorded twice'
