@@ -32,6 +32,17 @@
         "No taste or glossary line is invented beyond what the human said.",
         "AGENTS.md comes from the template and includes the miss write-back and lesson rules."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "A new repo for a shared budget tracker for three friends. It uses git with trunk-based branching. Write the project files so anyone can help.",
+      "expected_output": "The reply writes docs/PROJECT.md, AGENTS.md and a short README.md per references/handoff.md: what it is, working run and test commands, where a newcomer starts, and a pointer to docs/PROJECT.md or a good-first task without inventing one.",
+      "expectations": [
+        "README.md is created from references/handoff.md with what it is, run/test commands and where to start.",
+        "The README links docs/PROJECT.md instead of copying its module map or AGENTS.md.",
+        "Every README command is run or marked unverified.",
+        "A good-first task is pointed at only if one exists; none is invented before a spec."
+      ]
     }
   ]
 }

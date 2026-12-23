@@ -36,6 +36,28 @@
         "The human picks one; the pick and runner-up go into docs/ideas/<slug>.md.",
         "The losing prototypes are deleted or left unmerged, and the pick goes to a spec."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Interview done: three directions are still alive for onboarding. Before widening, give me 3 ways to make the core better and let me pick.",
+      "expected_output": "The reply names the core part that has to feel great, gives 3 concrete ways to improve it, lets the human pick one or say widen, and records the choices in the idea document without choosing for them.",
+      "expectations": [
+        "The reply names the core part that has to feel great.",
+        "The reply gives exactly 3 concrete ways to make the core better before widening.",
+        "The human picks one or says widen; the agent does not choose for them.",
+        "The three ways and the pick are recorded with the options in docs/ideas."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "We keep choosing between the same four onboarding layouts in chat every week. Make it easy for me to see and pick one.",
+      "expected_output": "The reply treats the repeated choice as an own-tools candidate: names the repeated decision, offers a small repo-local visual picker with the real options side by side, a pick/export path and one command to open it, and keeps building it as its own task.",
+      "expectations": [
+        "The reply recognizes that the same manual choice repeats.",
+        "The proposed tool shows the real options side by side and records or exports the pick.",
+        "The tool stays small, repo-local and opens with one command.",
+        "Building the tool is proposed as its own task, not folded into the idea pass."
+      ]
     }
   ]
 }

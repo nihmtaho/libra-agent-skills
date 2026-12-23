@@ -28,7 +28,7 @@ function check(name, condition, detail = "") {
 }
 
 const skills = loadSkills(root)
-check("29 skills", skills.length === 29, String(skills.length))
+check("30 skills", skills.length === 30, String(skills.length))
 check("unique ids", new Set(skills.map((s) => s.id)).size === skills.length)
 
 for (const skill of skills) {

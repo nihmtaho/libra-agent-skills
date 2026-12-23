@@ -18,6 +18,8 @@ performance_skills=(libra-debugging-and-error-recovery libra-frontend-ui-enginee
 accessibility_skills=(libra-frontend-ui-engineering)
 agent_first_skills=(libra-code-review-and-quality libra-context-engineering libra-debugging-and-error-recovery libra-git-workflow-and-versioning)
 prototypes_skills=(libra-idea-refine libra-subagent-driven-development)
+honest_limits_skills=(libra-frontend-ui-engineering libra-idea-refine libra-build)
+own_tools_skills=(libra-idea-refine libra-build)
 
 check=0
 [ "$mode" = "--check" ] && check=1
@@ -64,6 +66,8 @@ sync_one performance.md "${performance_skills[@]}"
 sync_one accessibility.md "${accessibility_skills[@]}"
 sync_one agent-first.md "${agent_first_skills[@]}"
 sync_one prototypes.md "${prototypes_skills[@]}"
+sync_one honest-limits.md "${honest_limits_skills[@]}"
+sync_one own-tools.md "${own_tools_skills[@]}"
 
 if [ "$check" = 1 ]; then
   while IFS= read -r dest; do

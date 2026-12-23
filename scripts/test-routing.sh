@@ -31,6 +31,7 @@ route 'new idea|behavior change'                      libra-start
 route 'unsure which skill|spans two phases'           libra-start
 route 'returning after a break'                       libra-project-status
 route 'no state file'                                 libra-bootstrap-project
+route 'long, messy or angry|senior pro|rewrite a prompt' libra-rewrite-request
 route 'feature request|app improvement'               libra-interview-me
 # The Define ladder: raw request, then the post-interview widen, then the bar, then the spec.
 route 'request is ambiguous'                          libra-interview-me

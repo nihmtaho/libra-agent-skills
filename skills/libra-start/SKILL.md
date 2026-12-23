@@ -29,6 +29,8 @@ Do not read the whole repo first. Read the state, then the files it names.
 1. Say in four lines what the state is: what this project is, where it stands,
    what is half-done, what is next. Wrong file: fix it or run `libra-project-status`.
 2. Classify the request in one line before touching a file:
+   - long, messy or angry message: `libra-rewrite-request` first; after an
+     explicit OK, classify the accepted rewrite.
    - question or read-only: answer it; no spec, no task, no edit.
    - docs-only: a typo, formatting, a count or a comment; edit directly.
      `docs/GIT.md` decides branch or direct.

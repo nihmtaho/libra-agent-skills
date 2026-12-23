@@ -94,6 +94,9 @@ has libra-idea-refine 'One line per death, so the next reader does not revive it
 has libra-idea-refine 'Name the riskiest assumption'   'names no assumption that could kill the direction'
 has libra-idea-refine 'and the cheapest test that would show it false before any code.' 'has no cheap test before code'
 has libra-idea-refine 'build five rough prototypes from the list per `references/shared/prototypes.md`' 'code may be built before the direction is judged'
+has libra-idea-refine 'give 3 concrete ways to make the core better and let the human pick.' 'the core brainstorm is missing'
+has libra-idea-refine 'references/shared/own-tools.md' 'repeated choices may never become a visual picker'
+has libra-idea-refine 'references/shared/honest-limits.md' 'a direction may promise a style that cannot be pulled off'
 write_body "$root/skills/libra-idea-refine/SKILL.md" | grep -qF 'docs/ideas/' ||
   { echo "FAIL libra-idea-refine: Write does not name docs/ideas/"; fail=1; }
 
@@ -208,6 +211,12 @@ steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'libra-documentation-a
 has libra-build 'A review of your own work is not a review' 'the pass may self-review'
 steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'ask one feedback question: "What did you try, and what felt wrong or slow?"' ||
   { echo "FAIL libra-build: a working version gets no feedback question"; fail=1; }
+steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'propose a small visual picker per `references/shared/own-tools.md` as a new task' ||
+  { echo "FAIL libra-build: a repeated manual choice may never become a tool"; fail=1; }
+steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'list every file and skill created or changed and where' ||
+  { echo "FAIL libra-build: the task close never lists what changed"; fail=1; }
+steps_body "$root/skills/libra-build/SKILL.md" | grep -qF 'What single thing would improve `docs/PROJECT.md` most?' ||
+  { echo "FAIL libra-build: the task close never asks the state-file question"; fail=1; }
 
 # --- libra-incremental-implementation: a commit knows its branch ------------------
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qiF 'git rev-parse --abbrev-ref HEAD' ||
@@ -240,6 +249,7 @@ has libra-incremental-implementation 'do not run the same command again while th
 has libra-incremental-implementation 'write a `NOTICED BUT NOT TOUCHING:` block naming it and ask whether to open a task' 'out-of-scope work may be fixed silently'
 steps_body "$root/skills/libra-incremental-implementation/SKILL.md" | grep -qF 'ask one feedback question: "What did you try, and what would you change first?"' ||
   { echo "FAIL libra-incremental-implementation: a working slice gets no feedback question"; fail=1; }
+has libra-incremental-implementation 'one detail per pass and per commit.' 'polish may batch many details into one pass'
 
 # --- libra-test-driven-development: the order, and the trap ----------------------
 has libra-test-driven-development 'A test that passes before any change is a test of nothing' 'a test of nothing is allowed'
@@ -306,6 +316,7 @@ has libra-frontend-ui-engineering 'references/match-reference.md' 'the reference
 has libra-frontend-ui-engineering 'references/tweak-panel.md' 'the live tweak panel is not read'
 has libra-frontend-ui-engineering 'A visual reference is the target: replicate it exactly unless the human says otherwise.' 'a visual reference may be approximated'
 has libra-frontend-ui-engineering 'Put every live number in the hidden tweak panel' 'a live number may stay out of the tweak panel'
+has libra-frontend-ui-engineering 'references/shared/honest-limits.md' 'a visual style out of reach may be faked'
 
 # --- libra-api-and-interface-design: the contract comes first --------------------
 has libra-api-and-interface-design "Hyrum's Law: every observable behaviour is a contract someone will rely on" 'an observable behaviour is not treated as a contract'
@@ -404,6 +415,8 @@ has libra-failure-guardrails 'Tell the human which line you saved.' 'a saved les
 has libra-failure-guardrails 'A line nobody can check is a mood, not a lesson.' 'a lesson may stay uncheckable'
 write_body "$root/skills/libra-failure-guardrails/SKILL.md" | grep -qF 'docs/PROJECT.md' ||
   { echo "FAIL libra-failure-guardrails: Write does not name the state file it may update"; fail=1; }
+grep -qF 'Write `README.md` per `references/handoff.md`' "$root/skills/libra-bootstrap-project/SKILL.md" ||
+  { echo "FAIL libra-bootstrap-project: a new repo gets no README step"; fail=1; }
 grep -qF '## Taste & glossary' "$root/skills/libra-bootstrap-project/templates/project.md" ||
   { echo "FAIL libra-bootstrap-project: the PROJECT.md template has no Taste & glossary section"; fail=1; }
 grep -qF '## Taste & glossary' "$root/skills/libra-bootstrap-project/SKILL.md" ||
@@ -412,6 +425,16 @@ grep -qF 'what they wanted versus what' "$root/skills/libra-bootstrap-project/re
   { echo "FAIL libra-bootstrap-project: the AGENTS.md template has no miss write-back rule"; fail=1; }
 grep -qF 'save the correction as one' "$root/skills/libra-bootstrap-project/references/agents-md.md" ||
   { echo "FAIL libra-bootstrap-project: the AGENTS.md template has no lesson rule"; fail=1; }
+
+# --- libra-rewrite-request: keep every detail and wait for explicit OK -----------
+has_unconditional libra-rewrite-request 'A long, messy or angry message is information, not noise.' 'a long or angry message may be flattened'
+has libra-rewrite-request 'Show the rewrite and a short "kept" list naming every detail that survived.' 'details may vanish in a rewrite'
+has libra-rewrite-request 'Wait for an explicit OK before running anything.' 'work may run before the rewrite is confirmed'
+has libra-rewrite-request 'After an explicit OK, hand the accepted rewrite to `libra-start` to classify and route it.' 'an accepted rewrite may skip the router'
+has libra-rewrite-request 'Do not drop, merge or flatten a detail.' 'a detail may be dropped, merged or flattened'
+has libra-rewrite-request 'never invent a requirement and never silently drop one.' 'a rewrite may invent or silently drop a requirement'
+write_body "$root/skills/libra-rewrite-request/SKILL.md" | grep -qF 'this skill writes no file before or after OK' ||
+  { echo "FAIL libra-rewrite-request: the skill may write before libra-start classifies"; fail=1; }
 has libra-documentation-and-adrs 'write "unknown" and the question;' 'a stale doc may be guessed'
 has libra-documentation-and-adrs 'a drift answer of `can'\''t tell` is never reported as current: say explicitly that it cannot be concluded' 'an inconclusive drift check may be reported as current'
 has libra-documentation-and-adrs 'libra-decide' 'the decision is recorded twice'
@@ -524,9 +547,13 @@ references/performance.md|libra-debugging-and-error-recovery libra-frontend-ui-e
 references/accessibility.md|libra-frontend-ui-engineering
 references/agent-first.md|libra-code-review-and-quality libra-context-engineering libra-debugging-and-error-recovery libra-git-workflow-and-versioning
 references/prototypes.md|libra-idea-refine libra-subagent-driven-development
+references/honest-limits.md|libra-frontend-ui-engineering libra-idea-refine libra-build
+references/own-tools.md|libra-idea-refine libra-build
 skills/libra-frontend-ui-engineering/references/match-reference.md|libra-frontend-ui-engineering
 skills/libra-frontend-ui-engineering/references/tweak-panel.md|libra-frontend-ui-engineering
 skills/libra-incremental-implementation/references/definition-of-done.md|libra-incremental-implementation
+skills/libra-incremental-implementation/references/polish.md|libra-incremental-implementation
+skills/libra-bootstrap-project/references/handoff.md|libra-bootstrap-project
 skills/libra-debugging-and-error-recovery/references/triage.md|libra-debugging-and-error-recovery
 skills/libra-debugging-and-error-recovery/references/fallback-instrumentation.md|libra-debugging-and-error-recovery
 skills/libra-api-and-interface-design/references/deprecation.md|libra-api-and-interface-design
@@ -548,8 +575,12 @@ for pair in \
   'references/accessibility.md|24x24' \
   'references/agent-first.md|Never invent a binary' \
   'references/prototypes.md|Isolate each prototype' \
+  'references/honest-limits.md|ready-made asset' \
+  'references/own-tools.md|side by side' \
   'skills/libra-frontend-ui-engineering/references/match-reference.md|side by side' \
   'skills/libra-frontend-ui-engineering/references/tweak-panel.md|F5' \
+  'skills/libra-incremental-implementation/references/polish.md|One item per pass and per commit' \
+  'skills/libra-bootstrap-project/references/handoff.md|good-first' \
   'skills/libra-subagent-driven-development/references/orchestration.md|Route, then stop'; do
   f=${pair%%|*}; needle=${pair#*|}
   grep -qF -- "$needle" "$root/$f" ||

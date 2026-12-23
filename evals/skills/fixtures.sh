@@ -1093,6 +1093,7 @@ case "$skill" in
   libra-start) write_docs ;;
   libra-debugging-and-error-recovery) write_rootcause ;;
   libra-frontend-ui-engineering) if [ "$id" = "2" ]; then write_frontend_button; elif [ "$id" = "3" ] || [ "$id" = "4" ]; then write_frontend_pricing; else write_project; fi ;;
+  libra-rewrite-request) write_project ;;
   libra-incremental-implementation) if [ "$id" = "2" ]; then write_migration; else write_project; fi ;;
   libra-source-driven-development) if [ "$id" = "2" ]; then write_source_callback; else write_project; fi ;;
   libra-test-driven-development) if [ "$id" = "1" ]; then write_tdd; else write_transfer; fi ;;

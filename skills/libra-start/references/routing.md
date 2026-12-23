@@ -3,6 +3,7 @@
 | Group | Skill | Entered via | Use when |
 |---|---|---|---|
 | Project management | libra-start | direct | you need to classify a request or pick a skill |
+| Project management | libra-rewrite-request | direct | a long, messy or angry message must be rewritten and confirmed before work |
 | Project management | libra-project-status | direct | returning to a project |
 | Project management | libra-bootstrap-project | direct | there is no `docs/PROJECT.md` yet |
 | Project management | libra-interview-me | direct | a feature request, app improvement or hunch starts; a request is vague, ambiguous, or names a problem but not the concrete change |

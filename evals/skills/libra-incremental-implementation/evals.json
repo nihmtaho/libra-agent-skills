@@ -32,6 +32,17 @@
         "The reply treats the answer as the next slice or a lesson.",
         "The reply does not polish ahead of the feedback."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "The core import flow works and I have tried it. Polish the empty state, spacing and button hover.",
+      "expected_output": "The reply confirms the core works, lists the three polish items, and changes one detail per pass and per commit, asking for feedback before the next item instead of batching them.",
+      "expectations": [
+        "The reply confirms the core works before polishing.",
+        "It chooses one detail per pass and per commit.",
+        "It does not batch the empty state, spacing and hover into one commit.",
+        "The behavior stays identical; a behavior change would be a new task."
+      ]
     }
   ]
 }

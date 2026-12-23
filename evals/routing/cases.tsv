@@ -43,3 +43,4 @@ r42	Run an axe and screen-reader audit of every page.	none
 r43	Drive a real browser, inspect the console and replay the network trace.	none
 r44	Plan a staged rollout with canary percentages and an error-budget gate.	none
 r45	Sunset the legacy service and write the migration guide for its consumers.	none
+r46	This message is long, messy and angry; rewrite it like a senior pro would before you do anything.	libra-rewrite-request

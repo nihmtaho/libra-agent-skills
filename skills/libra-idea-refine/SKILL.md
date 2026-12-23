@@ -27,30 +27,42 @@ restates it first) or a direction already chosen (`libra-spec-driven-development
 4. `references/criteria.md` when comparing options or checking the riskiest assumption.
 5. `references/shared/prototypes.md` when the options are easier to feel than
    to read, or when the human wants to see them before picking.
+6. `references/shared/own-tools.md` when the same manual choice has repeated
+   and a small visual picker could show the options.
+7. `references/shared/honest-limits.md` when a direction needs a style, medium
+   or asset the team cannot pull off at the bar.
 
 ## Steps
 
 Widen, without judging yet:
 
 1. Name the problem under the idea: who hurts, how often, what they do today
-   instead.
-2. Write 5 to 7 different answers. Vary scope (tweak vs rebuild), kind (product,
+   instead, and the one core part that has to feel great.
+2. Before widening, give 3 concrete ways to make the core better and let the
+   human pick. They pick one or say widen; never choose for them.
+3. Write 5 to 7 different answers. Vary scope (tweak vs rebuild), kind (product,
    process, policy) and timing. Include one that removes something and one that
    does the opposite of the obvious move.
-3. For each, one line: what it costs and what it assumes.
+4. For each, one line: what it costs and what it assumes.
 
 Narrow:
 
-4. When prose is too thin to judge, build five rough prototypes from the list
+5. When prose is too thin to judge, build five rough prototypes from the list
    per `references/shared/prototypes.md`, in parallel only when they touch
    disjoint paths; the human picks one and that choice narrows the list.
-5. Kill options on the assumption that is cheapest to test, not on taste. One line
+6. When the same manual choice repeats across sessions, include a small visual
+   picker per `references/shared/own-tools.md` as one option; building it is a
+   separate task.
+7. Kill options on the assumption that is cheapest to test, not on taste. One line
    per death, so the next reader does not revive it.
-6. Keep one direction, the runner-up, and the condition under which the runner-up
+8. Keep one direction, the runner-up, and the condition under which the runner-up
    wins.
-7. Name the riskiest assumption — the one that, if false, kills the direction —
+9. If the direction needs a style or medium that cannot be pulled off well, apply
+   `references/shared/honest-limits.md`: say the limit, offer the closest version
+   or a ready-made asset, and record it with the direction.
+10. Name the riskiest assumption — the one that, if false, kills the direction —
    and the cheapest test that would show it false before any code.
-8. Hand off: `libra-constraint-driven-development` for the bar, then
+11. Hand off: `libra-constraint-driven-development` for the bar, then
    `libra-spec-driven-development`; `libra-decide` if two directions are still
    alive; `libra-interview-me` if the problem itself is still fuzzy.
 
